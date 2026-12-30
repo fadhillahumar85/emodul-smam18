@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "fisika",
+    "name": "IPA (Fisika)",
+    "grade": "kelas-10",
+    "gradeLabel": "Kelas X",
+    "phase": "Fase E",
+    "status": "active",
+    "teacherSlugs": ["fadhillah-umar"],
+    "description": "E-Modul interaktif berbasis Experiential Learning dengan Virtual Lab SVG/Canvas, LKPD digital, dan evaluasi konsep yang sudah diverifikasi."
+  },
+  {
+    "slug": "kimia",
+    "name": "IPA (Kimia)",
+    "grade": "kelas-10",
+    "gradeLabel": "Kelas X",
+    "phase": "Fase E",
+    "status": "coming-soon",
+    "teacherSlugs": [],
+    "description": "Disiapkan untuk tim guru Kimia SMAM 18 Jakarta: struktur atom, ikatan kimia, stoikiometri, dan eksplorasi laboratorium aman."
+  },
+  {
+    "slug": "matematika",
+    "name": "Matematika",
+    "grade": "kelas-10",
+    "gradeLabel": "Kelas X",
+    "phase": "Fase E",
+    "status": "coming-soon",
+    "teacherSlugs": [],
+    "description": "Disiapkan untuk tim guru Matematika SMAM 18 Jakarta: eksponen, logaritma, barisan dan deret, serta peluang berbasis studi kasus nyata."
+  }
+]

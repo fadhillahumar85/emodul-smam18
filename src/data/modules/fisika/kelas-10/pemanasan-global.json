@@ -1,0 +1,180 @@
+{
+  "id": "pemanasan-global",
+  "subjectSlug": "fisika",
+  "grade": "kelas-10",
+  "semester": 2,
+  "order": 1,
+  "status": "published",
+  "title": "Pemanasan Global: Konsep dan Solusi",
+  "subtitle": "Neraca radiasi bumi, efek rumah kaca, dampak perubahan iklim, serta aksi nyata berbasis data.",
+  "teacherSlugs": ["fadhillah-umar"],
+  "referencePdf": {
+    "id": "pdf-pemanasan",
+    "kind": "gdrive",
+    "title": "Buku Panduan Guru IPA Kelas X — Bab 8 (Referensi)",
+    "url": "",
+    "caption": "Simpan file PDF buku atau bahan bacaan di Google Drive (Akses: Pelihat), lalu tempel tautannya di sini.",
+    "sourceCredit": "Buku Panduan Guru IPA Kelas X — Kemendikbudristek"
+  },
+  "ayat": {
+    "ref": "QS. Ar-Rum: 41",
+    "arabic": "ظَهَرَ الْفَسَادُ فِي الْبَرِّ وَالْبَحْرِ بِمَا كَسَبَتْ أَيْدِي النَّاسِ",
+    "translation": "Telah tampak kerusakan di darat dan di laut disebabkan karena perbuatan tangan manusia.",
+    "reflection": "Memahami data perubahan iklim mendorong kita mengurangi emisi, menjaga lingkungan, dan mengambil keputusan hidup yang bertanggung jawab."
+  },
+  "objectives": [
+    "Membedakan fakta perubahan lingkungan jangka panjang (iklim) dari perubahan cuaca harian serta mengenali gejala El Niño dan La Niña.",
+    "Menjelaskan mekanisme efek rumah kaca menggunakan konsep radiasi gelombang pendek dan gelombang inframerah.",
+    "Mengidentifikasi aktivitas manusia penyebab emisi gas rumah kaca termasuk peran CFC dan lapisan ozon.",
+    "Merumuskan solusi serta kampanye pengurangan emisi berbasis data ilmiah yang sahih."
+  ],
+  "misconceptions": [
+    {
+      "id": "mp1",
+      "myth": "Efek rumah kaca adalah hal yang sepenuhnya buruk dan sama dengan gedung berdinding kaca.",
+      "truth": "Efek rumah kaca alami justru menjaga suhu Bumi tetap layak huni. Masalah muncul ketika konsentrasi gas rumah kaca meningkat berlebihan.",
+      "explanation": "Sinar matahari (gelombang pendek) diserap permukaan Bumi lalu dipancarkan ulang sebagai radiasi inframerah yang sebagian ditahan oleh GRK."
+    },
+    {
+      "id": "mp2",
+      "myth": "Ozon selalu berbahaya bagi makhluk hidup.",
+      "truth": "Ozon di stratosfer melindungi Bumi dari radiasi UV berbahaya, sedangkan ozon di troposfer berperan sebagai polutan.",
+      "explanation": "Selain itu, lubang ozon (terutama akibat CFC) adalah fenomena berbeda dari pemanasan global, meski keduanya dipengaruhi aktivitas manusia."
+    }
+  ],
+  "phenomena": [
+    {
+      "id": "fen-mobil",
+      "label": "Kasus A · Analogi Sehari-hari",
+      "title": "Mobil Parkir Terik & Malam yang Terasa Pengap di Jakarta",
+      "source": "Pengamatan Kontekstual Jakarta",
+      "summary": "Bagian dalam mobil yang diparkir di bawah terik matahari terasa jauh lebih panas dibandingkan udara di luar. Di perkotaan padat, malam hari juga terasa pengap karena panas permukaan dan bangunan tertahan di atmosfer dekat permukaan.",
+      "promptQuestion": "Bagaimana kemiripan dan perbedaan antara panas di dalam mobil yang tertutup dengan mekanisme efek rumah kaca di atmosfer Bumi?",
+      "characterNote": "Mengamati lingkungan sekitar membantu kita menghubungkan konsep fisika dengan kenyataan hidup sehari-hari."
+    },
+    {
+      "id": "fen-laut",
+      "label": "Kasus B · Data Iklim Indonesia",
+      "title": "Laut Hangat, Pemutihan Karang & Bencana Hidrometeorologi",
+      "source": "Ringkasan Data Buku Panduan Guru IPA Kelas X — Bab 8",
+      "summary": "Suhu rata-rata normal Indonesia tercatat 26,3 °C dengan anomali ekstrem 1997–1998 mencapai +1,2 °C dan rata-rata anomali 10 tahun sebesar 0,41 °C. Buku Guru juga mencatat rentetan bencana hidrometeorologi (227 banjir, 66 puting beliung, 60 tanah longsor, 4 karhutla).",
+      "promptQuestion": "Mengapa kenaikan suhu rata-rata laut dan udara sekitar 1 °C saja dapat berdampak besar pada terumbu karang, penyu hijau, dan pola bencana?",
+      "characterNote": "Gunakan data dari sumber resmi dan cantumkan sitasi saat menyusun kampanye lingkungan."
+    }
+  ],
+  "labConfig": {
+    "type": "greenhouse",
+    "title": "Simulator Canvas Efek Rumah Kaca & Neraca Energi Bumi",
+    "description": "Eksperimen visual HTML5 Canvas untuk mengamati keseimbangan radiasi surya (340 W/m²), pengaruh toggle gas rumah kaca, kadar CO₂ (280–1000 ppm), dan albedo (15–50%).",
+    "observationHint": "Bandingkan radiasi yang dipantulkan vs diserap saat albedo berubah dari 30% menjadi 20%.",
+    "ethicsNote": "Sajikan data simulasi dengan jujur; jangan melebih-lebihkan atau memanipulasi angka demi narasi kampanye."
+  },
+  "conceptSections": [
+    {
+      "id": "cs-albedo",
+      "title": "Neraca Energi Surya dan Albedo Permukaan",
+      "summary": "Bumi rata-rata menerima fluks radiasi matahari sebesar 340 W/m² di puncak atmosfer. Sebagian dipantulkan kembali (albedo) dan sisanya diserap oleh atmosfer serta permukaan Bumi.",
+      "keyPoints": [
+        "Jika albedo 30%: 102 W/m² dipantulkan dan 238 W/m² diserap.",
+        "Jika albedo turun menjadi 20% (misalnya es mencair): 68 W/m² dipantulkan dan 272 W/m² diserap.",
+        "Makin kecil albedo, makin besar energi yang diserap permukaan Bumi."
+      ],
+      "formulaNote": "I_pantul = albedo × 340 W/m²  |  I_serap = 340 − I_pantul",
+      "sourceNote": "Visual interaktif albedo dan Canvas radiasi akan hadir pada Sprint 4."
+    },
+    {
+      "id": "cs-cuaca-iklim",
+      "title": "Cuaca vs Iklim & Peran Lapisan Ozon",
+      "summary": "Cuaca menggambarkan kondisi atmosfer dalam waktu singkat (jam atau hari), sedangkan iklim merupakan pola rata-rata cuaca dalam rentang panjang (puluhan tahun).",
+      "keyPoints": [
+        "Hari yang terasa dingin atau hujan lebat tidak otomatis membantah pemanasan global.",
+        "Ozon stratosfer melindungi dari UV; ozon troposfer bersifat polutan.",
+        "Kenaikan emisi gas rumah kaca dari aktivitas manusia memperkuat efek rumah kaca alami."
+      ],
+      "sourceNote": "Dirangkum dari Buku Panduan Guru IPA Kelas X — Bab 8."
+    }
+  ],
+  "workedExamples": [
+    {
+      "id": "we-p1",
+      "title": "Menghitung Radiasi Pantul dan Serap Berdasarkan Albedo",
+      "problem": "Rata-rata radiasi matahari masuk sebesar 340 W/m². Hitung besar radiasi yang dipantulkan dan diserap saat albedo Bumi bernilai 30% dan 20%.",
+      "given": ["I_masuk = 340 W/m²", "Albedo 1 = 30%", "Albedo 2 = 20%"],
+      "steps": [
+        "Pada albedo 30%: I_pantul = 30% × 340 = 102 W/m², I_serap = 340 − 102 = 238 W/m².",
+        "Pada albedo 20%: I_pantul = 20% × 340 = 68 W/m², I_serap = 340 − 68 = 272 W/m²."
+      ],
+      "answer": "Albedo 30%: 102 W/m² pantul & 238 W/m² serap. Albedo 20%: 68 W/m² pantul & 272 W/m² serap."
+    },
+    {
+      "id": "we-p2",
+      "title": "Audit Energi Lampu Belajar Harian",
+      "problem": "Sebuah lampu belajar LED berdaya 20 W digunakan selama 10 jam setiap hari. Berapa kWh pemakaian listriknya dalam 30 hari?",
+      "given": ["P = 20 W = 0,02 kW", "t = 10 jam/hari", "Durasi = 30 hari"],
+      "steps": [
+        "Pemakaian harian = 0,02 kW × 10 jam = 0,2 kWh/hari.",
+        "Pemakaian 30 hari = 0,2 × 30 = 6 kWh."
+      ],
+      "answer": "6 kWh per 30 hari."
+    }
+  ],
+  "media": [
+    {
+      "id": "ppt-pemanasan",
+      "kind": "slides",
+      "title": "Salindia Pembelajaran: Pemanasan Global & Solusi",
+      "url": "",
+      "caption": "Slot PPT/Google Slides siap diisi tautan presentasi guru."
+    },
+    {
+      "id": "vid-pemanasan",
+      "kind": "youtube",
+      "title": "Video Pembelajaran: Efek Rumah Kaca & Data Iklim",
+      "url": "",
+      "caption": "Akan dimuat menggunakan pola click-to-load facade agar hemat kuota."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "qp1",
+      "question": "Pernyataan yang tepat mengenai perbedaan cuaca dan iklim adalah …",
+      "options": [
+        "Cuaca berlangsung puluhan tahun, iklim berlangsung harian.",
+        "Cuaca adalah kondisi atmosfer jangka pendek, iklim adalah pola rata-rata jangka panjang.",
+        "Cuaca dan iklim adalah istilah yang maknanya identik.",
+        "Iklim hanya dipengaruhi hujan lokal satu hari."
+      ],
+      "answerIndex": 1,
+      "explanation": "Cuaca terjadi dalam rentang singkat (jam hingga hari), sedangkan iklim merupakan rata-rata kondisi cuaca selama puluhan tahun.",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "qp2",
+      "question": "Jika radiasi surya masuk 340 W/m² dan albedo permukaan turun menjadi 20%, besar radiasi yang diserap adalah …",
+      "options": ["68 W/m²", "102 W/m²", "238 W/m²", "272 W/m²"],
+      "answerIndex": 3,
+      "explanation": "Radiasi pantul = 20% × 340 = 68 W/m². Maka radiasi yang diserap = 340 − 68 = 272 W/m².",
+      "difficulty": "sedang"
+    },
+    {
+      "id": "qp3",
+      "question": "Peran lapisan ozon di stratosfer berbeda dengan ozon di troposfer karena ozon stratosfer …",
+      "options": [
+        "Berperan sebagai polutan utama di jalan raya.",
+        "Melindungi Bumi dari radiasi ultraviolet (UV) berbahaya.",
+        "Menghasilkan energi panas langsung di malam hari.",
+        "Menyebabkan hujan asam secara langsung."
+      ],
+      "answerIndex": 1,
+      "explanation": "Ozon stratosfer berfungsi menyerap sebagian besar radiasi UV berbahaya, sedangkan ozon troposfer bersifat polutan.",
+      "difficulty": "mudah"
+    }
+  ],
+  "actionTitle": "Audit Energi & Kampanye Berbasis Data",
+  "actionPrompt": "Susun ide kampanye hemat energi berbasis data resmi (BMKG, IPCC, Kementerian ESDM, atau jurnal) dengan mencantumkan sumber rujukan secara jelas.",
+  "reflectionPrompts": [
+    "Kebiasaan kecil apa di rumah atau sekolah yang paling realistis kamu ubah untuk mengurangi emisi listrik?",
+    "Mengapa memverifikasi sumber data sebelum menyebarkan kampanye iklim itu penting?"
+  ],
+  "sourceCredit": "Dirangkum dan disusun ulang dari Buku Panduan Guru IPA Kelas X (Bab 8) — Kemendikbudristek."
+}
