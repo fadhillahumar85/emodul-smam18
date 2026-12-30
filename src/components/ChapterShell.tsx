@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import EnergiActionWidgets from "@/components/actions/EnergiActionWidgets";
@@ -121,18 +122,21 @@ export default function ChapterShell({
   const legacyMediaList = Array.isArray(moduleData.media) ? moduleData.media : [];
 
   useEffect(() => {
-    const progress = readChapterProgress(subjectSlug, grade, chapterId);
-    const validTab = TABS.some((t) => t.id === progress.activeTab)
-      ? (progress.activeTab as TabId)
-      : "beranda";
-    const mergedVisited = Array.from(
-      new Set(["beranda", ...progress.visitedTabs, validTab])
-    );
-    setActiveTab(validTab);
-    setVisitedTabs(mergedVisited);
-    setHypothesis(progress.hypothesis);
-    setCommitment(progress.commitment);
-    setBestQuizScore(progress.bestQuizScore);
+    const frameId = window.requestAnimationFrame(() => {
+      const progress = readChapterProgress(subjectSlug, grade, chapterId);
+      const validTab = TABS.some((t) => t.id === progress.activeTab)
+        ? (progress.activeTab as TabId)
+        : "beranda";
+      const mergedVisited = Array.from(
+        new Set(["beranda", ...progress.visitedTabs, validTab])
+      );
+      setActiveTab(validTab);
+      setVisitedTabs(mergedVisited);
+      setHypothesis(progress.hypothesis);
+      setCommitment(progress.commitment);
+      setBestQuizScore(progress.bestQuizScore);
+    });
+    return () => window.cancelAnimationFrame(frameId);
   }, [subjectSlug, grade, chapterId]);
 
   const activeIndex = TABS.findIndex((t) => t.id === activeTab);
@@ -182,12 +186,14 @@ export default function ChapterShell({
       {/* Hero Mini Berlatar Cover Bab */}
       <section className="no-print relative w-full min-h-[270px] sm:min-h-[300px] overflow-hidden bg-[#0f2942] text-white">
         {moduleData.coverImage ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <Image
             src={moduleData.coverImage}
             alt=""
             aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover object-center"
+            fill
+            preload
+            sizes="100vw"
+            className="object-cover object-center"
           />
         ) : null}
         <div

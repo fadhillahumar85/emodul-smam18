@@ -1,4 +1,5 @@
 const STORAGE_PREFIX = "emodul";
+export const PROGRESS_CHANGE_EVENT = "emodul:progress-change";
 
 export interface ChapterProgressState {
   visitedTabs: string[];
@@ -7,6 +8,35 @@ export interface ChapterProgressState {
   commitment: string;
   bestQuizScore: number | null;
   updatedAt?: string;
+}
+
+function notifyProgressChange(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.dispatchEvent(new CustomEvent(PROGRESS_CHANGE_EVENT));
+  } catch {
+    // Abaikan jika lingkungan tidak mendukung CustomEvent
+  }
+}
+
+export function subscribeChapterProgress(callback: () => void): () => void {
+  if (typeof window === "undefined") {
+    return () => {};
+  }
+  const handleStorage = (event: StorageEvent) => {
+    if (!event.key || event.key.startsWith(`${STORAGE_PREFIX}:`)) {
+      callback();
+    }
+  };
+  const handleCustom = () => {
+    callback();
+  };
+  window.addEventListener("storage", handleStorage);
+  window.addEventListener(PROGRESS_CHANGE_EVENT, handleCustom);
+  return () => {
+    window.removeEventListener("storage", handleStorage);
+    window.removeEventListener(PROGRESS_CHANGE_EVENT, handleCustom);
+  };
 }
 
 export function buildChapterNamespace(
@@ -129,5 +159,41 @@ export function writeChapterProgress(
   };
   const key = buildChapterNamespace(subject, grade, chapterId);
   writeStorageJson(key, next);
+  notifyProgressChange();
   return next;
+}
+
+export function clearSubjectProgress(
+  subject: string,
+  grade: string,
+  chapterIds: string[]
+): boolean {
+  const storage = getLocalStorage();
+  if (!storage) return false;
+
+  const targetNamespaces = chapterIds.map((chapterId) =>
+    buildChapterNamespace(subject, grade, chapterId)
+  );
+  const scopePrefix = `${STORAGE_PREFIX}:${subject}:${grade}:`;
+
+  try {
+    const keysToRemove: string[] = [];
+    for (let i = 0; i < storage.length; i += 1) {
+      const key = storage.key(i);
+      if (!key) continue;
+      const matchesChapter = targetNamespaces.some(
+        (ns) => key === ns || key.startsWith(`${ns}:`)
+      );
+      if (matchesChapter || (chapterIds.length === 0 && key.startsWith(scopePrefix))) {
+        keysToRemove.push(key);
+      }
+    }
+    for (const key of keysToRemove) {
+      removeStorageItem(key);
+    }
+    notifyProgressChange();
+    return true;
+  } catch {
+    return false;
+  }
 }

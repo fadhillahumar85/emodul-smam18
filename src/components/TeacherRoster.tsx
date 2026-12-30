@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { TeacherProfile } from "@/types/emodul";
 
 interface TeacherRosterProps {
@@ -51,11 +52,11 @@ export default function TeacherRoster({
             className="flex flex-col sm:flex-row items-start gap-4 rounded-xl bg-[#f8fafc] border border-slate-200/80 p-4"
           >
             {teacher.photoUrl ? (
-              // Foto opsional guru disimpan terkompresi (<250 KB)
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <Image
                 src={teacher.photoUrl}
                 alt={`Foto ${teacher.name}`}
+                width={56}
+                height={56}
                 className="w-14 h-14 rounded-full object-cover border-2 border-[#0e7490] shrink-0"
               />
             ) : (

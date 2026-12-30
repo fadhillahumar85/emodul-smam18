@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 interface SchoolLogoProps {
@@ -62,12 +63,13 @@ export default function SchoolLogo({
 
   return (
     <span
-      className={`${className} rounded-xl bg-white/95 p-1 shadow-sm border border-white/30 flex items-center justify-center shrink-0 overflow-hidden`}
+      className={`${className} relative rounded-xl bg-white/95 p-1 shadow-sm border border-white/30 flex items-center justify-center shrink-0 overflow-hidden`}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <Image
         src="/logo-smam18.png"
         alt={alt}
+        width={80}
+        height={80}
         onError={() => setImgError(true)}
         className="w-full h-full object-contain"
       />

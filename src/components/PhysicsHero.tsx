@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import SchoolLogo from "@/components/SchoolLogo";
 
@@ -76,47 +77,49 @@ export default function PhysicsHero({
   return (
     <section className="relative w-full min-h-[460px] md:min-h-[540px] flex flex-col justify-between overflow-hidden bg-[#071829] text-white">
       {/* Latar gambar bersih tanpa teks */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <Image
         src={backgroundImage}
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover object-right md:object-center scale-[1.01]"
+        fill
+        preload
+        sizes="100vw"
+        className="object-cover object-right md:object-center scale-[1.01]"
       />
 
       {/* Gradient scrim gelap agar teks kiri & bawah sangat terbaca tanpa menutupi subjek kanan */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#071829]/90 via-[#0f2942]/55 to-transparent"
+        className="absolute inset-0 bg-gradient-to-r from-[#071829]/92 via-[#0f2942]/60 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-[#071829]/70 via-transparent to-[#071829]/85"
+        className="absolute inset-0 bg-gradient-to-b from-[#071829]/72 via-transparent to-[#071829]/88"
       />
 
       {/* Konten utama hero (area negative space kiri-atas) */}
       <div className="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-8 flex-1 flex flex-col justify-center">
-        <div className="max-w-2xl space-y-5">
-          <div className="flex items-center gap-3.5 sm:gap-4">
-            <SchoolLogo className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20" />
-            <div>
-              <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-cyan-200 drop-shadow-sm">
+        <div className="max-w-2xl space-y-5 min-w-0">
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+            <SchoolLogo className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20" />
+            <div className="min-w-0">
+              <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] text-cyan-200 drop-shadow-sm">
                 {eyebrow}
               </p>
-              <h1 className="mt-1 font-extrabold tracking-tight leading-[1.02] drop-shadow-md">
-                <span className="block text-4xl sm:text-5xl md:text-6xl text-white">
+              <h1 className="mt-1 font-extrabold tracking-tight leading-[1.04] drop-shadow-md break-words">
+                <span className="block text-3xl sm:text-5xl md:text-6xl text-white">
                   {titleTop}
                 </span>
-                <span className="block text-2xl sm:text-3xl md:text-4xl text-cyan-100 mt-1">
+                <span className="block text-xl sm:text-3xl md:text-4xl text-cyan-100 mt-1">
                   {titleBottom}
                 </span>
               </h1>
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/12 backdrop-blur-md border border-white/25 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-cyan-50 shadow-sm max-w-full">
+          <div className="inline-flex items-center gap-2 rounded-2xl sm:rounded-full bg-white/12 backdrop-blur-md border border-white/25 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-cyan-50 shadow-sm max-w-full">
             <span className="w-2 h-2 rounded-full bg-[#d97706] shrink-0" />
-            <span className="leading-snug">{topicBadge}</span>
+            <span className="leading-snug min-w-0">{topicBadge}</span>
           </div>
 
           <p className="text-sm sm:text-base text-slate-100/95 max-w-xl leading-relaxed drop-shadow-sm">

@@ -10,14 +10,46 @@ interface NavbarProps {
   subjects?: SubjectEntry[];
 }
 
-type OpenDropdown = "materi" | "info" | null;
+type OpenDropdown = "kelas" | "guru" | null;
+
+const PHYSICS_GRADES = [
+  {
+    grade: "kelas-10",
+    label: "Fisika Kelas X",
+    meta: "Fase E · 3 Bab Interaktif",
+    href: "/modul/fisika/kelas-10",
+    active: true,
+  },
+  {
+    grade: "kelas-11",
+    label: "Fisika Kelas XI",
+    meta: "Fase F · Mekanika, Fluida, Gelombang",
+    href: "/#rak-kelas",
+    active: false,
+  },
+  {
+    grade: "kelas-12",
+    label: "Fisika Kelas XII",
+    meta: "Fase F Lanjutan · Listrik, Magnet, Modern",
+    href: "/#rak-kelas",
+    active: false,
+  },
+];
 
 export default function Navbar({ subjects = [] }: NavbarProps) {
   const pathname = usePathname() || "/";
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<OpenDropdown>(null);
+  const [trackedPathname, setTrackedPathname] = useState(pathname);
   const navRef = useRef<HTMLDivElement>(null);
+
+  // Tutup dropdown/drawer saat rute berubah tanpa memanggil setState di dalam useEffect
+  if (trackedPathname !== pathname) {
+    setTrackedPathname(pathname);
+    setMenuOpen(false);
+    setOpenDropdown(null);
+  }
 
   // Halaman ber-hero full-width: "/" dan "/modul/[subject]/[grade]"
   const isHeroPage =
@@ -28,14 +60,12 @@ export default function Navbar({ subjects = [] }: NavbarProps) {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
     };
-    handleScroll();
+    const frameId = window.requestAnimationFrame(handleScroll);
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [pathname]);
-
-  useEffect(() => {
-    setMenuOpen(false);
-    setOpenDropdown(null);
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -58,55 +88,48 @@ export default function Navbar({ subjects = [] }: NavbarProps) {
     };
   }, []);
 
-  const subjectItems =
-    subjects.length > 0
-      ? subjects
-      : [
-          {
-            slug: "fisika",
-            grade: "kelas-10",
-            name: "IPA (Fisika)",
-            gradeLabel: "Kelas X",
-            phase: "Fase E",
-            status: "active" as const,
-            teacherSlugs: ["fadhillah-umar"],
-            description: "",
-          },
-        ];
+  const activeFisikaEntry = subjects.find(
+    (s) => s.slug === "fisika" && s.status === "active"
+  );
+  const kelasXHref = activeFisikaEntry
+    ? `/modul/${activeFisikaEntry.slug}/${activeFisikaEntry.grade}`
+    : "/modul/fisika/kelas-10";
 
-  const isMateriActive = pathname.startsWith("/modul/");
-  const isInfoActive = pathname.startsWith("/panduan-guru");
-  const isStudioActive = pathname.startsWith("/studio");
+  const isKelasActive = pathname.startsWith("/modul/");
+  const isGuruActive =
+    pathname.startsWith("/panduan-guru") || pathname.startsWith("/studio");
 
-  const headerPositionClass = isHeroPage ? "fixed top-0 left-0 right-0" : "sticky top-0";
+  const headerPositionClass = isHeroPage
+    ? "fixed top-0 left-0 right-0"
+    : "sticky top-0";
   const headerSurfaceClass = isTransparent
-    ? "bg-gradient-to-b from-[#071829]/70 via-[#071829]/30 to-transparent border-b border-transparent"
-    : "bg-[#0f2942]/92 backdrop-blur-md shadow-md border-b border-white/10";
+    ? "bg-gradient-to-b from-[#071829]/72 via-[#071829]/32 to-transparent border-b border-transparent"
+    : "bg-[#0f2942]/94 backdrop-blur-md shadow-md border-b border-white/10";
 
   return (
     <header
-      className={`no-print z-40 text-white transition-all duration-300 ${headerPositionClass} ${headerSurfaceClass}`}
+      className={`no-print print:hidden z-40 text-white transition-all duration-300 ${headerPositionClass} ${headerSurfaceClass}`}
     >
       <div
         ref={navRef}
-        className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3"
+        className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3"
       >
         {/* Brand kiri */}
         <Link
           href="/"
-          className="flex items-center gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0e7490] rounded-lg"
+          className="flex items-center gap-2.5 min-w-0 shrink focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0e7490] rounded-lg"
           onClick={() => {
             setMenuOpen(false);
             setOpenDropdown(null);
           }}
         >
           <SchoolLogo className="w-9 h-9" />
-          <span className="flex flex-col leading-tight">
-            <span className="font-bold text-sm sm:text-base tracking-tight drop-shadow-xs">
-              E-Modul SMAM 18
+          <span className="flex flex-col leading-tight min-w-0">
+            <span className="font-bold text-sm sm:text-base tracking-tight drop-shadow-xs truncate">
+              E-Modul Fisika
             </span>
-            <span className="text-[11px] text-cyan-100/85 hidden sm:inline">
-              School of Champion · Jakarta
+            <span className="text-[11px] text-cyan-100/85 truncate hidden sm:inline">
+              SMA Muhammadiyah 18 Jakarta
             </span>
           </span>
         </Link>
@@ -114,11 +137,11 @@ export default function Navbar({ subjects = [] }: NavbarProps) {
         {/* Menu desktop */}
         <nav
           aria-label="Navigasi utama"
-          className="hidden md:flex items-center gap-1"
+          className="hidden md:flex items-center gap-1 shrink-0"
         >
           <Link
             href="/"
-            className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+            className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
               pathname === "/"
                 ? isTransparent
                   ? "bg-white/18 text-white backdrop-blur-xs"
@@ -129,27 +152,27 @@ export default function Navbar({ subjects = [] }: NavbarProps) {
             Beranda
           </Link>
 
-          {/* Dropdown Materi Ajar */}
+          {/* Dropdown Kelas Fisika */}
           <div className="relative">
             <button
               type="button"
-              aria-expanded={openDropdown === "materi"}
+              aria-expanded={openDropdown === "kelas"}
               onClick={() =>
-                setOpenDropdown((prev) => (prev === "materi" ? null : "materi"))
+                setOpenDropdown((prev) => (prev === "kelas" ? null : "kelas"))
               }
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
-                isMateriActive || openDropdown === "materi"
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
+                isKelasActive || openDropdown === "kelas"
                   ? isTransparent
                     ? "bg-white/18 text-white"
                     : "bg-[#0e7490] text-white"
                   : "text-slate-100 hover:bg-white/12 hover:text-white"
               }`}
             >
-              <span>Materi Ajar</span>
+              <span>Kelas Fisika</span>
               <svg
                 viewBox="0 0 24 24"
                 className={`w-4 h-4 transition-transform ${
-                  openDropdown === "materi" ? "rotate-180" : ""
+                  openDropdown === "kelas" ? "rotate-180" : ""
                 }`}
                 fill="none"
                 stroke="currentColor"
@@ -162,80 +185,68 @@ export default function Navbar({ subjects = [] }: NavbarProps) {
               </svg>
             </button>
 
-            {openDropdown === "materi" ? (
+            {openDropdown === "kelas" ? (
               <div className="absolute right-0 mt-2 w-72 rounded-2xl bg-white text-[#1e293b] shadow-xl border border-slate-200 p-2 z-50">
                 <p className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#64748b]">
-                  Daftar Mata Pelajaran
+                  Tingkat Kelas Fisika
                 </p>
                 <div className="space-y-1">
-                  {subjectItems.map((subj) => {
-                    const active = subj.status === "active";
-                    return active ? (
-                      <Link
-                        key={`${subj.slug}-${subj.grade}`}
-                        href={`/modul/${subj.slug}/${subj.grade}`}
-                        onClick={() => setOpenDropdown(null)}
-                        className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl hover:bg-cyan-50 transition-colors"
-                      >
-                        <div>
-                          <p className="text-sm font-bold text-[#0f2942]">
-                            {subj.name}
-                          </p>
-                          <p className="text-xs text-[#64748b]">
-                            {subj.gradeLabel} · {subj.phase}
-                          </p>
-                        </div>
-                        <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-50 text-[#047857] border border-emerald-200">
+                  {PHYSICS_GRADES.map((item) => (
+                    <Link
+                      key={item.grade}
+                      href={item.grade === "kelas-10" ? kelasXHref : item.href}
+                      onClick={() => setOpenDropdown(null)}
+                      className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl transition-colors ${
+                        item.active
+                          ? "hover:bg-cyan-50"
+                          : "hover:bg-slate-50 opacity-85"
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <p className="text-sm font-bold text-[#0f2942]">
+                          {item.label}
+                        </p>
+                        <p className="text-xs text-[#64748b] truncate">
+                          {item.meta}
+                        </p>
+                      </div>
+                      {item.active ? (
+                        <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-50 text-[#047857] border border-emerald-200 shrink-0">
                           Aktif
                         </span>
-                      </Link>
-                    ) : (
-                      <Link
-                        key={`${subj.slug}-${subj.grade}`}
-                        href="/panduan-guru"
-                        onClick={() => setOpenDropdown(null)}
-                        className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl hover:bg-slate-50 transition-colors opacity-80"
-                      >
-                        <div>
-                          <p className="text-sm font-semibold text-[#1e293b]">
-                            {subj.name}
-                          </p>
-                          <p className="text-xs text-[#64748b]">
-                            {subj.gradeLabel} · {subj.phase}
-                          </p>
-                        </div>
-                        <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-50 text-[#d97706] border border-amber-200">
+                      ) : (
+                        <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-50 text-[#d97706] border border-amber-200 shrink-0">
                           Segera
                         </span>
-                      </Link>
-                    );
-                  })}
+                      )}
+                    </Link>
+                  ))}
                 </div>
               </div>
             ) : null}
           </div>
 
-          {/* Dropdown Informasi */}
+          {/* Dropdown Panduan & Guru (termasuk Studio v2.0) */}
           <div className="relative">
             <button
               type="button"
-              aria-expanded={openDropdown === "info"}
+              aria-expanded={openDropdown === "guru"}
               onClick={() =>
-                setOpenDropdown((prev) => (prev === "info" ? null : "info"))
+                setOpenDropdown((prev) => (prev === "guru" ? null : "guru"))
               }
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
-                isInfoActive || openDropdown === "info"
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
+                isGuruActive || openDropdown === "guru"
                   ? isTransparent
                     ? "bg-white/18 text-white"
                     : "bg-[#0e7490] text-white"
                   : "text-slate-100 hover:bg-white/12 hover:text-white"
               }`}
             >
-              <span>Informasi</span>
+              <span>Panduan &amp; Guru</span>
               <svg
                 viewBox="0 0 24 24"
                 className={`w-4 h-4 transition-transform ${
-                  openDropdown === "info" ? "rotate-180" : ""
+                  openDropdown === "guru" ? "rotate-180" : ""
                 }`}
                 fill="none"
                 stroke="currentColor"
@@ -248,13 +259,13 @@ export default function Navbar({ subjects = [] }: NavbarProps) {
               </svg>
             </button>
 
-            {openDropdown === "info" ? (
-              <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-white text-[#1e293b] shadow-xl border border-slate-200 p-2 z-50">
+            {openDropdown === "guru" ? (
+              <div className="absolute right-0 mt-2 w-72 rounded-2xl bg-white text-[#1e293b] shadow-xl border border-slate-200 p-2 z-50">
                 <p className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#64748b]">
-                  Tentang &amp; Standar Mutu
+                  Sumber Daya Guru
                 </p>
                 <Link
-                  href="/modul/fisika/kelas-10#tim-guru"
+                  href={`${kelasXHref}#tim-guru`}
                   onClick={() => setOpenDropdown(null)}
                   className="block px-3 py-2.5 rounded-xl hover:bg-cyan-50 transition-colors"
                 >
@@ -262,7 +273,7 @@ export default function Navbar({ subjects = [] }: NavbarProps) {
                     Profil Guru
                   </p>
                   <p className="text-xs text-[#64748b]">
-                    Tim pengampu serumpun Fisika X
+                    Tim pengampu serumpun Fisika SMAM 18
                   </p>
                 </Link>
                 <Link
@@ -274,27 +285,30 @@ export default function Navbar({ subjects = [] }: NavbarProps) {
                     Panduan Guru
                   </p>
                   <p className="text-xs text-[#64748b]">
-                    Media hibrida, checklist &amp; sitasi
+                    Media mandiri, checklist &amp; sitasi
                   </p>
+                </Link>
+                <div className="my-1 border-t border-slate-100" />
+                <Link
+                  href="/studio"
+                  onClick={() => setOpenDropdown(null)}
+                  className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl hover:bg-amber-50/70 transition-colors"
+                >
+                  <div>
+                    <p className="text-sm font-bold text-[#0f2942]">
+                      Studio (v2.0)
+                    </p>
+                    <p className="text-xs text-[#64748b]">
+                      Pratinjau generator draf PDF-to-JSON
+                    </p>
+                  </div>
+                  <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-50 text-[#d97706] border border-amber-200 shrink-0">
+                    Pratinjau
+                  </span>
                 </Link>
               </div>
             ) : null}
           </div>
-
-          {/* Tombol kecil Studio */}
-          <Link
-            href="/studio"
-            className={`ml-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${
-              isStudioActive
-                ? "bg-[#d97706] border-[#d97706] text-white"
-                : "bg-white/10 hover:bg-white/20 border-white/25 text-white"
-            }`}
-          >
-            <span>Studio</span>
-            <span className="text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-[#d97706] text-white leading-none">
-              Segera
-            </span>
-          </Link>
         </nav>
 
         {/* Toggle HP (<= 768px) */}
@@ -303,7 +317,7 @@ export default function Navbar({ subjects = [] }: NavbarProps) {
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-expanded={menuOpen}
           aria-label={menuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-          className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-white hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0e7490]"
+          className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-white hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0e7490] shrink-0"
         >
           {menuOpen ? (
             <svg
@@ -341,11 +355,10 @@ export default function Navbar({ subjects = [] }: NavbarProps) {
             <Link
               href="/"
               onClick={() => setMenuOpen(false)}
-              className={`block px-3.5 py-2.5 rounded-xl text-sm font-semibold ${
-                pathname === "/"
-                  ? "bg-[#0e7490] text-white"
-                  : "text-slate-100 hover:bg-white/10"
-              }`}
+              className={`block px-3.5 py-2.5 rounded-xl text-sm font-semibold ${pathname === "/"
+                ? "bg-[#0e7490] text-white"
+                : "text-slate-100 hover:bg-white/10"
+                }`}
             >
               Beranda
             </Link>
@@ -353,45 +366,35 @@ export default function Navbar({ subjects = [] }: NavbarProps) {
 
           <div className="space-y-1">
             <p className="px-3.5 text-[10px] font-bold uppercase tracking-wider text-cyan-300">
-              Materi Ajar
+              Kelas Fisika
             </p>
-            {subjectItems.map((subj) => {
-              const active = subj.status === "active";
-              return (
-                <Link
-                  key={`m-${subj.slug}-${subj.grade}`}
-                  href={
-                    active ? `/modul/${subj.slug}/${subj.grade}` : "/panduan-guru"
-                  }
-                  onClick={() => setMenuOpen(false)}
-                  className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-slate-100 hover:bg-white/10"
+            {PHYSICS_GRADES.map((item) => (
+              <Link
+                key={`m-${item.grade}`}
+                href={item.grade === "kelas-10" ? kelasXHref : item.href}
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm text-slate-100 hover:bg-white/10"
+              >
+                <span className="min-w-0 truncate">{item.label}</span>
+                <span
+                  className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full shrink-0 ${
+                    item.active
+                      ? "bg-[#047857] text-white"
+                      : "bg-[#d97706] text-white"
+                  }`}
                 >
-                  <span>
-                    {subj.name}{" "}
-                    <span className="text-slate-400 text-xs">
-                      ({subj.gradeLabel})
-                    </span>
-                  </span>
-                  <span
-                    className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
-                      active
-                        ? "bg-[#047857] text-white"
-                        : "bg-[#d97706] text-white"
-                    }`}
-                  >
-                    {active ? "Aktif" : "Segera"}
-                  </span>
-                </Link>
-              );
-            })}
+                  {item.active ? "Aktif" : "Segera"}
+                </span>
+              </Link>
+            ))}
           </div>
 
-          <div className="space-y-1">
+          <div className="space-y-1 pt-2 border-t border-white/10">
             <p className="px-3.5 text-[10px] font-bold uppercase tracking-wider text-cyan-300">
-              Informasi
+              Panduan &amp; Guru
             </p>
             <Link
-              href="/modul/fisika/kelas-10#tim-guru"
+              href={`${kelasXHref}#tim-guru`}
               onClick={() => setMenuOpen(false)}
               className="block px-3.5 py-2.5 rounded-xl text-sm text-slate-100 hover:bg-white/10"
             >
@@ -401,24 +404,21 @@ export default function Navbar({ subjects = [] }: NavbarProps) {
               href="/panduan-guru"
               onClick={() => setMenuOpen(false)}
               className={`block px-3.5 py-2.5 rounded-xl text-sm ${
-                isInfoActive
+                pathname.startsWith("/panduan-guru")
                   ? "bg-[#0e7490] text-white font-semibold"
                   : "text-slate-100 hover:bg-white/10"
               }`}
             >
               Panduan Guru
             </Link>
-          </div>
-
-          <div className="pt-2 border-t border-white/10">
             <Link
               href="/studio"
               onClick={() => setMenuOpen(false)}
-              className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/10 text-sm font-semibold text-white hover:bg-white/15"
+              className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm text-slate-100 hover:bg-white/10"
             >
-              <span>Studio Guru</span>
-              <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#d97706] text-white">
-                Segera
+              <span>Studio (v2.0)</span>
+              <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#d97706] text-white shrink-0">
+                Pratinjau
               </span>
             </Link>
           </div>

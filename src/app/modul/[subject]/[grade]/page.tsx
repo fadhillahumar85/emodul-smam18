@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import ModuleProgressBadge from "@/components/ModuleProgressBadge";
+import DashboardProgressPanel, {
+  type ProgressChapterItem,
+} from "@/components/DashboardProgressPanel";
+import ModuleCatalog, {
+  type CatalogChapterItem,
+} from "@/components/ModuleCatalog";
 import PhysicsHero from "@/components/PhysicsHero";
 import TeacherRoster from "@/components/TeacherRoster";
 import {
@@ -52,9 +57,42 @@ export default async function SubjectPage({
     getTeachersBySlugs(entry.teacherSlugs),
   ]);
 
-  const sem1 = modules.filter((m) => m.semester === 1);
-  const sem2 = modules.filter((m) => m.semester === 2);
   const firstChapter = modules[0];
+
+  const progressChapters: ProgressChapterItem[] = modules.map((mod) => ({
+    id: mod.id,
+    subjectSlug: mod.subjectSlug,
+    grade: mod.grade,
+    order: mod.order,
+    title: mod.title,
+    semester: mod.semester,
+  }));
+
+  const catalogChapters: CatalogChapterItem[] = modules.map((mod) => ({
+    id: mod.id,
+    subjectSlug: mod.subjectSlug,
+    grade: mod.grade,
+    semester: mod.semester,
+    order: mod.order,
+    title: mod.title,
+    subtitle: mod.subtitle,
+    coverImage: mod.coverImage,
+    ayatRef: mod.ayat.ref,
+    objectivesCount: mod.objectives.length,
+    phenomenaCount: mod.phenomena.length,
+    quizCount: mod.quiz.length,
+    searchText: [
+      `bab ${mod.order}`,
+      mod.title,
+      mod.subtitle,
+      mod.ayat.ref,
+      ...mod.objectives,
+      ...mod.conceptSections.map((s) => s.heading ?? s.title ?? ""),
+      ...mod.conceptSections.map((s) => s.summary ?? ""),
+    ]
+      .join(" ")
+      .toLowerCase(),
+  }));
 
   return (
     <div className="w-full">
@@ -85,10 +123,10 @@ export default async function SubjectPage({
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="text-xs sm:text-sm text-[#64748b] flex items-center gap-1.5"
+          className="text-xs sm:text-sm text-[#64748b] flex flex-wrap items-center gap-1.5"
         >
-          <Link href="/" className="hover:text-[#0e7490]">
-            Portal
+          <Link href="/" className="hover:text-[#0e7490] transition-colors">
+            Beranda
           </Link>
           <span>/</span>
           <span className="font-semibold text-[#0f2942]">
@@ -96,97 +134,35 @@ export default async function SubjectPage({
           </span>
         </nav>
 
-        {/* Semester Ganjil & Genap */}
-        {[
-          { label: "Semester Ganjil (1)", badge: "Semester Ganjil", items: sem1 },
-          { label: "Semester Genap (2)", badge: "Semester Genap", items: sem2 },
-        ].map((group) => (
-          <section key={group.label} className="space-y-5">
-            <div className="flex items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
-              <h2 className="text-xl sm:text-2xl font-bold text-[#0f2942]">
-                {group.label}
-              </h2>
-              <span className="text-xs font-semibold text-[#64748b] bg-white border border-slate-200 px-3 py-1 rounded-full">
-                {group.items.length} bab
-              </span>
-            </div>
+        {/* Dashboard Progres Belajar */}
+        <DashboardProgressPanel
+          chapters={progressChapters}
+          subjectSlug={entry.slug}
+          grade={entry.grade}
+          heading={`Progres Belajar ${entry.name} ${entry.gradeLabel}`}
+        />
 
-            {group.items.length === 0 ? (
-              <p className="text-sm text-[#64748b] italic">
-                Belum ada bab pada semester ini.
-              </p>
-            ) : (
-              <div className="grid gap-6 md:grid-cols-2">
-                {group.items.map((mod) => (
-                  <article
-                    key={mod.id}
-                    className="group rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs hover:shadow-lg hover:border-[#0e7490]/50 transition-all duration-300 flex flex-col justify-between"
-                  >
-                    <div>
-                      <Link
-                        href={`/modul/${mod.subjectSlug}/${mod.grade}/${mod.id}`}
-                        className="block relative aspect-[16/9] w-full overflow-hidden bg-[#0f2942]"
-                      >
-                        {mod.coverImage ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            src={mod.coverImage}
-                            alt={mod.title}
-                            loading="lazy"
-                            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                          />
-                        ) : (
-                          <div className="w-full h-full bg-gradient-to-br from-[#0f2942] to-[#0e7490]" />
-                        )}
-                        <div
-                          aria-hidden="true"
-                          className="absolute inset-0 bg-gradient-to-t from-[#071829]/75 via-[#071829]/10 to-[#071829]/25"
-                        />
-                        <span className="absolute top-3 left-3 text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#0f2942]/85 backdrop-blur-sm text-white border border-white/15">
-                          {group.badge}
-                        </span>
-                        <span className="absolute bottom-3 left-3 text-xs font-bold px-2.5 py-1 rounded-full bg-[#0e7490]/90 text-white">
-                          Bab {mod.order} · {mod.ayat.ref}
-                        </span>
-                      </Link>
+        {/* Katalog Bab dengan Pencarian, Filter Semester & Progress Bar */}
+        <section aria-labelledby="catalog-heading" className="space-y-5">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#0e7490]">
+              Daftar Bab Interaktif &bull; {entry.phase}
+            </p>
+            <h2
+              id="catalog-heading"
+              className="text-2xl sm:text-3xl font-extrabold text-[#0f2942] mt-1"
+            >
+              Jelajahi Bab Pembelajaran
+            </h2>
+          </div>
 
-                      <div className="p-5 sm:p-6">
-                        <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                          <span className="text-xs font-semibold text-[#047857]">
-                            {mod.objectives.length} TP · {mod.phenomena.length}{" "}
-                            fenomena · {mod.quiz.length} soal kuis
-                          </span>
-                          <ModuleProgressBadge
-                            subjectSlug={mod.subjectSlug}
-                            grade={mod.grade}
-                            chapterId={mod.id}
-                          />
-                        </div>
-
-                        <h3 className="text-lg sm:text-xl font-bold text-[#0f2942] leading-snug group-hover:text-[#0e7490] transition-colors">
-                          {mod.title}
-                        </h3>
-                        <p className="mt-1.5 text-sm text-[#64748b] leading-relaxed">
-                          {mod.subtitle}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="px-5 sm:px-6 pb-5 sm:pb-6">
-                      <Link
-                        href={`/modul/${mod.subjectSlug}/${mod.grade}/${mod.id}`}
-                        className="inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0e7490] hover:bg-[#0b5d73] text-white text-sm font-semibold transition-colors"
-                      >
-                        <span>Buka Bab</span>
-                        <span aria-hidden="true">&rarr;</span>
-                      </Link>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            )}
-          </section>
-        ))}
+          <ModuleCatalog
+            chapters={catalogChapters}
+            showGradeTabs={false}
+            groupBySemester={true}
+            columns={2}
+          />
+        </section>
 
         {/* Profil Guru Serumpun */}
         <div id="tim-guru" className="scroll-mt-24">
