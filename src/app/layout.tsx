@@ -1,46 +1,43 @@
 import type { Metadata, Viewport } from "next";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import { getSubjects } from "@/lib/contentRepository";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "E-Modul Fisika SMAM 18 Jakarta — School of Champion",
-    template: "%s | E-Modul Fisika SMAM 18 Jakarta",
+    default: "E-Modul SMAM 18 | Portal Pembelajaran SMA Muhammadiyah 18 Jakarta",
+    template: "%s | E-Modul SMAM 18 Jakarta",
   },
   description:
-    "Portal e-modul Fisika interaktif SMA Muhammadiyah 18 Jakarta berbasis Experiential Learning (David Kolb), Virtual Lab SVG/Canvas, dan integrasi nilai ISMUBA serta antikorupsi.",
-  applicationName: "E-Modul Fisika SMAM 18 Jakarta",
-  authors: [{ name: "Fadhillah Umar, S.Pd." }],
+    "Portal pembelajaran digital resmi SMA Muhammadiyah 18 Jakarta untuk seluruh mata pelajaran Kelas X, XI, dan XII.",
+  applicationName: "E-Modul SMAM 18 Jakarta",
+  authors: [{ name: "SMA Muhammadiyah 18 Jakarta" }],
   keywords: [
     "E-Modul",
     "SMAM 18 Jakarta",
     "SMA Muhammadiyah 18 Jakarta",
-    "Fisika Kelas X",
-    "Fase E",
-    "Experiential Learning",
-    "Virtual Lab",
+    "School of Champion",
+    "Portal Pembelajaran Digital",
+    "Kurikulum Merdeka",
+    "Kelas X XI XII",
   ],
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f2942",
+  themeColor: "#071627",
   width: "device-width",
   initialScale: 1,
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const subjects = await getSubjects();
-
   return (
     <html lang="id" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-[#f8fafc] text-[#1e293b]">
-        <Navbar subjects={subjects} />
+      <body className="min-h-full flex flex-col portal-canvas text-[#0f172a]">
+        <Navbar />
         <main className="flex-1 w-full min-w-0">{children}</main>
         <Footer />
       </body>

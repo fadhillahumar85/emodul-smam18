@@ -3,62 +3,35 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import {
+  ArrowRightIcon,
+  ChevronDownIcon,
+  MenuIcon,
+  XIcon,
+} from "@/components/PortalIcons";
 import SchoolLogo from "@/components/SchoolLogo";
-import type { SubjectEntry } from "@/types/emodul";
 
-interface NavbarProps {
-  subjects?: SubjectEntry[];
-}
-
-type OpenDropdown = "kelas" | "guru" | null;
-
-const PHYSICS_GRADES = [
-  {
-    grade: "kelas-10",
-    label: "Fisika Kelas X",
-    meta: "Fase E · 3 Bab Interaktif",
-    href: "/modul/fisika/kelas-10",
-    active: true,
-  },
-  {
-    grade: "kelas-11",
-    label: "Fisika Kelas XI",
-    meta: "Fase F · Mekanika, Fluida, Gelombang",
-    href: "/#rak-kelas",
-    active: false,
-  },
-  {
-    grade: "kelas-12",
-    label: "Fisika Kelas XII",
-    meta: "Fase F Lanjutan · Listrik, Magnet, Modern",
-    href: "/#rak-kelas",
-    active: false,
-  },
-];
-
-export default function Navbar({ subjects = [] }: NavbarProps) {
+export default function Navbar() {
   const pathname = usePathname() || "/";
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<OpenDropdown>(null);
+  const [guruOpen, setGuruOpen] = useState(false);
   const [trackedPathname, setTrackedPathname] = useState(pathname);
   const navRef = useRef<HTMLDivElement>(null);
 
-  // Tutup dropdown/drawer saat rute berubah tanpa memanggil setState di dalam useEffect
   if (trackedPathname !== pathname) {
     setTrackedPathname(pathname);
     setMenuOpen(false);
-    setOpenDropdown(null);
+    setGuruOpen(false);
   }
 
-  // Halaman ber-hero full-width: "/" dan "/modul/[subject]/[grade]"
   const isHeroPage =
     pathname === "/" || /^\/modul\/[^/]+\/[^/]+\/?$/.test(pathname);
   const isTransparent = isHeroPage && !scrolled && !menuOpen;
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
+      setScrolled(window.scrollY > 36);
     };
     const frameId = window.requestAnimationFrame(handleScroll);
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -71,12 +44,12 @@ export default function Navbar({ subjects = [] }: NavbarProps) {
   useEffect(() => {
     const handleOutside = (event: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(event.target as Node)) {
-        setOpenDropdown(null);
+        setGuruOpen(false);
       }
     };
     const handleKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setOpenDropdown(null);
+        setGuruOpen(false);
         setMenuOpen(false);
       }
     };
@@ -88,14 +61,6 @@ export default function Navbar({ subjects = [] }: NavbarProps) {
     };
   }, []);
 
-  const activeFisikaEntry = subjects.find(
-    (s) => s.slug === "fisika" && s.status === "active"
-  );
-  const kelasXHref = activeFisikaEntry
-    ? `/modul/${activeFisikaEntry.slug}/${activeFisikaEntry.grade}`
-    : "/modul/fisika/kelas-10";
-
-  const isKelasActive = pathname.startsWith("/modul/");
   const isGuruActive =
     pathname.startsWith("/panduan-guru") || pathname.startsWith("/studio");
 
@@ -103,8 +68,8 @@ export default function Navbar({ subjects = [] }: NavbarProps) {
     ? "fixed top-0 left-0 right-0"
     : "sticky top-0";
   const headerSurfaceClass = isTransparent
-    ? "bg-gradient-to-b from-[#071829]/72 via-[#071829]/32 to-transparent border-b border-transparent"
-    : "bg-[#0f2942]/94 backdrop-blur-md shadow-md border-b border-white/10";
+    ? "bg-gradient-to-b from-[#071627]/80 via-[#071627]/35 to-transparent border-b border-transparent"
+    : "bg-[#071627]/94 backdrop-blur-xl shadow-lg shadow-[#05101d]/25 border-b border-white/10";
 
   return (
     <header
@@ -112,314 +77,227 @@ export default function Navbar({ subjects = [] }: NavbarProps) {
     >
       <div
         ref={navRef}
-        className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3"
+        className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-[70px] flex items-center justify-between gap-2 sm:gap-4"
       >
-        {/* Brand kiri */}
+        {/* Brand SMAM 18 */}
         <Link
           href="/"
-          className="flex items-center gap-2.5 min-w-0 shrink focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0e7490] rounded-lg"
+          className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] rounded-xl"
           onClick={() => {
             setMenuOpen(false);
-            setOpenDropdown(null);
+            setGuruOpen(false);
           }}
         >
-          <SchoolLogo className="w-9 h-9" />
+          <SchoolLogo className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl" />
           <span className="flex flex-col leading-tight min-w-0">
-            <span className="font-bold text-sm sm:text-base tracking-tight drop-shadow-xs truncate">
-              E-Modul Fisika
+            <span className="font-extrabold text-sm sm:text-base tracking-tight text-white truncate">
+              E-Modul SMAM 18
             </span>
-            <span className="text-[11px] text-cyan-100/85 truncate hidden sm:inline">
-              SMA Muhammadiyah 18 Jakarta
+            <span className="text-[11px] text-teal-100/80 truncate hidden sm:inline">
+              School of Champion &bull; Jakarta
             </span>
           </span>
         </Link>
 
-        {/* Menu desktop */}
+        {/* Navigasi Desktop */}
         <nav
           aria-label="Navigasi utama"
-          className="hidden md:flex items-center gap-1 shrink-0"
+          className="hidden md:flex items-center gap-1 lg:gap-1.5 shrink-0"
         >
           <Link
             href="/"
-            className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
+            className={`px-3 lg:px-3.5 py-2 rounded-xl text-sm font-medium transition-colors whitespace-nowrap ${
               pathname === "/"
-                ? isTransparent
-                  ? "bg-white/18 text-white backdrop-blur-xs"
-                  : "bg-[#0e7490] text-white"
-                : "text-slate-100 hover:bg-white/12 hover:text-white"
+                ? "bg-white/14 text-white border border-white/15"
+                : "text-slate-200 hover:bg-white/10 hover:text-white border border-transparent"
             }`}
           >
             Beranda
           </Link>
 
-          {/* Dropdown Kelas Fisika */}
+          <Link
+            href="/#katalog"
+            className="px-3 lg:px-3.5 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white transition-colors whitespace-nowrap"
+          >
+            Katalog Mapel
+          </Link>
+
+          <Link
+            href="/#jenjang"
+            className="px-3 lg:px-3.5 py-2 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white transition-colors whitespace-nowrap"
+          >
+            Jenjang Kelas
+          </Link>
+
+          {/* Dropdown Guru & Panduan */}
           <div className="relative">
             <button
               type="button"
-              aria-expanded={openDropdown === "kelas"}
-              onClick={() =>
-                setOpenDropdown((prev) => (prev === "kelas" ? null : "kelas"))
-              }
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
-                isKelasActive || openDropdown === "kelas"
-                  ? isTransparent
-                    ? "bg-white/18 text-white"
-                    : "bg-[#0e7490] text-white"
-                  : "text-slate-100 hover:bg-white/12 hover:text-white"
+              aria-expanded={guruOpen}
+              onClick={() => setGuruOpen((prev) => !prev)}
+              className={`inline-flex items-center gap-1.5 px-3 lg:px-3.5 py-2 rounded-xl text-sm font-medium transition-colors whitespace-nowrap ${
+                isGuruActive || guruOpen
+                  ? "bg-white/14 text-white border border-white/15"
+                  : "text-slate-200 hover:bg-white/10 hover:text-white border border-transparent"
               }`}
             >
-              <span>Kelas Fisika</span>
-              <svg
-                viewBox="0 0 24 24"
-                className={`w-4 h-4 transition-transform ${
-                  openDropdown === "kelas" ? "rotate-180" : ""
+              <span>Guru &amp; Panduan</span>
+              <ChevronDownIcon
+                className={`w-4 h-4 transition-transform duration-200 ${
+                  guruOpen ? "rotate-180" : ""
                 }`}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
+              />
             </button>
 
-            {openDropdown === "kelas" ? (
-              <div className="absolute right-0 mt-2 w-72 rounded-2xl bg-white text-[#1e293b] shadow-xl border border-slate-200 p-2 z-50">
+            {guruOpen ? (
+              <div className="absolute right-0 mt-2.5 w-72 rounded-2xl bg-white text-[#0f172a] shadow-2xl shadow-[#071627]/20 border border-slate-200/90 p-2 z-50">
                 <p className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#64748b]">
-                  Tingkat Kelas Fisika
+                  Sumber Daya Pendidik
                 </p>
-                <div className="space-y-1">
-                  {PHYSICS_GRADES.map((item) => (
-                    <Link
-                      key={item.grade}
-                      href={item.grade === "kelas-10" ? kelasXHref : item.href}
-                      onClick={() => setOpenDropdown(null)}
-                      className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl transition-colors ${
-                        item.active
-                          ? "hover:bg-cyan-50"
-                          : "hover:bg-slate-50 opacity-85"
-                      }`}
-                    >
-                      <div className="min-w-0">
-                        <p className="text-sm font-bold text-[#0f2942]">
-                          {item.label}
-                        </p>
-                        <p className="text-xs text-[#64748b] truncate">
-                          {item.meta}
-                        </p>
-                      </div>
-                      {item.active ? (
-                        <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-50 text-[#047857] border border-emerald-200 shrink-0">
-                          Aktif
-                        </span>
-                      ) : (
-                        <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-50 text-[#d97706] border border-amber-200 shrink-0">
-                          Segera
-                        </span>
-                      )}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            ) : null}
-          </div>
-
-          {/* Dropdown Panduan & Guru (termasuk Studio v2.0) */}
-          <div className="relative">
-            <button
-              type="button"
-              aria-expanded={openDropdown === "guru"}
-              onClick={() =>
-                setOpenDropdown((prev) => (prev === "guru" ? null : "guru"))
-              }
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
-                isGuruActive || openDropdown === "guru"
-                  ? isTransparent
-                    ? "bg-white/18 text-white"
-                    : "bg-[#0e7490] text-white"
-                  : "text-slate-100 hover:bg-white/12 hover:text-white"
-              }`}
-            >
-              <span>Panduan &amp; Guru</span>
-              <svg
-                viewBox="0 0 24 24"
-                className={`w-4 h-4 transition-transform ${
-                  openDropdown === "guru" ? "rotate-180" : ""
-                }`}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </button>
-
-            {openDropdown === "guru" ? (
-              <div className="absolute right-0 mt-2 w-72 rounded-2xl bg-white text-[#1e293b] shadow-xl border border-slate-200 p-2 z-50">
-                <p className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#64748b]">
-                  Sumber Daya Guru
-                </p>
-                <Link
-                  href={`${kelasXHref}#tim-guru`}
-                  onClick={() => setOpenDropdown(null)}
-                  className="block px-3 py-2.5 rounded-xl hover:bg-cyan-50 transition-colors"
-                >
-                  <p className="text-sm font-bold text-[#0f2942]">
-                    Profil Guru
-                  </p>
-                  <p className="text-xs text-[#64748b]">
-                    Tim pengampu serumpun Fisika SMAM 18
-                  </p>
-                </Link>
                 <Link
                   href="/panduan-guru"
-                  onClick={() => setOpenDropdown(null)}
-                  className="block px-3 py-2.5 rounded-xl hover:bg-cyan-50 transition-colors"
+                  onClick={() => setGuruOpen(false)}
+                  className="block px-3 py-2.5 rounded-xl hover:bg-teal-50/80 transition-colors"
                 >
-                  <p className="text-sm font-bold text-[#0f2942]">
-                    Panduan Guru
+                  <p className="text-sm font-bold text-[#071627]">
+                    Panduan Penyusunan
                   </p>
-                  <p className="text-xs text-[#64748b]">
-                    Media mandiri, checklist &amp; sitasi
+                  <p className="text-xs text-[#64748b] mt-0.5">
+                    Checklist mutu, struktur bab &amp; aturan sitasi
                   </p>
                 </Link>
-                <div className="my-1 border-t border-slate-100" />
+                <Link
+                  href="/panduan-guru#media"
+                  onClick={() => setGuruOpen(false)}
+                  className="block px-3 py-2.5 rounded-xl hover:bg-teal-50/80 transition-colors"
+                >
+                  <p className="text-sm font-bold text-[#071627]">
+                    Standar Media Mandiri
+                  </p>
+                  <p className="text-xs text-[#64748b] mt-0.5">
+                    Penempatan aset ringan &amp; server sekolah
+                  </p>
+                </Link>
+                <div className="my-1.5 border-t border-slate-100" />
                 <Link
                   href="/studio"
-                  onClick={() => setOpenDropdown(null)}
-                  className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl hover:bg-amber-50/70 transition-colors"
+                  onClick={() => setGuruOpen(false)}
+                  className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl hover:bg-amber-50/80 transition-colors"
                 >
-                  <div>
-                    <p className="text-sm font-bold text-[#0f2942]">
-                      Studio (v2.0)
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold text-[#071627]">
+                      Studio E-Modul (v2.0)
                     </p>
-                    <p className="text-xs text-[#64748b]">
-                      Pratinjau generator draf PDF-to-JSON
+                    <p className="text-xs text-[#64748b] mt-0.5">
+                      Pratinjau generator draf modul guru
                     </p>
                   </div>
-                  <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-50 text-[#d97706] border border-amber-200 shrink-0">
-                    Pratinjau
+                  <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-50 text-[#b45309] border border-amber-200 shrink-0">
+                    v2.0
                   </span>
                 </Link>
               </div>
             ) : null}
           </div>
+
+          {/* CTA Kanan */}
+          <Link
+            href="/#katalog"
+            className="ml-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#0F766E] via-[#0D9488] to-[#D99B26] hover:brightness-110 transition-all shadow-md shadow-[#0F766E]/25 ring-1 ring-white/20 whitespace-nowrap"
+          >
+            <span>Pilih Mapel</span>
+            <ArrowRightIcon className="w-3.5 h-3.5" />
+          </Link>
         </nav>
 
-        {/* Toggle HP (<= 768px) */}
+        {/* Tombol Menu HP */}
         <button
           type="button"
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-expanded={menuOpen}
           aria-label={menuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-          className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-white hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0e7490] shrink-0"
+          className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl text-white hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] shrink-0"
         >
           {menuOpen ? (
-            <svg
-              viewBox="0 0 24 24"
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-            >
-              <path d="M18 6 6 18M6 6l12 12" />
-            </svg>
+            <XIcon className="w-6 h-6" />
           ) : (
-            <svg
-              viewBox="0 0 24 24"
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-            >
-              <path d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
+            <MenuIcon className="w-6 h-6" />
           )}
         </button>
       </div>
 
-      {/* Drawer menu HP */}
+      {/* Drawer Menu HP */}
       {menuOpen ? (
         <nav
           aria-label="Navigasi seluler"
-          className="md:hidden border-t border-white/10 bg-[#091b2d]/98 backdrop-blur-md px-4 py-4 space-y-4 shadow-xl"
+          className="md:hidden border-t border-white/10 bg-[#071627]/98 backdrop-blur-xl px-4 py-4 space-y-3 shadow-2xl max-h-[calc(100vh-4rem)] overflow-y-auto"
         >
-          <div>
+          <div className="space-y-1">
             <Link
               href="/"
               onClick={() => setMenuOpen(false)}
-              className={`block px-3.5 py-2.5 rounded-xl text-sm font-semibold ${pathname === "/"
-                ? "bg-[#0e7490] text-white"
-                : "text-slate-100 hover:bg-white/10"
-                }`}
-            >
-              Beranda
-            </Link>
-          </div>
-
-          <div className="space-y-1">
-            <p className="px-3.5 text-[10px] font-bold uppercase tracking-wider text-cyan-300">
-              Kelas Fisika
-            </p>
-            {PHYSICS_GRADES.map((item) => (
-              <Link
-                key={`m-${item.grade}`}
-                href={item.grade === "kelas-10" ? kelasXHref : item.href}
-                onClick={() => setMenuOpen(false)}
-                className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm text-slate-100 hover:bg-white/10"
-              >
-                <span className="min-w-0 truncate">{item.label}</span>
-                <span
-                  className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full shrink-0 ${
-                    item.active
-                      ? "bg-[#047857] text-white"
-                      : "bg-[#d97706] text-white"
-                  }`}
-                >
-                  {item.active ? "Aktif" : "Segera"}
-                </span>
-              </Link>
-            ))}
-          </div>
-
-          <div className="space-y-1 pt-2 border-t border-white/10">
-            <p className="px-3.5 text-[10px] font-bold uppercase tracking-wider text-cyan-300">
-              Panduan &amp; Guru
-            </p>
-            <Link
-              href={`${kelasXHref}#tim-guru`}
-              onClick={() => setMenuOpen(false)}
-              className="block px-3.5 py-2.5 rounded-xl text-sm text-slate-100 hover:bg-white/10"
-            >
-              Profil Guru
-            </Link>
-            <Link
-              href="/panduan-guru"
-              onClick={() => setMenuOpen(false)}
-              className={`block px-3.5 py-2.5 rounded-xl text-sm ${
-                pathname.startsWith("/panduan-guru")
-                  ? "bg-[#0e7490] text-white font-semibold"
+              className={`block px-3.5 py-2.5 rounded-xl text-sm font-semibold ${
+                pathname === "/"
+                  ? "bg-[#0F766E] text-white"
                   : "text-slate-100 hover:bg-white/10"
               }`}
             >
-              Panduan Guru
+              Beranda
+            </Link>
+            <Link
+              href="/#katalog"
+              onClick={() => setMenuOpen(false)}
+              className="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-100 hover:bg-white/10"
+            >
+              Katalog Mapel
+            </Link>
+            <Link
+              href="/#jenjang"
+              onClick={() => setMenuOpen(false)}
+              className="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-100 hover:bg-white/10"
+            >
+              Jenjang Kelas
+            </Link>
+          </div>
+
+          <div className="pt-2 border-t border-white/10 space-y-1">
+            <p className="px-3.5 py-1 text-[10px] font-bold uppercase tracking-wider text-teal-300">
+              Guru &amp; Panduan
+            </p>
+            <Link
+              href="/panduan-guru"
+              onClick={() => setMenuOpen(false)}
+              className="block px-3.5 py-2.5 rounded-xl text-sm text-slate-100 hover:bg-white/10"
+            >
+              Panduan Penyusunan
+            </Link>
+            <Link
+              href="/panduan-guru#media"
+              onClick={() => setMenuOpen(false)}
+              className="block px-3.5 py-2.5 rounded-xl text-sm text-slate-100 hover:bg-white/10"
+            >
+              Standar Media Mandiri
             </Link>
             <Link
               href="/studio"
               onClick={() => setMenuOpen(false)}
               className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm text-slate-100 hover:bg-white/10"
             >
-              <span>Studio (v2.0)</span>
-              <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#d97706] text-white shrink-0">
-                Pratinjau
+              <span>Studio E-Modul (v2.0)</span>
+              <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#D99B26] text-[#071627] shrink-0">
+                v2.0
               </span>
+            </Link>
+          </div>
+
+          <div className="pt-2 border-t border-white/10">
+            <Link
+              href="/#katalog"
+              onClick={() => setMenuOpen(false)}
+              className="inline-flex w-full items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#0F766E] via-[#0D9488] to-[#D99B26] shadow-md"
+            >
+              <span>Pilih Mapel</span>
+              <ArrowRightIcon className="w-4 h-4" />
             </Link>
           </div>
         </nav>

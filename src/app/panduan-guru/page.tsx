@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRightIcon, CheckCircleIcon } from "@/components/PortalIcons";
 
 export const metadata: Metadata = {
   title: "Panduan Guru & Standar Mutu E-Modul",
@@ -35,7 +36,7 @@ const MEDIA_MATRIX = [
   {
     type: "PDF Tebal (Buku / Modul / Lampiran)",
     place: "Server media sekolah (NEXT_PUBLIC_MEDIA_BASE_URL)",
-    why: "Tidak membebani repositori Git maupun bandwidth Vercel.",
+    why: "Tidak membebani repositori Git maupun kapasitas hosting web sekolah.",
     rule: "Tombol Pratinjau PDF & Unduh PDF",
   },
 ];
@@ -45,7 +46,7 @@ const SCHOOL_CHECKLIST = [
   "Ayat Al-Qur'an atau Hadist yang relevan dengan substansi setiap bab (integrasi ISMUBA).",
   "Tujuan Pembelajaran (TP) tertulis eksplisit di Beranda Bab.",
   "Tiga komponen media tersedia di setiap bab: Materi tertulis, Presentasi (SlideDeckViewer + opsi unduh .pptx), dan Video Pembelajaran (.mp4 mandiri).",
-  "Alur 4 tahap Experiential Learning (David Kolb): Fenomena, Virtual Lab/Eksplorasi, Konsep, Aksi & Evaluasi.",
+  "Alur 4 tahap Experiential Learning (David Kolb): Fenomena, Eksplorasi Interaktif/Virtual Lab, Konsep, Aksi & Evaluasi.",
   "Integrasi nilai Antikorupsi (kejujuran data, disiplin, larangan plagiarisme, wajib sitasi tepercaya) serta 7 KAIH.",
   "Soal hitungan mengutamakan logika konsep dengan bilangan bulat atau pecahan sederhana (Fisika: g = 10 m/s²).",
 ];
@@ -66,75 +67,82 @@ const AVOID_SOURCES = [
 
 export default function TeacherGuidePage() {
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
       {/* Breadcrumb */}
       <nav
         aria-label="Breadcrumb"
         className="text-xs sm:text-sm text-[#64748b] flex flex-wrap items-center gap-1.5"
       >
-        <Link href="/" className="hover:text-[#0e7490] transition-colors">
+        <Link href="/" className="hover:text-[#0F766E] transition-colors">
           Beranda
         </Link>
         <span>/</span>
-        <span className="font-semibold text-[#0f2942]">Panduan Guru</span>
+        <span className="font-semibold text-[#071627]">Panduan Guru</span>
       </nav>
 
       {/* Header */}
-      <header className="rounded-2xl bg-gradient-to-br from-[#071829] via-[#0f2942] to-[#0e7490] text-white p-6 sm:p-8 shadow-sm">
-        <span className="inline-flex items-center gap-2 rounded-full bg-white/12 border border-white/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-cyan-100">
-          <span className="w-2 h-2 rounded-full bg-[#d97706]" />
-          <span>Standar Bersama &bull; SMA Muhammadiyah 18 Jakarta</span>
-        </span>
-        <h1 className="mt-3 text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-          Panduan Guru Penyusun E-Modul
-        </h1>
-        <p className="mt-3 text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed">
-          Rujukan praktis arsitektur <strong>media mandiri self-hosted</strong>{" "}
-          sekolah: menjaga aplikasi tetap cepat, bebas batas layanan gratis,
-          akurat secara keilmuan, dan selaras dengan instrumen mutu e-modul
-          sekolah.
-        </p>
+      <header className="relative overflow-hidden rounded-3xl hero-flagship-bg text-white p-6 sm:p-8 md:p-10 shadow-[0_20px_50px_-22px_rgba(7,22,39,0.5)] border border-white/10">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-16 -top-16 w-64 h-64 rounded-full bg-amber-400/12 blur-3xl"
+        />
+        <div className="relative z-10 space-y-3 max-w-3xl">
+          <span className="inline-flex items-center gap-2 rounded-full backdrop-blur-md bg-white/10 border border-white/15 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-teal-100">
+            <span className="w-2 h-2 rounded-full bg-[#D99B26]" />
+            <span>Standar Bersama &bull; SMA Muhammadiyah 18 Jakarta</span>
+          </span>
+          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            Panduan Guru Penyusun E-Modul
+          </h1>
+          <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+            Rujukan praktis arsitektur{" "}
+            <strong className="text-white">media mandiri self-hosted</strong>{" "}
+            sekolah: menjaga portal tetap cepat, bebas batas layanan pihak
+            ketiga, akurat secara keilmuan, dan selaras dengan instrumen mutu
+            SMA Muhammadiyah 18 Jakarta.
+          </p>
+        </div>
       </header>
 
       {/* Visi Server Mandiri */}
-      <section className="rounded-2xl border border-cyan-200 bg-cyan-50/70 p-5 sm:p-6 text-sm text-[#1e293b] space-y-2">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-[#0e7490]">
-          Arsitektur Media
+      <section className="rounded-3xl border border-teal-200 bg-teal-50/60 p-5 sm:p-6 text-sm text-[#0f172a] space-y-2 shadow-xs">
+        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0F766E]">
+          Arsitektur Mandiri Sekolah
         </p>
-        <h2 className="font-bold text-[#0f2942] text-base sm:text-lg">
+        <h2 className="font-extrabold text-[#071627] text-base sm:text-lg">
           Prinsip Kemandirian Media Sekolah
         </h2>
-        <p className="leading-relaxed">
+        <p className="leading-relaxed text-[#334155]">
           Platform ini dirancang 100% mandiri di bawah kendali sekolah. Aset
           berat seperti video{" "}
-          <code className="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-cyan-200 text-[#0e7490]">
+          <code className="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-teal-200 text-[#0F766E]">
             .mp4
           </code>{" "}
           (kompresi 720p H.264 / HLS), lampiran presentasi asli{" "}
-          <code className="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-cyan-200 text-[#0e7490]">
+          <code className="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-teal-200 text-[#0F766E]">
             .pptx
           </code>
           , dan buku referensi{" "}
-          <code className="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-cyan-200 text-[#0e7490]">
+          <code className="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-teal-200 text-[#0F766E]">
             .pdf
           </code>{" "}
           disimpan di server media sekolah dan dihubungkan melalui variabel{" "}
-          <code className="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-cyan-200 text-[#0e7490] break-all">
+          <code className="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-teal-200 text-[#0F766E] break-all">
             NEXT_PUBLIC_MEDIA_BASE_URL
           </code>{" "}
-          — sehingga repositori Git/Vercel tetap ramping dan tidak bergantung
-          pada platform pihak ketiga.
+          — sehingga repositori tetap ramping dan tidak bergantung pada platform
+          pihak ketiga.
         </p>
       </section>
 
       {/* Strategi Media Mandiri */}
-      <section className="space-y-4">
+      <section id="media" className="scroll-mt-24 space-y-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-[#0e7490]">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0F766E]">
             Bagian 01
           </p>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-[#0f2942] mt-1">
-            Strategi Penempatan Media Mandiri
+          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#071627] mt-1">
+            Standar Platform &amp; Penempatan Media Mandiri
           </h2>
           <p className="text-sm text-[#64748b] mt-1">
             Tempatkan setiap jenis file pada jalur yang tepat agar aplikasi
@@ -142,10 +150,10 @@ export default function TeacherGuidePage() {
           </p>
         </div>
 
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs max-w-full">
+        <div className="overflow-x-auto rounded-3xl border border-slate-200/80 bg-white shadow-[0_4px_24px_-8px_rgba(15,23,42,0.08)] max-w-full">
           <table className="w-full text-left text-sm border-collapse min-w-[640px]">
             <thead>
-              <tr className="bg-[#f8fafc] border-b border-slate-200 text-xs uppercase tracking-wider text-[#0f2942]">
+              <tr className="bg-[#f4f7fa] border-b border-slate-200 text-xs uppercase tracking-wider text-[#071627]">
                 <th className="py-3.5 px-4 font-bold">Jenis Media</th>
                 <th className="py-3.5 px-4 font-bold">Tempat Penyimpanan</th>
                 <th className="py-3.5 px-4 font-bold">Alasan</th>
@@ -154,16 +162,16 @@ export default function TeacherGuidePage() {
             </thead>
             <tbody className="divide-y divide-slate-100">
               {MEDIA_MATRIX.map((row) => (
-                <tr key={row.type} className="hover:bg-slate-50/70">
-                  <td className="py-3.5 px-4 font-semibold text-[#0f2942]">
+                <tr key={row.type} className="hover:bg-teal-50/30">
+                  <td className="py-3.5 px-4 font-semibold text-[#071627]">
                     {row.type}
                   </td>
-                  <td className="py-3.5 px-4 font-mono text-xs text-[#0e7490]">
+                  <td className="py-3.5 px-4 font-mono text-xs text-[#0F766E]">
                     {row.place}
                   </td>
-                  <td className="py-3.5 px-4 text-[#1e293b]">{row.why}</td>
+                  <td className="py-3.5 px-4 text-[#334155]">{row.why}</td>
                   <td className="py-3.5 px-4">
-                    <span className="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-[#d97706] border border-amber-200">
+                    <span className="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
                       {row.rule}
                     </span>
                   </td>
@@ -175,12 +183,12 @@ export default function TeacherGuidePage() {
       </section>
 
       {/* Checklist Mutu E-Modul */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
+      <section className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-[0_4px_24px_-8px_rgba(15,23,42,0.08)] space-y-5">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-[#0e7490]">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0F766E]">
             Bagian 02
           </p>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-[#0f2942] mt-1">
+          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#071627] mt-1">
             Checklist Mutu E-Modul Sekolah
           </h2>
           <p className="text-sm text-[#64748b] mt-1">
@@ -194,9 +202,7 @@ export default function TeacherGuidePage() {
               key={item}
               className="flex items-start gap-3 text-sm text-[#1e293b]"
             >
-              <span className="mt-0.5 w-5 h-5 rounded-md bg-emerald-100 text-[#047857] border border-emerald-200 flex items-center justify-center shrink-0 font-bold text-xs">
-                &#10003;
-              </span>
+              <CheckCircleIcon className="w-5 h-5 text-[#047857] shrink-0 mt-0.5" />
               <span className="leading-relaxed">{item}</span>
             </li>
           ))}
@@ -206,21 +212,21 @@ export default function TeacherGuidePage() {
       {/* Aturan Sitasi */}
       <section className="space-y-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-[#0e7490]">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0F766E]">
             Bagian 03
           </p>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-[#0f2942] mt-1">
+          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#071627] mt-1">
             Validitas &amp; Sitasi Sumber
           </h2>
         </div>
 
         <div className="grid gap-5 md:grid-cols-2">
-          <article className="h-full flex flex-col rounded-2xl border border-emerald-200 bg-emerald-50/50 p-6 space-y-3">
+          <article className="h-full flex flex-col rounded-3xl border border-emerald-200 bg-emerald-50/55 p-6 space-y-3 shadow-xs">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-lg font-bold text-[#047857]">
+              <h3 className="text-lg font-extrabold text-[#047857]">
                 Sumber yang Dianjurkan
               </h3>
-              <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-[#047857] border border-emerald-200 shrink-0">
+              <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#047857] border border-emerald-200 shrink-0">
                 Valid
               </span>
             </div>
@@ -234,12 +240,12 @@ export default function TeacherGuidePage() {
             </ul>
           </article>
 
-          <article className="h-full flex flex-col rounded-2xl border border-red-200 bg-red-50/50 p-6 space-y-3">
+          <article className="h-full flex flex-col rounded-3xl border border-red-200 bg-red-50/55 p-6 space-y-3 shadow-xs">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-lg font-bold text-[#dc2626]">
+              <h3 className="text-lg font-extrabold text-[#dc2626]">
                 Sumber &amp; Praktik Dihindari
               </h3>
-              <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-red-100 text-[#dc2626] border border-red-200 shrink-0">
+              <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-red-100 text-[#dc2626] border border-red-200 shrink-0">
                 Hindari
               </span>
             </div>
@@ -259,15 +265,16 @@ export default function TeacherGuidePage() {
       <div className="flex flex-wrap gap-3 pt-2">
         <Link
           href="/modul/fisika/kelas-10"
-          className="px-5 py-2.5 rounded-xl bg-[#0e7490] hover:bg-[#0b5d73] text-white text-sm font-semibold transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#0F766E] to-[#0D9488] hover:brightness-110 text-white text-sm font-bold transition-all shadow-sm"
         >
-          Lihat Contoh Baku: Fisika X &rarr;
+          <span>Lihat Modul Perdana: Fisika X</span>
+          <ArrowRightIcon className="w-4 h-4" />
         </Link>
         <Link
           href="/studio"
-          className="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:border-[#d97706] text-[#0f2942] text-sm font-semibold transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-300 bg-white hover:border-[#D99B26] text-[#071627] text-sm font-semibold transition-colors"
         >
-          Studio (v2.0)
+          <span>Studio E-Modul (v2.0)</span>
         </Link>
       </div>
     </div>

@@ -41,6 +41,8 @@ export interface TeacherProfile {
   initials: string;
 }
 
+export type SubjectGroup = "mipa" | "bahasa" | "ips" | "pai";
+
 export interface SubjectEntry {
   slug: string;
   name: string;
@@ -51,6 +53,14 @@ export interface SubjectEntry {
   teacherSlugs: string[];
   description: string;
   coverImage?: string;
+  group?: SubjectGroup;
+  groupLabel?: string;
+  iconKey?: string;
+  theme?: string;
+  pilotLabel?: string;
+  phases?: string;
+  topics?: string[];
+  roadmapNote?: string;
 }
 
 export type LabType =

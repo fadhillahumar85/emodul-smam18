@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import {
+  SubjectChapterBrowser,
+  type SpotlightChapterItem,
+} from "@/components/ChapterSpotlight";
 import DashboardProgressPanel, {
   type ProgressChapterItem,
 } from "@/components/DashboardProgressPanel";
-import ModuleCatalog, {
-  type CatalogChapterItem,
-} from "@/components/ModuleCatalog";
 import PhysicsHero from "@/components/PhysicsHero";
 import TeacherRoster from "@/components/TeacherRoster";
 import {
@@ -68,7 +69,7 @@ export default async function SubjectPage({
     semester: mod.semester,
   }));
 
-  const catalogChapters: CatalogChapterItem[] = modules.map((mod) => ({
+  const chapterItems: SpotlightChapterItem[] = modules.map((mod) => ({
     id: mod.id,
     subjectSlug: mod.subjectSlug,
     grade: mod.grade,
@@ -118,18 +119,25 @@ export default async function SubjectPage({
 
       <div
         id="daftar-bab"
-        className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-10 scroll-mt-20"
+        className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-10 scroll-mt-20"
       >
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
           className="text-xs sm:text-sm text-[#64748b] flex flex-wrap items-center gap-1.5"
         >
-          <Link href="/" className="hover:text-[#0e7490] transition-colors">
+          <Link href="/" className="hover:text-[#0F766E] transition-colors">
             Beranda
           </Link>
           <span>/</span>
-          <span className="font-semibold text-[#0f2942]">
+          <Link
+            href="/#katalog"
+            className="hover:text-[#0F766E] transition-colors"
+          >
+            Katalog Mapel
+          </Link>
+          <span>/</span>
+          <span className="font-semibold text-[#071627]">
             {entry.name} {entry.gradeLabel}
           </span>
         </nav>
@@ -145,23 +153,18 @@ export default async function SubjectPage({
         {/* Katalog Bab dengan Pencarian, Filter Semester & Progress Bar */}
         <section aria-labelledby="catalog-heading" className="space-y-5">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#0e7490]">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0F766E]">
               Daftar Bab Interaktif &bull; {entry.phase}
             </p>
             <h2
               id="catalog-heading"
-              className="text-2xl sm:text-3xl font-extrabold text-[#0f2942] mt-1"
+              className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#071627] mt-1"
             >
               Jelajahi Bab Pembelajaran
             </h2>
           </div>
 
-          <ModuleCatalog
-            chapters={catalogChapters}
-            showGradeTabs={false}
-            groupBySemester={true}
-            columns={2}
-          />
+          <SubjectChapterBrowser chapters={chapterItems} />
         </section>
 
         {/* Profil Guru Serumpun */}
