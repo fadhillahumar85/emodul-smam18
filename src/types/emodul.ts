@@ -1,12 +1,34 @@
-export type MediaKind = "local" | "youtube" | "gdrive" | "slides" | "external";
+export type MediaKind =
+  | "local"
+  | "self-hosted-video"
+  | "self-hosted-pptx"
+  | "self-hosted-pdf"
+  | "external";
 
 export interface MediaAsset {
-  id: string;
-  kind: MediaKind;
+  id?: string;
+  kind: MediaKind | string;
   title: string;
-  url: string;
+  url?: string;
+  videoPath?: string;
+  pptxPath?: string;
+  deckPdfPath?: string;
+  pdfPath?: string;
   caption?: string;
   sourceCredit?: string;
+}
+
+export interface SelfHostedMediaConfig {
+  videoPath?: string;
+  pptxPath?: string;
+  deckPdfPath?: string;
+  pdfPath?: string;
+}
+
+export interface SlideDeckItem {
+  title: string;
+  points: string[];
+  highlight?: string;
 }
 
 export interface TeacherProfile {
@@ -28,6 +50,7 @@ export interface SubjectEntry {
   status: "active" | "coming-soon";
   teacherSlugs: string[];
   description: string;
+  coverImage?: string;
 }
 
 export type LabType =
@@ -45,9 +68,10 @@ export interface ModuleAyat {
 }
 
 export interface MisconceptionItem {
-  id: string;
+  id?: string;
   myth: string;
-  truth: string;
+  truth?: string;
+  fact?: string;
   explanation?: string;
 }
 
@@ -63,29 +87,45 @@ export interface PhenomenonItem {
   mediaId?: string;
 }
 
+export interface LabAnalysisQuestion {
+  q: string;
+  hint?: string;
+}
+
 export interface LabConfig {
   type: LabType;
   title: string;
-  description: string;
+  description?: string;
+  instructions?: string[];
+  analysisQuestions?: LabAnalysisQuestion[];
   observationHint?: string;
   ethicsNote?: string;
   params?: Record<string, string | number | boolean>;
 }
 
+export interface ConceptFormula {
+  expr: string;
+  note?: string;
+}
+
 export interface ConceptSection {
-  id: string;
-  title: string;
-  summary: string;
+  id?: string;
+  title?: string;
+  heading?: string;
+  summary?: string;
+  bullets?: string[];
   keyPoints?: string[];
+  formula?: ConceptFormula;
   formulaNote?: string;
+  diagramId?: string;
   sourceNote?: string;
 }
 
 export interface WorkedExample {
-  id: string;
+  id?: string;
   title: string;
   problem: string;
-  given: string[];
+  given?: string[];
   steps: string[];
   answer: string;
 }
@@ -108,6 +148,7 @@ export interface ModuleData {
   status: "published" | "draft";
   title: string;
   subtitle: string;
+  coverImage?: string;
   teacherSlugs: string[];
   referencePdf?: MediaAsset;
   ayat: ModuleAyat;
@@ -117,11 +158,11 @@ export interface ModuleData {
   labConfig: LabConfig;
   conceptSections: ConceptSection[];
   workedExamples: WorkedExample[];
-  media: MediaAsset[];
+  slideDeck?: SlideDeckItem[];
+  media: SelfHostedMediaConfig | MediaAsset[];
   quiz: QuizQuestion[];
   actionTitle?: string;
   actionPrompt?: string;
   reflectionPrompts?: string[];
-  googleFormUrl?: string;
   sourceCredit?: string;
 }

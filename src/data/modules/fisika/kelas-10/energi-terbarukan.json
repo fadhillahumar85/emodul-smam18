@@ -5,171 +5,344 @@
   "semester": 1,
   "order": 2,
   "status": "published",
+  "coverImage": "/media/fisika/kelas-10/bab-2-energi.webp",
   "title": "Energi Terbarukan",
-  "subtitle": "Kekekalan energi mekanik, efisiensi konversi, konsumsi listrik, dan potensi energi bersih Indonesia.",
-  "teacherSlugs": ["fadhillah-umar"],
-  "referencePdf": {
-    "id": "pdf-energi",
-    "kind": "gdrive",
-    "title": "Buku Siswa IPA Kelas X — Bab 6 (Referensi Guru)",
-    "url": "",
-    "caption": "Simpan file PDF buku atau LKPD tebal di Google Drive (Akses: Pelihat), lalu tempel tautannya di sini.",
-    "sourceCredit": "Buku Siswa IPA Kelas X — Kemendikbudristek"
-  },
+  "subtitle": "Usaha, daya, energi kinetik dan potensial, kekekalan energi mekanik, efisiensi, serta potensi sumber energi ramah lingkungan di Indonesia.",
+  "teacherSlugs": [
+    "fadhillah-umar"
+  ],
   "ayat": {
     "ref": "QS. Al-Qamar: 49",
-    "arabic": "إِنَّا كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ",
     "translation": "Sesungguhnya Kami menciptakan segala sesuatu menurut ukuran.",
-    "reflection": "Energi tidak diciptakan atau dimusnahkan, melainkan berubah bentuk secara teratur. Memanfaatkan energi bersih adalah bagian dari amanah menjaga bumi."
+    "reflection": "Energi di alam tidak diciptakan atau dimusnahkan begitu saja, melainkan berubah bentuk secara teratur — manusia diamanahi untuk memanfaatkannya secara bijak dan hemat."
   },
   "objectives": [
-    "Mengklasifikasikan berbagai bentuk energi (kinetik, potensial, kalor, dan listrik) beserta dimensi yang benar.",
-    "Menganalisis hukum kekekalan energi mekanik dan menghitung efisiensi konversi energi.",
-    "Menjelaskan urgensi penyediaan listrik serta membedakan 8 sumber energi terbarukan dan tak terbarukan.",
-    "Menghitung pemakaian energi listrik harian dalam satuan kWh beserta estimasi biayanya.",
-    "Merancang prototipe pemanfaatan energi terbarukan sederhana yang mendukung tujuan SDG 7."
+    "Mengklasifikasikan bentuk-bentuk energi dasar (kinetik, potensial gravitasi, kalor, dan listrik) beserta dimensi dan satuannya.",
+    "Menerapkan konsep usaha, daya, efisiensi, dan satuan kWh dengan perhitungan angka bulat yang logis.",
+    "Menganalisis keberlakuan Hukum Kekekalan Energi Mekanik (EP, EK, EM) pada fenomena kincir air, benda jatuh, dan pantulan bola.",
+    "Mengidentifikasi urgensi ketersediaan listrik serta membedakan sumber energi terbarukan dan tak terbarukan.",
+    "Merancang gagasan prototipe energi sederhana sebagai kontribusi terhadap SDG 7 (Energi Bersih dan Terjangkau)."
   ],
   "misconceptions": [
     {
-      "id": "me1",
-      "myth": "Dimensi usaha dan energi adalah [M][L]/[T]².",
-      "truth": "Dimensi usaha dan energi yang benar adalah [M][L]²[T]⁻².",
-      "explanation": "Energi kinetik (½mv²), energi potensial (mgh), maupun usaha (F·s) semuanya memiliki dimensi yang sama: [M][L]²[T]⁻²."
+      "myth": "Energi yang 'hilang' saat bola memantul lebih rendah berarti energi tersebut musnah.",
+      "fact": "Energi bersifat kekal. Energi mekanik yang tampak berkurang berubah menjadi bentuk energi lain yang tidak dimanfaatkan, seperti energi bunyi dan kalor (panas)."
     },
     {
-      "id": "me2",
-      "myth": "Energi yang hilang karena gesekan benar-benar musnah.",
-      "truth": "Energi tidak musnah, melainkan berubah menjadi energi lain seperti bunyi atau kalor yang kurang bermanfaat bagi sistem mekanis.",
-      "explanation": "Itulah mengapa efisiensi sistem nyata selalu kurang dari 100%."
+      "myth": "Energi kinetik hanya dimiliki oleh benda yang bergerak lurus saja.",
+      "fact": "Benda yang berputar (rotasi) seperti bilah kincir air juga memiliki energi kinetik karena tabung bambu di tepinya memiliki kelajuan linear v = (n · 2πr) / t."
+    },
+    {
+      "myth": "Generator listrik bekerja dengan cara yang sama seperti motor mainan berbaterai.",
+      "fact": "Prinsip keduanya berkebalikan: generator mengubah energi gerak (turbin) menjadi listrik, sedangkan motor mainan mengubah listrik (baterai) menjadi energi gerak."
+    },
+    {
+      "myth": "Dimensi usaha dan energi adalah [M][L][T]⁻² sama seperti gaya.",
+      "fact": "Salah cetak di buku paket halaman 127 & 132! Dimensi gaya adalah [M][L][T]⁻², sedangkan usaha dan semua bentuk energi berdimensi [M][L]²[T]⁻²."
     }
   ],
   "phenomena": [
     {
-      "id": "fen-kincir",
-      "label": "Kasus A · Energi Air Desa",
-      "title": "Kincir Air Bambu Sungai Citanduy",
-      "source": "Buku Siswa IPA Kelas X (Bab 6)",
-      "summary": "Di Desa Manggungsari, Tasikmalaya, warga memanfaatkan kincir air bambu berdiameter sekitar 5 m pada aliran Sungai Citanduy dengan debit musim kemarau 12,00–14,50 m³/s untuk menggerakkan energi mekanik secara ramah lingkungan.",
-      "promptQuestion": "Perubahan bentuk energi apa saja yang terjadi dari air sungai yang mengalir hingga kincir dapat menghasilkan kerja atau listrik?",
-      "characterNote": "Kemandirian energi desa tumbuh dari kreativitas memanfaatkan potensi alam lokal secara berkelanjutan."
+      "id": "kincir-citanduy",
+      "title": "Kasus A: Kincir Air Bambu Sungai Citanduy (Desa Manggungsari, Tasikmalaya)",
+      "summary": "Selama sekitar 60 tahun, kelompok tani di Desa Manggungsari memanfaatkan kincir air berdiameter sekitar 5 meter dengan tabung bambu di ujungnya untuk mengangkat air Sungai Citanduy setinggi 5 meter ke sawah saat musim kemarau (debit aliran berkisar 12,00–14,50 m³/s).",
+      "promptQuestion": "Aliran sungai mampu memutar roda besar dan menaikkan air melawan gravitasi tanpa mesin BBM. Bentuk energi apa saja yang bekerja saat air di dasar sungai hingga tumpah di puncak kincir?"
     },
     {
-      "id": "fen-desa",
-      "label": "Kasus B · Keadilan Akses Energi",
-      "title": "Tantangan Pemerataan Listrik (Data Historis 2019)",
-      "source": "Data historis 2019 — Buku Siswa IPA Kelas X",
-      "date": "2019",
-      "summary": "Pada data historis tahun 2019, masih tercatat 433 desa di Indonesia yang belum menikmati listrik (75% di antaranya berada di wilayah tertentu). Pemerataan energi bersih menjadi kunci untuk mendukung pendidikan, kesehatan, dan ekonomi daerah.",
-      "promptQuestion": "Mengapa energi terbarukan lokal seperti mikrohidro atau tenaga surya cocok untuk daerah yang sulit dijangkau jaringan listrik utama?",
-      "characterNote": "Cantumkan selalu tahun rujukan data agar kesimpulan tetap akurat dan jujur."
+      "id": "desa-belum-listrik",
+      "title": "Kasus B: Ketimpangan Akses Listrik & Kebutuhan Energi (Data Historis 2019)",
+      "summary": "Konsumsi listrik nasional meningkat setiap tahun (910 kWh/kapita pada 2015 menuju target 1.142 kWh/kapita pada 2020*). Namun menurut data rapat terbatas 2019, masih terdapat 433 desa terpencil di Indonesia yang belum teraliri listrik — mayoritas berada di Papua (75%) dan Papua Barat (23,60%).",
+      "promptQuestion": "Jika infrastruktur jaringan listrik dari pusat sulit menjangkau desa terpencil, sumber energi lokal apa yang bisa dimanfaatkan langsung oleh warga desa tersebut?"
     }
   ],
   "labConfig": {
     "type": "energy-suite",
-    "title": "Simulasi Kekekalan Energi Kincir Air & Efisiensi Pantulan",
-    "description": "Laboratorium interaktif untuk mengamati perubahan EP, EK, dan EM pada kincir air serta menghitung persentase energi terbuang saat benda memantul.",
-    "observationHint": "Bandingkan kondisi ideal (tanpa gesekan) dan kondisi nyata (energi sebagian berubah menjadi bunyi/kalor).",
-    "ethicsNote": "Selalu laporkan efisiensi apa adanya beserta faktor kehilangan energi yang memengaruhi percobaan."
+    "title": "Virtual Lab Energi: Diagram EP/EK/EM Kincir Air & Efisiensi Pantulan",
+    "instructions": [
+      "Mode A (Diagram Batang Energi Kincir Air — Aktivitas 6.3A): pilih posisi tabung bambu di titik A (y = 0 m), B (y = 1,5 m), atau C (y = 3,0 m) serta atur massa m (default 1 kg atau 2 kg). Amati bar EP, EK, dan EM saat mode Ideal vs Gesekan Aktif.",
+      "Mode B (Efisiensi Pantulan Bola / Adaptasi Koin Phyphox): atur ketinggian awal h dan nilai efisiensi η (%), lalu jatuhkan bola untuk melihat tinggi pantulan pertama dan persentase energi yang berubah menjadi bunyi/kalor.",
+      "Catat minimal 4 percobaan ke tabel pengamatan menggunakan tombol '+ Catat Data', lalu salin tabel (TSV) sebagai bahan analisis."
+    ],
+    "analysisQuestions": [
+      {
+        "q": "Pada Mode A (tanpa gesekan), saat tabung air bergerak dari titik A (y = 0 m) ke titik C (y = 3,0 m), bagaimana perubahan EP, EK, dan EM?",
+        "hint": "Perhatikan bahwa EP naik dan EK turun dengan besar perubahan yang sama persis, sehingga jumlah total EM tetap konstan."
+      },
+      {
+        "q": "Jika kincir bermassa 2 kg melewati titik B (y = 1,5 m) dari kecepatan awal di A sebesar 2√15 m/s, berapa joule energi kinetik dan energi potensialnya di B?",
+        "hint": "Hitung dulu EM = ½ × m × v_A² = 60 J, lalu kurangi dengan EP_B = m × 10 × 1,5."
+      },
+      {
+        "q": "Dari data adaptasi Phyphox pantulan koin (~15% energi terpantul), mengapa energi sebesar ~85% tidak kembali menjadi tinggi pantulan?",
+        "hint": "Ingat bunyi 'ting!' saat koin menabrak lantai dan sedikit kenaikan suhu akibat tumbukan tak lenting."
+      }
+    ]
   },
   "conceptSections": [
     {
-      "id": "cs-energi-dimensi",
-      "title": "Besaran Kerja, Daya, dan Dimensi Energi (Terkoreksi)",
-      "summary": "Usaha (W = FΔs), energi kinetik (EK = ½mv²), dan energi potensial (EP = mgh) seluruhnya memiliki satuan joule (J) dan dimensi [M][L]²[T]⁻². Daya menyatakan laju perubahan energi per satuan waktu.",
-      "keyPoints": [
-        "1 kWh = 1.000 W × 3.600 s = 3,6 × 10⁶ J.",
-        "Debit aliran Q = V / t dan torsi τ = F × r.",
-        "Percepatan gravitasi standar untuk soal: g = 10 m/s²."
+      "heading": "1. Debit, Torsi, Usaha, Daya & Satuan kWh",
+      "bullets": [
+        "Debit air Q = V / t (m³/s) menyatakan banyaknya volume air yang mengalir tiap sekon.",
+        "Torsi τ = F · r (N·m) adalah efek putar yang dihasilkan gaya aliran air tegak lurus pada jarak r dari poros kincir.",
+        "Usaha W = F · Δs (Joule) memindahkan energi, dan daya P = W / t (Watt) mengukur cepatnya usaha dilakukan.",
+        "Dalam tagihan listrik rumah tangga dipakai satuan kWh: 1 kWh = 1.000 W × 3.600 s = 3,6 × 10⁶ J."
       ],
-      "formulaNote": "W = FΔs  |  P = W / t  |  [W] = [E] = [M][L]²[T]⁻²",
-      "sourceNote": "Koreksi salah cetak dimensi pada hal. 127 & Aktivitas 6.2C buku cetak."
+      "formula": {
+        "expr": "Q = V / t   |   τ = F · r   |   W = F · Δs   |   P = W / t",
+        "note": "Koreksi buku cetak hal. 127 & 132: dimensi usaha dan seluruh bentuk energi adalah [M][L]²[T]⁻², bukan [M][L]/[T]²."
+      }
     },
     {
-      "id": "cs-terbarukan",
-      "title": "Sumber Energi Terbarukan & Potensi Indonesia",
-      "summary": "Sumber energi terbarukan meliputi surya, angin, air, panas bumi (geotermal), biomassa, gelombang laut, pasang surut, dan bioenergi. Indonesia memiliki potensi besar panas bumi (data 2019: 2.133 MW).",
-      "keyPoints": [
-        "PLTP memanfaatkan uap panas bumi: Sumur Produksi → Separator → Turbin → Generator → Kondenser → Menara Pendingin → Sumur Injeksi.",
-        "Konsumsi listrik nasional data 2015–2020* berkisar 910 hingga 1.142 kWh/kapita.",
-        "Selalu sertakan label tahun pada grafik data historis."
+      "heading": "2. Empat Bentuk Energi & Kesetaraan Dimensi",
+      "bullets": [
+        "Energi Kinetik (EK = ½mv²): energi karena gerak. Pada kincir air berputar: v = (n · 2πr) / t sehingga EK = 2m(πnr/t)².",
+        "Energi Potensial Gravitasi (EP = mgh): energi karena posisi ketinggian (g = 10 m/s²).",
+        "Kalor (Q = mcΔT): energi yang diserap atau dilepas saat suhu benda berubah.",
+        "Energi Listrik (W = VIt, dengan Hukum Ohm V = IR): energi yang dibawa aliran muatan listrik."
       ],
-      "formulaNote": "η = (E_keluar / E_masuk) × 100%",
-      "sourceNote": "Grafik vektor SVG dan diagram alir PLTP lengkap akan hadir pada Sprint 3."
+      "diagramId": "tabel-bentuk-energi"
+    },
+    {
+      "heading": "3. Kekekalan Energi Mekanik & Efisiensi Konversi",
+      "bullets": [
+        "Energi mekanik merupakan jumlah energi kinetik dan potensial gravitasi: EM = EK + EP.",
+        "Saat gesekan diabaikan (sistem ideal): EP_A + EK_A = EP_B + EK_B (energi hanya berganti bentuk).",
+        "Pada kenyataan (mis. bola basket/koin jatuh), sebagian energi berubah menjadi bunyi dan panas. Persentase energi berguna dinyatakan dengan efisiensi η = (E_dihasilkan / E_diterima) × 100%."
+      ],
+      "formula": {
+        "expr": "EM = EK + EP   |   η = (E_dihasilkan / E_diterima) × 100%",
+        "note": "Data adaptasi eksperimen Phyphox koin Rp100: rata-rata efisiensi pantulan ~14,3% (h = 1 m) dan ~15,4% (h = 2 m), sehingga ~85% berubah menjadi energi bunyi/panas."
+      }
+    },
+    {
+      "heading": "4. Urgensi Listrik & Potensi Geotermal Indonesia (Data Historis)",
+      "bullets": [
+        "Konsumsi listrik per kapita terus meningkat dari tahun ke tahun, menuntut sumber energi alternatif yang ramah lingkungan (SDG 7: Affordable and Clean Energy).",
+        "Indonesia berada di sabuk sirkum Pasifik (Ring of Fire) dengan 127 gunung api (~13% dunia) dan menduduki peringkat ke-2 kapasitas geotermal terpasang dunia tahun 2019 (2.133 MW).",
+        "Semua grafik di bawah menggunakan data historis dari buku paket (2015–2020* dan 2019) untuk keperluan latihan membaca data ilmiah."
+      ],
+      "diagramId": "grafik-energi-indonesia"
+    },
+    {
+      "heading": "5. Skema Pembangkit Listrik Tenaga Panas Bumi (PLTP)",
+      "bullets": [
+        "Campuran uap dan air panas dari sumur produksi masuk ke separator untuk memisahkan fasa cair dan gas.",
+        "Uap panas memutar turbin yang terhubung ke generator (mengubah energi gerak menjadi energi listrik).",
+        "Uap bekas dialirkan ke kondenser dan menara pendingin hingga mengembun menjadi air, lalu dikembalikan ke bumi melalui sumur injeksi."
+      ],
+      "diagramId": "skema-pltp-svg"
+    },
+    {
+      "heading": "6. Delapan Sumber Energi: Terbarukan vs Tak Terbarukan",
+      "bullets": [
+        "Sumber energi terbarukan dapat tergantikan oleh proses alami sebanding dengan pemakaiannya sehingga tidak habis.",
+        "Sumber energi tak terbarukan jumlahnya terbatas dan memerlukan waktu jutaan tahun untuk terbentuk (menghasilkan emisi karbon bila dibakar)."
+      ],
+      "diagramId": "klasifikasi-sumber-energi"
     }
   ],
   "workedExamples": [
     {
-      "id": "we-e1",
-      "title": "Energi Potensial Air pada Ketinggian Sederhana",
-      "problem": "Air bermassa 2 kg berada di ketinggian 5 m di atas titik acuan kincir. Dengan g = 10 m/s², berapa energi potensialnya?",
-      "given": ["m = 2 kg", "h = 5 m", "g = 10 m/s²"],
-      "steps": ["EP = m × g × h", "EP = 2 × 10 × 5 = 100 J"],
-      "answer": "100 J"
-    },
-    {
-      "id": "we-e2",
-      "title": "Energi dan Biaya Listrik Televisi (Angka Bulat)",
-      "problem": "Sebuah televisi berdaya 100 W menyala selama 5 jam per hari. Jika tarif listrik Rp2.000/kWh, berapa biaya pemakaiannya dalam sehari?",
-      "given": ["P = 100 W = 0,1 kW", "t = 5 jam", "Tarif = Rp2.000/kWh"],
+      "title": "Contoh 1 — Usaha & Daya Kincir Air (Angka Bulat)",
+      "problem": "Aliran sungai memberikan gaya dorong F = 60 N untuk mengangkat air pada kincir berjari-jari 3 m (lintasan angkat vertikal Δs = 6 m) dalam waktu 12 sekon. Hitung usaha dan daya yang disalurkan!",
       "steps": [
-        "E = P × t = 0,1 kW × 5 jam = 0,5 kWh.",
-        "Biaya = 0,5 kWh × Rp2.000/kWh = Rp1.000."
+        "Usaha: W = F × Δs = 60 × 6 = 360 Joule (versi bersih pengganti angka 62,21 N di buku).",
+        "Daya: P = W ÷ t = 360 ÷ 12 = 30 Watt."
       ],
-      "answer": "0,5 kWh dengan biaya Rp1.000 per hari."
-    }
-  ],
-  "media": [
-    {
-      "id": "ppt-energi",
-      "kind": "slides",
-      "title": "Salindia Pembelajaran: Energi Terbarukan",
-      "url": "",
-      "caption": "Slot PPT/Google Slides siap diisi tautan presentasi guru."
+      "answer": "W = 360 J dan P = 30 W"
     },
     {
-      "id": "vid-energi",
-      "kind": "youtube",
-      "title": "Video Pembelajaran: Cara Kerja PLTP & Kincir Air",
-      "url": "",
-      "caption": "Akan dimuat menggunakan pola click-to-load facade agar hemat kuota."
+      "title": "Contoh 2 — Kekekalan Energi Mekanik (Aktivitas 6.3A)",
+      "problem": "Bagian kincir bermassa m = 2 kg bergerak di titik A (y = 0 m) dengan kelajuan v_A = 2√15 m/s menuju titik B (y = 1,5 m) dan puncak C (y = 3,0 m). Hitung EP dan EK di titik A, B, dan C (g = 10 m/s²).",
+      "steps": [
+        "Di A (y = 0 m): EP_A = 0 J; EK_A = ½ × 2 × (2√15)² = 1 × 60 = 60 J. Total EM = 60 J.",
+        "Di B (y = 1,5 m): EP_B = 2 × 10 × 1,5 = 30 J; EK_B = EM − EP_B = 60 − 30 = 30 J.",
+        "Di C (y = 3,0 m): EP_C = 2 × 10 × 3,0 = 60 J; EK_C = EM − EP_C = 0 J."
+      ],
+      "answer": "EM selalu 60 J (di B: EP = 30 J, EK = 30 J; di C: EP = 60 J, EK = 0 J)"
+    },
+    {
+      "title": "Contoh 3 — Biaya Pemakaian TV (Angka Bulat)",
+      "problem": "Sebuah televisi dihubungkan ke tegangan 200 V dengan arus 1 A dan menyala selama 5 jam per hari. Jika tarif listrik Rp2.000/kWh, berapa biaya pemakaiannya per hari?",
+      "steps": [
+        "Daya TV: P = V × I = 200 × 1 = 200 W = 0,2 kW.",
+        "Energi per hari: W = 0,2 kW × 5 jam = 1 kWh.",
+        "Biaya harian: 1 kWh × Rp2.000 = Rp2.000 (atau Rp60.000 untuk 30 hari)."
+      ],
+      "answer": "1 kWh atau Rp2.000 per hari"
+    },
+    {
+      "title": "Contoh 4 — Efisiensi Konversi Energi",
+      "problem": "Suatu alat menerima energi listrik sebesar 400 J dan menghasilkan energi berguna sebesar 300 J. Tentukan efisiensi alat dan energi yang hilang ke lingkungan.",
+      "steps": [
+        "Efisiensi: η = (300 ÷ 400) × 100% = ¾ × 100% = 75%.",
+        "Energi tak termanfaatkan (panas/bunyi): 400 − 300 = 100 J (25%)."
+      ],
+      "answer": "η = 75% (energi terbuang 100 J / 25%)"
     }
   ],
+  "slideDeck": [
+    {
+      "title": "Slide 1 — Kearifan Lokal: Kincir Air Citanduy",
+      "points": [
+        "Desa Manggungsari, Tasikmalaya memakai kincir bambu diameter ~5 m selama 60 tahun untuk irigasi sawah.",
+        "Debit Sungai Citanduy saat kemarau berkisar 12,00–14,50 m³/s — energi air yang tak kunjung habis."
+      ],
+      "highlight": "QS. Al-Qamar: 49 — hukum energi berjalan dalam ukuran yang teratur."
+    },
+    {
+      "title": "Slide 2 — Debit, Torsi, Usaha & Daya",
+      "points": [
+        "Debit Q = V/t (m³/s) dan Torsi τ = F·r (N·m).",
+        "Usaha W = F·Δs (Joule), Daya P = W/t (Watt), dan 1 kWh = 3,6 × 10⁶ J."
+      ],
+      "highlight": "Koreksi buku: dimensi usaha & energi adalah [M][L]²[T]⁻²."
+    },
+    {
+      "title": "Slide 3 — Bentuk-Bentuk Energi Dasar",
+      "points": [
+        "Energi Kinetik translasi EK = ½mv² dan rotasi kincir EK = 2m(πnr/t)².",
+        "Energi Potensial EP = mgh, Kalor Q = mcΔT, dan Energi Listrik W = VIt."
+      ]
+    },
+    {
+      "title": "Slide 4 — Kekekalan Energi Mekanik",
+      "points": [
+        "Pada sistem tanpa gesekan: EM = EP + EK selalu tetap di setiap ketinggian.",
+        "Pada titik tertinggi (kecepatan nol): seluruh EM berupa EP. Di titik terendah: seluruh EM berupa EK."
+      ]
+    },
+    {
+      "title": "Slide 5 — Efisiensi Konversi Energi",
+      "points": [
+        "Di dunia nyata, tidak 100% energi berubah menjadi energi yang kita inginkan.",
+        "η = (E_dihasilkan / E_diterima) × 100%. Sisanya lepas sebagai bunyi atau panas."
+      ]
+    },
+    {
+      "title": "Slide 6 — Mengapa Energi Terbarukan Mendesak?",
+      "points": [
+        "Konsumsi listrik nasional naik dari 910 (2015) ke target 1.142 kWh/kapita (2020*).",
+        "433 desa (data 2019) belum teraliri listrik — potensi energi lokal menjadi kunci."
+      ]
+    },
+    {
+      "title": "Slide 7 — Potensi Geotermal & Skema PLTP",
+      "points": [
+        "Indonesia di Ring of Fire (127 gunung api), peringkat ke-2 kapasitas geotermal dunia 2019 (2.133 MW).",
+        "Alur PLTP: Sumur Produksi → Separator → Turbin → Generator → Kondenser → Menara Pendingin → Sumur Injeksi."
+      ]
+    },
+    {
+      "title": "Slide 8 — SDG 7 & Peran Kita Sehari-hari",
+      "points": [
+        "SDG 7: Energi bersih dan terjangkau untuk semua pada 2030.",
+        "Aksi sederhana: matikan lampu/alat listrik tak terpakai, pilih kendaraan umum/bersepeda, dan rancang inovasi hemat energi."
+      ]
+    }
+  ],
+  "media": {
+    "videoPath": "",
+    "pptxPath": "",
+    "deckPdfPath": "",
+    "pdfPath": ""
+  },
   "quiz": [
     {
-      "id": "qe1",
-      "question": "Dimensi besaran usaha dan energi yang tepat adalah …",
+      "id": "e1",
+      "question": "Dimensi yang benar untuk usaha, energi kinetik, energi potensial gravitasi, dan kalor adalah...",
       "options": [
-        "[M][L]/[T]²",
-        "[M][L]²[T]⁻²",
+        "[M][L][T]⁻²",
         "[M][L]²[T]⁻³",
-        "[M][L]⁻³"
+        "[M][L]²[T]⁻²",
+        "[M][L]⁻¹[T]⁻²"
+      ],
+      "answerIndex": 2,
+      "explanation": "Semua bentuk energi dan usaha bersatuan Joule (kg·m²/s²) sehingga dimensinya [M][L]²[T]⁻² (koreksi dari salah cetak buku [M][L]/[T]²)."
+    },
+    {
+      "id": "e2",
+      "question": "Sebuah bagian kincir air bermassa 2 kg berada di titik A (y = 0 m) dengan kelajuan 2√15 m/s, lalu berputar naik ke titik B setinggi 1,5 m (g = 10 m/s², gesekan diabaikan). Besar EP dan EK di titik B berturut-turut adalah...",
+      "options": [
+        "30 J dan 30 J",
+        "15 J dan 45 J",
+        "45 J dan 15 J",
+        "60 J dan 0 J"
+      ],
+      "answerIndex": 0,
+      "explanation": "EM = EK_A = ½ × 2 × (2√15)² = 60 J. Di B: EP_B = 2 × 10 × 1,5 = 30 J, sehingga EK_B = 60 − 30 = 30 J."
+    },
+    {
+      "id": "e3",
+      "question": "Aliran sungai mendorong bilah kincir dengan gaya konstan 40 N hingga air berpindah sejauh 5 m dalam waktu 10 sekon. Usaha dan daya yang dihasilkan adalah...",
+      "options": [
+        "200 J dan 200 W",
+        "200 J dan 20 W",
+        "400 J dan 40 W",
+        "80 J dan 8 W"
       ],
       "answerIndex": 1,
-      "explanation": "Usaha dan energi memiliki satuan joule (kg·m²/s²), sehingga dimensinya adalah [M][L]²[T]⁻².",
-      "difficulty": "mudah"
+      "explanation": "Usaha W = F × Δs = 40 × 5 = 200 J. Daya P = W ÷ t = 200 ÷ 10 = 20 W."
     },
     {
-      "id": "qe2",
-      "question": "Sebuah benda bermassa 2 kg berada pada ketinggian 3 m di atas permukaan tanah (g = 10 m/s²). Besar energi potensialnya adalah …",
-      "options": ["30 J", "45 J", "60 J", "90 J"],
+      "id": "e4",
+      "question": "Sebuah lampu dan TV total berdaya 200 W (tegangan 200 V, arus 1 A) menyala 5 jam per hari. Jika tarif listrik Rp2.000/kWh, biaya pemakaian hariannya adalah...",
+      "options": [
+        "Rp1.000",
+        "Rp1.500",
+        "Rp2.500",
+        "Rp2.000"
+      ],
+      "answerIndex": 3,
+      "explanation": "W = 200 W × 5 jam = 1.000 Wh = 1 kWh. Biaya = 1 × Rp2.000 = Rp2.000."
+    },
+    {
+      "id": "e5",
+      "question": "Sebuah sistem pemanas menerima energi listrik sebesar 250 J, lalu menghasilkan energi panas berguna sebesar 150 J. Efisiensi energi sistem tersebut adalah...",
+      "options": [
+        "40%",
+        "50%",
+        "60%",
+        "75%"
+      ],
       "answerIndex": 2,
-      "explanation": "EP = m × g × h = 2 × 10 × 3 = 60 J.",
-      "difficulty": "mudah"
+      "explanation": "Efisiensi η = (150 ÷ 250) × 100% = 60%. Sisanya (100 J atau 40%) hilang ke lingkungan."
     },
     {
-      "id": "qe3",
-      "question": "Sebuah kipas angin 50 W menyala selama 10 jam. Energi listrik yang digunakan adalah …",
-      "options": ["0,5 kWh", "5 kWh", "50 kWh", "500 kWh"],
+      "id": "e6",
+      "question": "Kelompok sumber energi yang seluruhnya termasuk kategori energi terbarukan adalah...",
+      "options": [
+        "Batubara, biogas, dan angin",
+        "Biogas, panas bumi, dan pasang surut",
+        "Minyak bumi, gas alam, dan matahari",
+        "Gas alam, air, dan gelombang laut"
+      ],
+      "answerIndex": 1,
+      "explanation": "Batubara, minyak bumi, dan gas alam termasuk energi tak terbarukan karena terbentuk jutaan tahun dan terbatas."
+    },
+    {
+      "id": "e7",
+      "question": "Pada skema Pembangkit Listrik Tenaga Panas Bumi (PLTP), alat yang berfungsi memisahkan campuran uap panas dan zat cair dari sumur produksi sebelum uap masuk ke turbin adalah...",
+      "options": [
+        "Separator",
+        "Generator",
+        "Kondenser",
+        "Menara pendingin"
+      ],
       "answerIndex": 0,
-      "explanation": "50 W × 10 jam = 500 Wh = 0,5 kWh.",
-      "difficulty": "sedang"
+      "explanation": "Separator memisahkan uap panas (dialirkan ke turbin) dan air cair (dialirkan ke sumur injeksi)."
+    },
+    {
+      "id": "e8",
+      "question": "Data menyebutkan Indonesia memiliki 127 gunung api dan 58 di antaranya belum dipantau peralatan seismik. Pernyataan berikut yang BENAR adalah...",
+      "options": [
+        "Sekitar 46% gunung api Indonesia sudah dipantau peralatan seismik",
+        "Sekitar 54% gunung api Indonesia sudah dipantau peralatan seismik",
+        "Prinsip generator PLTP sama persis dengan dinamo mobil mainan berbaterai",
+        "Jumlah gunung api Indonesia mencakup lebih dari separuh gunung api dunia"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sudah dipantau = 127 − 58 = 69 gunung api (69 ÷ 127 ≈ 54%). Angka 46% adalah yang belum dipantau, dan generator mengubah gerak → listrik (kebalikan dinamo baterai)."
     }
-  ],
-  "actionTitle": "Audit & Rancangan Prototipe Energi",
-  "actionPrompt": "Hitung pemakaian energi listrik harian di rumah dan rancang satu langkah hemat energi sederhana yang bisa langsung dipraktikkan pekan ini.",
-  "reflectionPrompts": [
-    "Perangkat listrik mana di rumah yang paling besar mengonsumsi kWh per bulan?",
-    "Mengapa kita wajib menuliskan tahun data saat memaparkan statistik energi nasional?"
-  ],
-  "sourceCredit": "Diadaptasi dan dikoreksi dari Buku Siswa IPA Kelas X (Bab 6) — Kemendikbudristek."
+  ]
 }

@@ -5,184 +5,329 @@
   "semester": 1,
   "order": 1,
   "status": "published",
+  "coverImage": "/media/fisika/kelas-10/bab-1-pengukuran.webp",
   "title": "Pengukuran dalam Kegiatan Kerja Ilmiah",
-  "subtitle": "Ketelitian alat ukur, angka penting, ketidakpastian, dan kejujuran data dalam sains.",
-  "teacherSlugs": ["fadhillah-umar"],
-  "referencePdf": {
-    "id": "pdf-pengukuran",
-    "kind": "gdrive",
-    "title": "Buku Siswa IPA Kelas X — Bab 1 (Referensi Guru)",
-    "url": "",
-    "caption": "Simpan file PDF buku atau LKPD tebal di Google Drive (Akses: Pelihat), lalu tempel tautannya di sini.",
-    "sourceCredit": "Buku Siswa IPA Kelas X — Kemendikbudristek"
-  },
+  "subtitle": "Besaran, satuan SI, dimensi, alat ukur presisi, angka penting, dan ketidakpastian pengukuran berulang.",
+  "teacherSlugs": [
+    "fadhillah-umar"
+  ],
   "ayat": {
     "ref": "QS. Al-Qamar: 49",
-    "arabic": "إِنَّا كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ",
     "translation": "Sesungguhnya Kami menciptakan segala sesuatu menurut ukuran.",
-    "reflection": "Ketelitian dalam mengukur dan kejujuran melaporkan data merupakan wujud tanggung jawab ilmiah sekaligus cermin nilai antikorupsi."
+    "reflection": "Keteraturan ukuran di alam semesta menuntut manusia untuk jujur, teliti, dan amanah saat membaca serta melaporkan hasil pengukuran."
   },
   "objectives": [
-    "Mengklasifikasikan berbagai alat ukur berdasarkan besaran pokok dan besaran turunan yang diukur.",
-    "Memilih dan membaca hasil pengukuran alat ukur panjang, massa, dan volume sesuai skala serta NST (jangka sorong 0,01 cm dan mikrometer sekrup 0,01 mm).",
-    "Menerapkan aturan angka penting dalam pengolahan hasil pengukuran.",
-    "Menuliskan hasil pengukuran dalam bentuk notasi ilmiah secara tepat.",
-    "Menentukan nilai ketidakpastian pada pengukuran tunggal dan pengukuran berulang (N ≥ 5).",
-    "Merancang prosedur percobaan pengukuran untuk memecahkan kasus nyata secara jujur dan dapat dipertanggungjawabkan."
+    "Mengklasifikasikan macam-macam alat ukur berdasarkan besaran pokok dan besaran turunan yang diukur.",
+    "Memilih dan membaca alat ukur panjang presisi (jangka sorong 0,01 cm dan mikrometer sekrup 0,01 mm) beserta nilai ketidakpastiannya.",
+    "Mengolah data hasil pengukuran sesuai aturan angka penting.",
+    "Menuliskan nilai hasil pengukuran atau konversi satuan besar/kecil dengan notasi ilmiah.",
+    "Menentukan rata-rata, ketidakpastian mutlak, dan ketidakpastian relatif pada pengukuran berulang (N ≥ 5).",
+    "Merancang penyelidikan sederhana untuk menentukan jenis material suatu benda berdasarkan massa jenisnya."
   ],
   "misconceptions": [
     {
-      "id": "m1",
-      "myth": "Semua jangka sorong memiliki NST 0,05 mm.",
-      "truth": "Jangka sorong standar sekolah (10 skala nonius) memiliki NST 0,01 cm = 0,1 mm.",
-      "explanation": "Pastikan jumlah garis pada skala nonius sebelum menentukan NST. Jika terdapat 10 skala nonius, maka 1 mm ÷ 10 = 0,1 mm = 0,01 cm."
+      "myth": "Semua alat ukur panjang punya ketelitian yang sama asal satuannya cm atau mm.",
+      "fact": "Setiap alat ukur punya Nilai Skala Terkecil (NST) berbeda: penggaris 0,1 cm (1 mm), jangka sorong standar 0,01 cm (0,1 mm), dan mikrometer sekrup 0,01 mm."
     },
     {
-      "id": "m2",
-      "myth": "Dimensi suhu adalah [0] dan dimensi usaha adalah [M][L]/[T]².",
-      "truth": "Dimensi suhu adalah [Θ] (huruf Yunani theta), dan dimensi usaha/energi adalah [M][L]²[T]⁻².",
-      "explanation": "Waspadai salah cetak pada buku referensi. Verifikasi dimensi selalu melalui rumus dasar satuannya."
+      "myth": "Semua angka nol dalam hasil pengukuran itu bukan angka penting.",
+      "fact": "Nol di depan angka bukan nol (mis. 0,004) bukan AP, tetapi nol di tengah (4005) dan nol di belakang koma setelah angka bukan nol (2,50) termasuk AP."
+    },
+    {
+      "myth": "Hasil hitung kalkulator wajib disalin seluruh angka komanya agar dianggap paling akurat.",
+      "fact": "Jumlah angka di hasil akhir dibatasi oleh ketelitian alat ukur terkecil (aturan angka penting atau ketidakpastian relatif)."
+    },
+    {
+      "myth": "Jika hasil pengukuran sedikit berbeda dari teori, angka boleh dibulatkan atau diubah agar sesuai.",
+      "fact": "Manipulasi data melanggar kejujuran ilmiah (nilai antikorupsi). Selisih data justru dianalisis lewat faktor kesalahan alat, paralaks, atau lingkungan."
     }
   ],
   "phenomena": [
     {
-      "id": "fen-baut",
-      "label": "Kasus A · Keselamatan Teknik",
-      "title": "Patah Baut Roda Truk Balok di Jalan Lintas Sumatera",
-      "source": "Berita Nasional (Arsip Studi Kasus Bab 1)",
-      "date": "8 Desember 2020",
-      "summary": "Sebuah truk pengangkut balok mengalami kecelakaan akibat baut roda belakang patah di Jalan Lintas Sumatera, Medan. Untuk mencegah kejadian serupa, teknisi harus memastikan diameter, panjang, serta jenis material baut melalui pengukuran presisi dan identifikasi massa jenis.",
-      "promptQuestion": "Alat ukur apa saja yang paling tepat untuk mengukur diameter luar baut, panjang baut, serta massa jenis baut tersebut? Mengapa penggaris biasa tidak cukup?",
-      "characterNote": "Kecerobohan dalam mengukur komponen keselamatan dapat membahayakan nyawa banyak orang."
+      "id": "baut-truk",
+      "title": "Kasus A: Truk Balok Patah Baut Roda Belakang (Medan, 8 Des 2020)",
+      "summary": "Sebuah truk barang mengalami patah baut roda belakang di Jalan Lintas Sumatera, Medan. Faktor penyebabnya beragam, mulai dari muatan berlebih, ukuran mur dan baut yang tidak presisi, hingga material baut yang tidak memenuhi standar kekuatan.",
+      "promptQuestion": "Bagaimana cara memastikan diameter baut sudah pas dengan murnya, serta bagaimana membuktikan material baut tersebut asli tanpa harus mematahkannya?"
     },
     {
-      "id": "fen-timbangan",
-      "label": "Kasus B · Kejujuran & Antikorupsi",
-      "title": "Tera Ulang Timbangan di Pasar Kamal, Bangkalan",
-      "source": "TEMPO.CO",
-      "date": "3 November 2015",
-      "summary": "Saat dilakukan tera ulang timbangan pedagang, batas toleransi penyimpangan sebesar 20 g pada muatan 5 kg (0,40%). Jika terjadi selisih 20 g pada pembelian 5 kg telur seharga Rp24.000/kg, nilai selisihnya setara Rp480 per transaksi dan dapat merugikan masyarakat bila terjadi berulang kali.",
-      "promptQuestion": "Bagaimana cara memastikan alat ukur transaksi tetap jujur dan adil? Apa kaitannya dengan nilai antikorupsi di lingkungan sekitar kita?",
-      "characterNote": "Nilai Antikorupsi: Kejujuran data, disiplin tera ulang, dan menolak manipulasi angka."
+      "id": "timbangan-bangkalan",
+      "title": "Kasus B: Tera Ulang Timbangan Pasar Kamal (Bangkalan, 3 Nov 2015)",
+      "summary": "Petugas kemetrologian menemukan banyak timbangan pedagang menyimpang dari standar akibat karat (selisih melewati 20 gram pada timbangan 5 kg), selain sebagian kecil yang sengaja diakali dengan batu kiloan. Biaya tera resmi saat itu Rp6.500 per unit.",
+      "promptQuestion": "Jika satu timbangan berkurang 20 gram per 5 kg barang, seberapa besar persentase kesalahannya, dan mengapa hal itu merugikan kepercayaan konsumen maupun pedagang?"
     }
   ],
   "labConfig": {
     "type": "measurement-suite",
-    "title": "Laboratorium Pengukuran: Jangka Sorong, Mikrometer Sekrup & Massa Jenis Baut",
-    "description": "Ruang simulasi SVG interaktif untuk berlatih membaca jangka sorong (0,01 cm), mikrometer sekrup (0,01 mm), serta pengukuran berulang massa jenis 3 baut (Aktivitas 1.7).",
-    "observationHint": "Minimal lakukan 5 kali pengukuran berulang pada Sprint 2 agar ketidakpastian relatif dapat dihitung dengan baik.",
-    "ethicsNote": "Catat hasil bacaan apa adanya sesuai skala. Jangan mengubah angka agar terlihat seragam."
+    "title": "Virtual Lab Presisi: Jangka Sorong, Mikrometer Sekrup & Massa Jenis Baut",
+    "instructions": [
+      "Mode A (Jangka Sorong — NST 0,01 cm): geser rahang atau klik 'Soal Baru' di mode Tebak Bacaan. Baca angka skala utama tepat sebelum nol nonius, lalu cari garis nonius (0–10) yang paling sejajar.",
+      "Mode B (Mikrometer Sekrup — NST 0,01 mm): amati apakah garis bawah 0,5 mm pada skala utama sudah tampak, lalu tambahkan angka skala putar (0–50) × 0,01 mm.",
+      "Mode C (Massa Jenis 3 Baut — Aktivitas 1.7): pilih jenis baut (Baja Hitam, Kuningan, atau Aluminium), lakukan pengukuran massa dan volume celup gelas ukur minimal 5 kali pengulangan, lalu catat apa adanya ke tabel untuk melihat rata-rata massa jenis dan ketidakpastian relatifnya."
+    ],
+    "analysisQuestions": [
+      {
+        "q": "Mengapa membaca diameter mur atau kawat tipis lebih tepat memakai mikrometer sekrup dibandingkan penggaris biasa?",
+        "hint": "Bandingkan Nilai Skala Terkecil (NST) penggaris (1 mm), jangka sorong (0,1 mm), dan mikrometer sekrup (0,01 mm)."
+      },
+      {
+        "q": "Pada Mode C, mengapa 5 kali pengukuran berulang tetap menghasilkan nilai massa jenis yang sedikit berbeda-beda?",
+        "hint": "Pertimbangkan kesalahan acak, paralaks saat membaca tinggi permukaan air, dan batas ketelitian alat ukur."
+      },
+      {
+        "q": "Dari data massa jenis ketiga sampel baut yang kamu catat, baut mana yang paling sesuai untuk beban berat roda truk dibandingkan kuningan atau aluminium ringan?",
+        "hint": "Bandingkan rata-rata massa jenis hasil percobaanmu dengan referensi umum material (baja ~7,85 g/cm³, kuningan ~8,40 g/cm³, aluminium ~2,70 g/cm³) dan pertimbangkan sifat mekanis baja."
+      }
+    ]
   },
   "conceptSections": [
     {
-      "id": "cs-besaran",
-      "title": "Besaran Pokok, Turunan, dan Dimensi (Terkoreksi)",
-      "summary": "Tujuh besaran pokok memiliki satuan SI dan dimensi baku. Simbol panjang menggunakan huruf kecil l, satuan kilogram ditulis kg, kandela ditulis cd, dan dimensi suhu ditulis [Θ].",
-      "keyPoints": [
-        "Suhu: satuan kelvin (K), dimensi [Θ] — bukan angka nol [0].",
-        "Usaha & Energi: satuan joule (J = kg·m²/s²), dimensi [M][L]²[T]⁻².",
-        "Massa jenis (ρ): massa dibagi volume, satuan kg/m³, dimensi [M][L]⁻³."
+      "heading": "1. Macam-Macam Alat Ukur (Aktivitas 1.1 & 1.2)",
+      "bullets": [
+        "Mengukur adalah membandingkan besaran benda yang belum diketahui dengan ukuran standar pada alat ukur.",
+        "Gunakan filter interaktif di bawah ini untuk membedakan 12 alat ukur pada contoh buku berdasarkan jenis besarannya (besaran pokok vs besaran turunan).",
+        "Catatan fisika untuk Light Meter (lux meter): secara teknis mengukur iluminansi (lux), sedangkan besaran pokok intensitas cahaya dalam SI memiliki satuan candela (cd)."
       ],
-      "formulaNote": "ρ = m / V  |  [ρ] = [M][L]⁻³",
-      "sourceNote": "Koreksi Tabel 1.1 & Tabel 1.2 Buku Siswa IPA Kelas X."
+      "diagramId": "alat-ukur-gallery"
     },
     {
-      "id": "cs-ap",
-      "title": "Angka Penting, Notasi Ilmiah & Ketidakpastian",
-      "summary": "Hasil pengukuran ilmiah selalu menyertakan ketidakpastian agar pembaca mengetahui tingkat ketelitian alat. Jangka sorong sekolah standar menggunakan 10 skala nonius (NST = 0,01 cm = 0,1 mm), sedangkan mikrometer sekrup memiliki skala utama 0,5 mm dan 50 skala putar (NST = 0,01 mm).",
-      "keyPoints": [
-        "Pengukuran tunggal: Δx = ½ × NST (untuk skala langsung) atau sesuai aturan NST nonius.",
-        "Pengukuran berulang (N ≥ 5): laporkan nilai rata-rata beserta simpangan baku nilai rata-rata.",
-        "Aturan jumlah AP dari ketidakpastian relatif: ±0,1% → 4 AP, ±1% → 3 AP, ±10% → 2 AP."
+      "heading": "2. Besaran Pokok, Satuan SI, dan Dimensi",
+      "bullets": [
+        "Besaran pokok adalah besaran dasar yang satuannya telah ditetapkan dalam Sistem Internasional (SI).",
+        "Dimensi ditulis menggunakan huruf kapital di dalam tanda kurung siku. Koreksi buku cetak: dimensi suhu mutlak adalah [Θ] (bukan [0]), satuan massa ditulis 'kg', dan candela 'cd'."
       ],
-      "formulaNote": "a × 10ⁿ  dengan  1 ≤ a < 10",
-      "sourceNote": "Kerangka ringkas Sprint 1; kalkulator interaktif akan dilengkapi pada Sprint 2."
+      "diagramId": "tabel-besaran-pokok"
+    },
+    {
+      "heading": "3. Besaran Turunan dan Pembuktian Dimensi",
+      "bullets": [
+        "Besaran turunan disusun dari kombinasi besaran pokok. Dimensi berguna untuk memeriksa kebenaran suatu persamaan fisika.",
+        "Koreksi buku cetak: dimensi usaha dan energi adalah [M][L]²[T]⁻² (lengkap dengan kurung siku pembuka)."
+      ],
+      "diagramId": "tabel-besaran-turunan"
+    },
+    {
+      "heading": "4. Ketidakpastian Tunggal & Pengukuran Berulang",
+      "bullets": [
+        "Alat ukur skala tunggal (mis. penggaris): ketidakpastian Δx = ½ × NST (pada penggaris NST 1 mm, Δx = 0,5 mm atau 0,05 cm).",
+        "Alat ukur bernonius (jangka sorong & mikrometer sekrup): ikuti konvensi yang disepakati di kelas — sejumlah buku SMA memakai Δx = ½ × NST nonius (0,005 cm / 0,005 mm), sedangkan buku paket menuliskan catatan NST nonius (0,01 cm / 0,01 mm). Selalu cantumkan konvensi yang digunakan pada laporan.",
+        "Penulisan hasil ukur: x ± Δx. Untuk mengurangi kesalahan acak, lakukan pengukuran berulang minimal N = 5 kali.",
+        "Aturan pembulatan berdasarkan ketidakpastian relatif: ~0,1% → 4 angka penting, ~1% → 3 angka penting, ~10% → 2 angka penting."
+      ],
+      "formula": {
+        "expr": "Δx = (1/N) · √[(N·Σxᵢ² − (Σxᵢ)²) / (N − 1)]   |   KR = (Δx / x̄) × 100%",
+        "note": "Untuk pengukuran berulang N ≥ 5. Faktor kesalahan pengukuran mencakup kesalahan sistematik (kalibrasi/karat), acak, dan paralaks (posisi mata miring)."
+      },
+      "diagramId": "pengukuran-berulang-flow"
+    },
+    {
+      "heading": "5. Aturan Angka Penting & Notasi Ilmiah",
+      "bullets": [
+        "Perkalian/pembagian: hasil akhir mengikuti jumlah angka penting paling sedikit dari data masukan.",
+        "Penjumlahan/pengurangan: hasil akhir mengikuti posisi desimal (angka taksiran) paling tidak teliti.",
+        "Notasi ilmiah ditulis a × 10ⁿ dengan 1 ≤ a < 10 dan n bilangan bulat."
+      ],
+      "diagramId": "angka-penting-calc"
     }
   ],
   "workedExamples": [
     {
-      "id": "we-1",
-      "title": "Kerugian Selisih Timbangan Pasar Kamal",
-      "problem": "Pada pemeriksaan timbangan ditemukan selisih 20 g untuk beban 5 kg. Berapa persentase penyimpangannya dan berapa nilai kerugian untuk pembelian 5 kg telur seharga Rp24.000/kg?",
-      "given": [
-        "Selisih massa Δm = 20 g = 0,02 kg",
-        "Massa acuan m = 5 kg = 5.000 g",
-        "Harga telur = Rp24.000/kg"
-      ],
+      "title": "Contoh 1 — Luas Tutup Botol (Koreksi Perkalian Buku)",
+      "problem": "Diameter luar tutup botol diukur dengan jangka sorong sebesar d = 3,12 cm (3 angka penting). Hitung luas penampangnya dalam cm² dan m² (gunakan π = 3,14).",
       "steps": [
-        "Persentase penyimpangan = (20 g ÷ 5.000 g) × 100% = 0,40%.",
-        "Nilai kerugian = 0,02 kg × Rp24.000/kg = Rp480."
+        "A = ¼ × π × d² = ¼ × 3,14 × (3,12)² = ¼ × 3,14 × 9,7344.",
+        "Hasil tepat sebelum dibulatkan: 30,566016 ÷ 4 = 7,641504 cm² (memperbaiki salah tulis buku 7,641404).",
+        "Karena d memiliki 3 angka penting, bulatkan hasil menjadi 3 angka penting: 7,64 cm².",
+        "Konversi ke m²: 7,64 cm² = 0,000764 m² = 7,64 × 10⁻⁴ m²."
       ],
-      "answer": "0,40% atau setara Rp480 per 5 kg transaksi."
+      "answer": "7,64 cm² atau 7,64 × 10⁻⁴ m²"
     },
     {
-      "id": "we-2",
-      "title": "Luas Penampang Tutup Botol (Terkoreksi)",
-      "problem": "Sebuah tutup botol berdiameter 3,12 cm. Hitung luas penampangnya menggunakan π = 3,14 dan bulatkan sesuai aturan angka penting (3 AP).",
-      "given": [
-        "d = 3,12 cm (3 angka penting)",
-        "π = 3,14"
-      ],
+      "title": "Contoh 2 — Pengukuran Berulang 5 Siswa",
+      "problem": "Lima siswa memperoleh luas tutup botol dengan jumlah ΣA = 38,5 cm², X = (ΣA)² = 1482,25 cm⁴, dan Y = ΣA² = 296,5 cm⁴. Tentukan penulisan hasil pengukurannya.",
       "steps": [
-        "L = 0,25 × π × d² = 0,25 × 3,14 × (3,12 cm)²",
-        "L = 0,785 × 9,7344 cm² = 7,641504 cm² (koreksi dari salah cetak buku: 7,641404 cm²).",
-        "Bulatkan ke 3 angka penting: 7,64 cm² = 7,64 × 10⁻⁴ m²."
+        "Rata-rata: Ā = 38,5 ÷ 5 = 7,70 cm².",
+        "Hitung dalam akar: [5(296,5) − 1482,25] ÷ (5 − 1) = (1482,50 − 1482,25) ÷ 4 = 0,25 ÷ 4 = 1/16.",
+        "ΔA = (1/5) × √(1/16) = (1/5) × (1/4) = 1/20 = 0,05 cm².",
+        "Ketidakpastian relatif: (0,05 ÷ 7,70) × 100% ≈ 0,65% (< 1%) → tampilkan 3 angka penting."
       ],
-      "answer": "7,64 cm² (atau 7,64 × 10⁻⁴ m²)."
-    }
-  ],
-  "media": [
-    {
-      "id": "ppt-pengukuran",
-      "kind": "slides",
-      "title": "Salindia Pembelajaran: Pengukuran & Kerja Ilmiah",
-      "url": "",
-      "caption": "Slot PPT/Google Slides siap diisi tautan presentasi guru."
+      "answer": "A = (7,70 ± 0,05) cm²"
     },
     {
-      "id": "vid-pengukuran",
-      "kind": "youtube",
-      "title": "Video Pembelajaran: Cara Membaca Jangka Sorong & Mikrometer",
-      "url": "",
-      "caption": "Akan dimuat menggunakan pola click-to-load facade untuk menghemat kuota."
+      "title": "Contoh 3 — Konversi & Massa Jenis Angka Bulat",
+      "problem": "Sebuah batu bermassa 600 gram memiliki volume 200 cm³. Hitung massa jenisnya dalam satuan SI (kg/m³).",
+      "steps": [
+        "Massa jenis dalam g/cm³: ρ = m ÷ V = 600 ÷ 200 = 3 g/cm³.",
+        "Konversi 1 g/cm³ = 1.000 kg/m³.",
+        "Maka ρ = 3 × 1.000 = 3.000 kg/m³."
+      ],
+      "answer": "3.000 kg/m³"
     }
   ],
+  "slideDeck": [
+    {
+      "title": "Slide 1 — Mengapa Pengukuran Itu Krusial?",
+      "points": [
+        "Kasus patah baut roda truk di Medan (8 Des 2020): selisih kecil ukuran atau salah material dapat berakibat fatal.",
+        "Kasus timbangan Pasar Kamal (3 Nov 2015): selisih 20 g pada 5 kg melanggar kejujuran dan merugikan pembeli."
+      ],
+      "highlight": "QS. Al-Qamar: 49 — segala sesuatu diciptakan menurut ukuran."
+    },
+    {
+      "title": "Slide 2 — Mengukur & Memilih Alat Ukur",
+      "points": [
+        "Mengukur = membandingkan nilai besaran yang belum diketahui dengan standar pada alat ukur.",
+        "Pilih alat sesuai besaran & ketelitian: penggaris (0,1 cm), jangka sorong (0,01 cm), mikrometer sekrup (0,01 mm)."
+      ]
+    },
+    {
+      "title": "Slide 3 — 7 Besaran Pokok & Satuan SI",
+      "points": [
+        "Panjang (m, [L]), Massa (kg, [M]), Waktu (s, [T]), Kuat arus (A, [I]).",
+        "Suhu mutlak (K, [Θ]), Intensitas cahaya (cd, [J]), Jumlah zat (mol, [N])."
+      ],
+      "highlight": "Koreksi buku: dimensi suhu adalah [Θ], bukan [0]."
+    },
+    {
+      "title": "Slide 4 — Besaran Turunan & Analisis Dimensi",
+      "points": [
+        "Kecepatan [L][T]⁻¹, Percepatan [L][T]⁻², Gaya [M][L][T]⁻².",
+        "Usaha & Energi [M][L]²[T]⁻², Daya [M][L]²[T]⁻³, Massa Jenis [M][L]⁻³."
+      ],
+      "highlight": "Jika dimensi ruas kiri ≠ ruas kanan, rumus fisika pasti keliru."
+    },
+    {
+      "title": "Slide 5 — Membaca Jangka Sorong & Mikrometer",
+      "points": [
+        "Jangka sorong standar (NST 0,01 cm): SU (sebelum 0 nonius) + SN berimpit × 0,01 cm.",
+        "Mikrometer sekrup (NST 0,01 mm): SU (cek garis bawah 0,5 mm!) + skala putar × 0,01 mm."
+      ]
+    },
+    {
+      "title": "Slide 6 — Angka Penting & Notasi Ilmiah",
+      "points": [
+        "Kali/bagi: ikut jumlah AP paling sedikit (mis. 12 × 11 = 132 → 130 m²).",
+        "Tambah/kurang: ikut posisi desimal paling tidak teliti.",
+        "Notasi ilmiah: a × 10ⁿ dengan 1 ≤ a < 10 (mis. 0,000764 m² = 7,64 × 10⁻⁴ m²)."
+      ]
+    },
+    {
+      "title": "Slide 7 — Ketidakpastian & Kejujuran Ilmiah",
+      "points": [
+        "Pengukuran berulang minimal N = 5 kali untuk menekan kesalahan acak.",
+        "Batas AP dari ketidakpastian relatif: ~0,1% (4 AP), ~1% (3 AP), ~10% (2 AP)."
+      ],
+      "highlight": "Catat angka apa adanya tanpa manipulasi (nilai antikorupsi)."
+    },
+    {
+      "title": "Slide 8 — Rangkuman Praktikum Baut (Aktivitas 1.7)",
+      "points": [
+        "Ukur massa (g) dan volume celup V = Vₜ − V₀ (mL) sebanyak 5 kali tiap sampel.",
+        "Konversi praktis: 1 g/cm³ = 1 × 10³ kg/m³ = 1.000 kg/m³."
+      ]
+    }
+  ],
+  "media": {
+    "videoPath": "",
+    "pptxPath": "",
+    "deckPdfPath": "",
+    "pdfPath": ""
+  },
   "quiz": [
     {
       "id": "q1",
-      "question": "Dimensi besaran pokok suhu dan besaran turunan usaha yang benar adalah …",
+      "question": "Di sebuah bengkel otomotif, mekanik mengukur panjang baut, massa mur, waktu pengencangan, dan suhu mutlak mesin. Pasangan satuan SI yang tepat secara berurutan adalah...",
       "options": [
-        "[0] dan [M][L]/[T]²",
-        "[Θ] dan [M][L]²[T]⁻²",
-        "[K] dan [M][L]²[T]⁻²",
-        "[Θ] dan [M][L][T]⁻²"
+        "sentimeter, gram, menit, dan Celsius",
+        "meter, kilogram, sekon, dan Kelvin",
+        "meter, gram, sekon, dan Kelvin",
+        "meter, kilogram, menit, dan Fahrenheit"
       ],
       "answerIndex": 1,
-      "explanation": "Dimensi suhu adalah [Θ] (huruf Yunani theta), bukan angka nol [0]. Dimensi usaha diperoleh dari gaya × perpindahan = ([M][L][T]⁻²) × [L] = [M][L]²[T]⁻².",
-      "difficulty": "mudah"
+      "explanation": "Empat besaran pokok tersebut dalam Sistem Internasional (SI) bersatuan meter (m), kilogram (kg), sekon (s), dan Kelvin (K)."
     },
     {
       "id": "q2",
-      "question": "Nilai Skala Terkecil (NST) jangka sorong standar dengan 10 skala nonius adalah …",
-      "options": ["0,01 mm", "0,05 mm", "0,01 cm", "0,1 cm"],
+      "question": "Untuk mengukur diameter dalam sebuah mur dan kedalaman lubangnya sekaligus dengan ketelitian 0,01 cm, alat ukur yang paling tepat adalah...",
+      "options": [
+        "Penggaris plastik",
+        "Meteran gulung",
+        "Jangka sorong, karena memiliki rahang dalam dan tangkai kedalaman",
+        "Mikrometer sekrup, karena hanya memiliki satu poros jepit"
+      ],
       "answerIndex": 2,
-      "explanation": "Pada jangka sorong standar 10 skala nonius, NST = 1 mm ÷ 10 = 0,1 mm = 0,01 cm.",
-      "difficulty": "mudah"
+      "explanation": "Jangka sorong memiliki rahang luar (diameter luar), rahang dalam (diameter dalam), serta tangkai kedalaman (depth probe)."
     },
     {
       "id": "q3",
-      "question": "Sebuah timbangan memiliki penyimpangan 20 g pada muatan 5 kg. Persentase penyimpangan terhadap muatan 5 kg adalah …",
-      "options": ["0,04%", "0,20%", "0,40%", "4,00%"],
+      "question": "Pengukuran panjang penghapus memakai jangka sorong (NST 0,01 cm) menunjukkan angka 0 skala nonius tepat melewati 3,0 cm pada skala utama dan garis ke-5 nonius berimpit tepat. Jika ditulis dalam pecahan sentimeter sederhana, panjangnya adalah...",
+      "options": [
+        "3 1/20 cm",
+        "3 1/10 cm",
+        "3 1/5 cm",
+        "3 1/2 cm"
+      ],
+      "answerIndex": 0,
+      "explanation": "Hasil baca = 3,0 cm + (5 × 0,01 cm) = 3,05 cm = 3 + 5/100 = 3 1/20 cm."
+    },
+    {
+      "id": "q4",
+      "question": "Diameter kawat tembaga diukur dengan mikrometer sekrup (1 mm = 1.000 μm). Skala utama memperlihatkan garis 4,5 mm dan skala putar berimpit pada angka 25 (NST 0,01 mm = 10 μm). Diameter kawat tersebut adalah...",
+      "options": [
+        "4.025 μm",
+        "4.250 μm",
+        "4.525 μm",
+        "4.750 μm"
+      ],
+      "answerIndex": 3,
+      "explanation": "4,5 mm = 4.500 μm, ditambah 25 × 10 μm = 250 μm. Total diameter = 4.750 μm (setara 4,75 mm)."
+    },
+    {
+      "id": "q5",
+      "question": "Hasil pengukuran panjang dan lebar sebuah papan kayu adalah 12 m dan 11 m. Berdasarkan aturan angka penting untuk perkalian, luas papan harus dituliskan sebagai...",
+      "options": [
+        "100 m²",
+        "130 m²",
+        "132 m²",
+        "140 m²"
+      ],
+      "answerIndex": 1,
+      "explanation": "12 × 11 = 132 m². Kedua faktor memiliki 2 angka penting sehingga hasil akhir dibulatkan menjadi 2 angka penting, yaitu 130 m² (1,3 × 10² m²)."
+    },
+    {
+      "id": "q6",
+      "question": "Pasangan dimensi yang benar untuk besaran Usaha (W = F · Δs) dan Energi Kinetik (EK = ½mv²) adalah...",
+      "options": [
+        "[M][L][T]⁻²",
+        "[M][L]²[T]⁻³",
+        "[M][L]²[T]⁻²",
+        "[M][L]⁻¹[T]⁻²"
+      ],
       "answerIndex": 2,
-      "explanation": "5 kg = 5.000 g. Persentase penyimpangan = (20 / 5.000) × 100% = 0,40%.",
-      "difficulty": "sedang"
+      "explanation": "Gaya berdimensi [M][L][T]⁻² dikali perpindahan [L] menghasilkan [M][L]²[T]⁻². Energi kinetik juga memiliki dimensi yang sama (satuan Joule)."
+    },
+    {
+      "id": "q7",
+      "question": "Pada tera ulang timbangan 5 kg (5.000 gram) di Pasar Kamal, karat menyebabkan selisih pembacaan 20 gram. Persentase ketidakpastian relatifnya adalah...",
+      "options": [
+        "0,40%",
+        "0,25%",
+        "2,50%",
+        "4,00%"
+      ],
+      "answerIndex": 0,
+      "explanation": "Ketidakpastian relatif = (20 ÷ 5.000) × 100% = 0,40%."
+    },
+    {
+      "id": "q8",
+      "question": "Seseorang membeli 5 kg telur seharga Rp24.000/kg memakai timbangan berkarat yang kurang 20 gram pada penimbangan 5 kg tersebut. Besar kerugian pembeli adalah...",
+      "options": [
+        "Rp300",
+        "Rp3.000",
+        "Rp4.800",
+        "Rp480"
+      ],
+      "answerIndex": 3,
+      "explanation": "Kekurangan massa = 20 g = 0,02 kg = 1/50 kg. Kerugian pembeli = 1/50 × Rp24.000 = Rp480 (setara 0,40% × Rp120.000)."
     }
-  ],
-  "actionTitle": "Proyek Mini & Sistematika Laporan",
-  "actionPrompt": "Rancang laporan pengukuran baut dengan sistematika lengkap (I–IX) dan cantumkan sumber rujukan tepercaya (bukan blogspot, wordpress, atau wikipedia).",
-  "reflectionPrompts": [
-    "Satu kesalahan baca skala apa yang paling sering terjadi saat mengukur, dan bagaimana cara menghindarinya?",
-    "Bagaimana sikap jujur saat mencatat data praktikum mencerminkan nilai antikorupsi?"
-  ],
-  "sourceCredit": "Diadaptasi dan dikoreksi dari Buku Siswa IPA Kelas X (Bab 1) & Buku Panduan Guru Kemendikbudristek."
+  ]
 }

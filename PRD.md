@@ -10,18 +10,26 @@
 
 ## 2. Arsitektur Teknis & Strategi Hosting
 - **Framework:** Next.js (App Router, TypeScript) + Tailwind CSS.
-- **Hosting:** Vercel (standalone — tidak terikat *iframe* Google Sites). Jika administrasi sekolah tetap meminta link Google Sites, cukup pasang tombol menuju URL Vercel ini.
+- **Hosting:** Vercel (100% web aplikasi mandiri / standalone — tanpa Google Sites sama sekali, tanpa `iframe`, dan tanpa `?embed=1`).
+- **Keputusan Arah v1.0 (K1–K5):**
+  - **K1 — Kunci Desain Visual Final Sekali Jalan:** Navbar overlay → glass sticky, hero banner sinematik navy-teal, kartu bab bergambar (`coverImage`), mini hero + floating pill tab bar.
+  - **K2 — Berurutan 1 Bab Utuh:** Konten dan Virtual Lab dikerjakan tuntas satu bab penuh sebelum pindah ke bab berikutnya (`Bab 1 -> Bab 2 -> Bab 3`).
+  - **K3 — Lewati Supabase Gratis (v1.0 Murni Lokal):** Gunakan JSON lokal + `safeStorage.ts` (`localStorage` `try/catch`) tanpa memasang/memanggil Supabase sampai server sendiri siap di Januari 2027.
+  - **K4 — `/studio` Ditunda ke v2.0:** Biarkan `/studio` sebagai halaman pratinjau generator PDF-to-JSON.
+  - **K5 — 100% Web Mandiri di Vercel:** Tanpa Google Sites sama sekali (tanpa `iframe`, tanpa CSP `frame-ancestors`, tanpa `?embed=1`).
+  - **K6 — Media Mandiri Self-Hosted (Tanpa YouTube / Google Workspace):** Seluruh media berjalan mandiri melalui server sekolah (`NEXT_PUBLIC_MEDIA_BASE_URL`) untuk video `.mp4` (720p H.264 / HLS), lampiran unduh `.pptx` asli, PDF pratinjau/buku referensi, `SlideDeckViewer` bawaan web, serta Virtual Lab SVG/Canvas — tanpa ketergantungan YouTube, Google Slides, Google Form, maupun Google Drive.
 - **Strategi Data (Satu Pintu):**
   - Seluruh komponen UI **wajib** mengambil data lewat `src/lib/contentRepository.ts`.
   - **Mode default (`NEXT_PUBLIC_DATA_SOURCE=local`):** Membaca file JSON statis di `src/data/` agar cepat, hemat bandwidth, dan bebas risiko *database pause*.
   - **Mode jembatan (`NEXT_PUBLIC_DATA_SOURCE=supabase`):** Opsional memakai Supabase gratis sementara (untuk data dinamis: progres siswa lintas perangkat, login guru uji coba, draf `/studio`). Gunakan awalan tabel `emodul_` dan tipe kolom PostgreSQL standar agar migrasi `pg_dump` ke server sendiri pada Januari 2027 berjalan mulus hanya dengan mengganti variabel `.env`.
 - **Penyimpanan Lokal Aman:** Gunakan helper `src/lib/safeStorage.ts` (`try/catch` wrapper `localStorage`) dengan namespace key `emodul:<subject>:<grade>:<chapterId>`.
-- **Strategi Media Hibrida (Hemat Kuota Vercel & Drive):**
+- **Strategi Media Mandiri (Self-Hosted & Hemat Kuota Git/Vercel):**
   - **Virtual Lab & Diagram Ilmiah:** Wajib kode **SVG vektor / HTML5 Canvas** (tajam, ringan, interaktif).
   - **Foto Materi / Alat Lab:** File lokal di `public/media/<subject>/<grade>/`, terkompresi **WebP/JPG (< 250 KB/foto)**.
-  - **Video Pembelajaran:** **YouTube (Tidak Publik / Unlisted)** memakai pola *click-to-load facade* (iframe hanya dimuat saat siswa menekan tombol putar).
-  - **PDF Tebal (Buku, Modul Ajar, Lampiran):** Simpan di **Google Drive** (akses *Siapa saja yang memiliki link — Pelihat*), tampilkan sebagai tombol buka/unduh.
-  - **Dilarang** menyimpan file video `.mp4` atau PDF buku besar di folder `public/`.
+  - **Presentasi Pembelajaran:** `SlideDeckViewer` 16:9 bawaan web + lampiran unduh **`.pptx` asli** (serta opsi `.pdf` pratinjau slide) dari server media sekolah.
+  - **Video Pembelajaran:** File **`.mp4` (kompresi 720p H.264 / HLS)** di server media sekolah lewat `NEXT_PUBLIC_MEDIA_BASE_URL`, dimuat dengan facade *click-to-load* (`<video controls preload="metadata">`).
+  - **PDF Tebal (Buku, Modul Ajar, Lampiran):** Simpan di server media sekolah lewat `NEXT_PUBLIC_MEDIA_BASE_URL`, tampilkan sebagai tombol **Pratinjau PDF** (click-to-load) dan **Unduh PDF**.
+  - **Dilarang** menyimpan file video `.mp4` atau PDF buku besar di folder `public/` Git/Vercel.
   - **Dilarang** memakai infografis bitmap AI yang berisi teks/rumus atau tombol palsu di dalam gambar.
 
 ## 3. Struktur URL (Multi-Mapel & Multi-Guru)
@@ -135,8 +143,10 @@ Setiap bab **wajib** mengikuti alur **Experiential Learning (David Kolb)** 5 tab
   - Kuis 8 soal pilihan ganda.
 
 ## 8. Skema TypeScript Inti (`src/types/emodul.ts`)
-- `MediaKind`: `"local" | "youtube" | "gdrive" | "slides" | "external"`
-- `MediaAsset`: `{ id, kind, title, url, caption?, sourceCredit? }`
+- `MediaKind`: `"local" | "self-hosted-video" | "self-hosted-pptx" | "self-hosted-pdf" | "external"`
+- `MediaAsset`: `{ id?, kind, title, url?, videoPath?, pptxPath?, deckPdfPath?, pdfPath?, caption?, sourceCredit? }`
+- `SelfHostedMediaConfig`: `{ videoPath?: string; pptxPath?: string; deckPdfPath?: string; pdfPath?: string }`
+- `SlideDeckItem`: `{ title: string; points: string[]; highlight?: string }`
 - `TeacherProfile`: `{ slug, name, email, role, motto, photoUrl?, initials }`
-- `SubjectEntry`: `{ slug, name, grade, gradeLabel, phase, status: "active" | "coming-soon", teacherSlugs, description }`
-- `ModuleData`: `{ id, subjectSlug, grade, semester: 1 | 2, order, status: "published" | "draft", title, subtitle, teacherSlugs, referencePdf?, ayat, objectives, misconceptions, phenomena, labConfig, conceptSections, workedExamples, media, quiz }`
+- `SubjectEntry`: `{ slug, name, grade, gradeLabel, phase, status: "active" | "coming-soon", teacherSlugs, description, coverImage? }`
+- `ModuleData`: `{ id, subjectSlug, grade, semester: 1 | 2, order, status: "published" | "draft", title, subtitle, coverImage?, teacherSlugs, referencePdf?, ayat, objectives, misconceptions, phenomena, labConfig, conceptSections, workedExamples, slideDeck?, media, quiz }`

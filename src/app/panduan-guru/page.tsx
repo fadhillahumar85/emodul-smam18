@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Panduan Guru & Standar Mutu E-Modul",
   description:
-    "Panduan pembagian media hibrida, daftar periksa mutu e-modul SMA Muhammadiyah 18 Jakarta, dan aturan sitasi sumber tepercaya.",
+    "Panduan penempatan media mandiri self-hosted, daftar periksa mutu e-modul SMA Muhammadiyah 18 Jakarta, dan aturan sitasi sumber tepercaya.",
 };
 
 const MEDIA_MATRIX = [
@@ -17,20 +17,26 @@ const MEDIA_MATRIX = [
   {
     type: "Foto Materi / Alat Lab",
     place: "public/media/<subject>/<grade>/",
-    why: "Cepat dimuat tanpa bergantung pada server eksternal.",
+    why: "Cepat dimuat langsung dari aplikasi tanpa server eksternal.",
     rule: "WebP/JPG terkompresi < 250 KB/foto",
   },
   {
-    type: "Video Pembelajaran",
-    place: "YouTube (Tidak Publik / Unlisted)",
-    why: "Menghemat kuota hosting dan memakai click-to-load facade.",
-    rule: "Dilarang taruh file .mp4 di public/",
+    type: "Presentasi / Salindia",
+    place: "SlideDeckViewer bawaan + .pptx asli / .pdf",
+    why: "Langsung terbaca di browser HP maupun proyektor dan mudah diunduh guru.",
+    rule: "Lampiran .pptx/.pdf via server sekolah",
   },
   {
-    type: "PDF Tebal (Buku / LKPD / Lampiran)",
-    place: "Google Drive (Pelihat)",
-    why: "Tidak membebani repositori maupun bandwidth Vercel.",
-    rule: "Tampilkan sebagai tombol buka/unduh",
+    type: "Video Pembelajaran",
+    place: "Server media sekolah (NEXT_PUBLIC_MEDIA_BASE_URL)",
+    why: "100% mandiri tanpa batas layanan gratis; dimuat dengan tombol Putar Video.",
+    rule: "MP4 720p H.264 / HLS (jangan di public/)",
+  },
+  {
+    type: "PDF Tebal (Buku / Modul / Lampiran)",
+    place: "Server media sekolah (NEXT_PUBLIC_MEDIA_BASE_URL)",
+    why: "Tidak membebani repositori Git maupun bandwidth Vercel.",
+    rule: "Tombol Pratinjau PDF & Unduh PDF",
   },
 ];
 
@@ -38,7 +44,7 @@ const SCHOOL_CHECKLIST = [
   "Profil tim guru serumpun lengkap: foto/avatar inisial, nama lengkap, email @guru.sma.belajar.id, dan motto mengajar.",
   "Ayat Al-Qur'an atau Hadist yang relevan dengan substansi setiap bab (integrasi ISMUBA).",
   "Tujuan Pembelajaran (TP) tertulis eksplisit di Beranda Bab.",
-  "Tiga komponen media tersedia di setiap bab: Materi tertulis, Salindia (PPT), dan Video Pembelajaran.",
+  "Tiga komponen media tersedia di setiap bab: Materi tertulis, Presentasi (SlideDeckViewer + opsi unduh .pptx), dan Video Pembelajaran (.mp4 mandiri).",
   "Alur 4 tahap Experiential Learning (David Kolb): Fenomena, Virtual Lab/Eksplorasi, Konsep, Aksi & Evaluasi.",
   "Integrasi nilai Antikorupsi (kejujuran data, disiplin, larangan plagiarisme, wajib sitasi tepercaya) serta 7 KAIH.",
   "Soal hitungan mengutamakan logika konsep dengan bilangan bulat atau pecahan sederhana (Fisika: g = 10 m/s²).",
@@ -69,26 +75,55 @@ export default function TeacherGuidePage() {
           Panduan Guru Penyusun E-Modul
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed">
-          Rujukan praktis untuk menjaga aplikasi tetap cepat, ringan kuota,
+          Rujukan praktis arsitektur <strong>media mandiri self-hosted</strong>{" "}
+          sekolah: menjaga aplikasi tetap cepat, bebas batas layanan gratis,
           akurat secara keilmuan, dan selaras dengan instrumen mutu e-modul
           sekolah.
         </p>
       </header>
 
-      {/* Strategi Media Hibrida */}
+      {/* Visi Server Mandiri */}
+      <section className="rounded-2xl border border-cyan-200 bg-cyan-50/60 p-5 sm:p-6 text-sm text-[#1e293b] space-y-2">
+        <h2 className="font-bold text-[#0f2942] text-base sm:text-lg">
+          Prinsip Kemandirian Media Sekolah
+        </h2>
+        <p className="leading-relaxed">
+          Platform ini dirancang 100% mandiri di bawah kendali sekolah. Aset
+          berat seperti video{" "}
+          <code className="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-cyan-200 text-[#0e7490]">
+            .mp4
+          </code>{" "}
+          (kompresi 720p H.264 / HLS), lampiran presentasi asli{" "}
+          <code className="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-cyan-200 text-[#0e7490]">
+            .pptx
+          </code>
+          , dan buku referensi{" "}
+          <code className="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-cyan-200 text-[#0e7490]">
+            .pdf
+          </code>{" "}
+          disimpan di server media sekolah dan dihubungkan melalui variabel{" "}
+          <code className="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-cyan-200 text-[#0e7490]">
+            NEXT_PUBLIC_MEDIA_BASE_URL
+          </code>{" "}
+          — sehingga repositori Git/Vercel tetap ramping dan tidak bergantung
+          pada platform pihak ketiga.
+        </p>
+      </section>
+
+      {/* Strategi Media Mandiri */}
       <section className="space-y-4">
         <div>
           <h2 className="text-xl font-bold text-[#0f2942]">
-            1. Strategi Pembagian Media Hibrida
+            1. Strategi Penempatan Media Mandiri
           </h2>
           <p className="text-sm text-[#64748b] mt-1">
-            Setiap jenis file ditempatkan di media yang paling sesuai agar
-            kuota Vercel dan Google Drive tetap aman.
+            Tempatkan setiap jenis file pada jalur yang tepat agar aplikasi
+            ringan dibuka dari HP siswa maupun proyektor kelas.
           </p>
         </div>
 
         <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
-          <table className="w-full text-left text-sm border-collapse min-w-[600px]">
+          <table className="w-full text-left text-sm border-collapse min-w-[640px]">
             <thead>
               <tr className="bg-[#f8fafc] border-b border-slate-200 text-xs uppercase tracking-wider text-[#0f2942]">
                 <th className="py-3.5 px-4 font-bold">Jenis Media</th>

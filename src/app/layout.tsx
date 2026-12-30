@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import { getSubjects } from "@/lib/contentRepository";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -29,15 +30,17 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const subjects = await getSubjects();
+
   return (
     <html lang="id" className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-[#f8fafc] text-[#1e293b]">
-        <Navbar />
+        <Navbar subjects={subjects} />
         <main className="flex-1 w-full">{children}</main>
         <footer className="no-print border-t border-slate-200 bg-white mt-12">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-[#64748b]">
