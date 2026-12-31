@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
-import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
+import AppChrome from "@/components/AppChrome";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -13,12 +12,11 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default:
-      "E-Modul SMAM 18 | Portal Pembelajaran Digital SMA Muhammadiyah 18 Jakarta",
+    default: "E-Modul SMAM 18 | SMA Muhammadiyah 18 Jakarta",
     template: "%s | E-Modul SMAM 18 Jakarta",
   },
   description:
-    "Portal pembelajaran digital resmi SMA Muhammadiyah 18 Jakarta untuk 12 mata pelajaran Kelas X, XI, dan XII.",
+    "Portal pembelajaran digital resmi SMA Muhammadiyah 18 Jakarta untuk seluruh mata pelajaran Kelas X, XI, dan XII.",
   applicationName: "E-Modul SMAM 18 Jakarta",
   authors: [{ name: "SMA Muhammadiyah 18 Jakarta" }],
   icons: {
@@ -50,9 +48,7 @@ export default function RootLayout({
   return (
     <html lang="id" className={`h-full ${plusJakartaSans.variable}`}>
       <body className="min-h-full flex flex-col font-sans antialiased bg-white text-[#0B2545]">
-        <Navbar />
-        <main className="flex-1 w-full min-w-0">{children}</main>
-        <Footer />
+        <AppChrome>{children}</AppChrome>
       </body>
     </html>
   );

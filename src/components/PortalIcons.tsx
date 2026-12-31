@@ -319,6 +319,35 @@ export function SlidersIcon({ className = "w-5 h-5" }: IconProps) {
   );
 }
 
+export function EyeIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...baseProps}>
+      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  );
+}
+
+export function EyeOffIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...baseProps}>
+      <path d="M9.9 4.24A10.94 10.94 0 0 1 12 4c6.4 0 10 8 10 8a17.6 17.6 0 0 1-3.17 4.35" />
+      <path d="M6.61 6.61A17.7 17.7 0 0 0 2 12s3.6 7 10 7a10.9 10.9 0 0 0 5.39-1.61" />
+      <path d="M14.12 14.12a3 3 0 0 1-4.24-4.24" />
+      <line x1="2" y1="2" x2="22" y2="22" />
+    </svg>
+  );
+}
+
+export function LockIcon({ className = "w-3.5 h-3.5" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...baseProps}>
+      <rect width="16" height="11" x="4" y="10" rx="2" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+    </svg>
+  );
+}
+
 export function SubjectIcon({
   iconKey,
   className = "w-6 h-6",

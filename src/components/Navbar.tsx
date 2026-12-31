@@ -1,51 +1,31 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MenuIcon, XIcon } from "@/components/PortalIcons";
-import {
-  clearPortalSession,
-  getGradeLabel,
-  getPortalSession,
-  subscribePortalSession,
-  type PortalSession,
-} from "@/lib/portalSession";
-
-const NAV_LINKS = [
-  { href: "/", label: "Beranda", matchHome: true },
-  { href: "/#katalog", label: "Katalog Mapel", matchHome: false },
-  { href: "/#jenjang", label: "Jenjang", matchHome: false },
-  { href: "/#tentang", label: "Tentang", matchHome: false },
-];
-
-function getSessionChipLabel(session: PortalSession): string {
-  if (session.role === "student" && session.grade) {
-    return getGradeLabel(session.grade);
-  }
-  return session.role === "admin" ? "Admin" : "Guru";
-}
+import { getGradeLabel, type AuthSession } from "@/lib/portalAuth";
 
 export default function Navbar() {
-  const pathname = usePathname() || "/";
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [trackedPathname, setTrackedPathname] = useState(pathname);
-  const [session, setSession] = useState<PortalSession | null>(null);
-
-  if (trackedPathname !== pathname) {
-    setTrackedPathname(pathname);
-    setMenuOpen(false);
-  }
+  const [session, setSession] = useState<AuthSession | null>(null);
+  const [loggingOut, setLoggingOut] = useState(false);
 
   useEffect(() => {
-    const sync = () => {
-      setSession(getPortalSession());
-    };
-    const frameId = window.requestAnimationFrame(sync);
-    const unsubscribe = subscribePortalSession(sync);
+    let active = true;
+    fetch("/api/auth/session", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { session?: AuthSession | null } | null) => {
+        if (active && data?.session) {
+          setSession(data.session);
+        }
+      })
+      .catch(() => {
+        // Biarkan null jika offline
+      });
     return () => {
-      window.cancelAnimationFrame(frameId);
-      unsubscribe();
+      active = false;
     };
   }, []);
 
@@ -61,9 +41,23 @@ export default function Navbar() {
     };
   }, []);
 
-  function handleLogout() {
-    clearPortalSession();
-    setMenuOpen(false);
+  const isStaff = session?.role === "teacher" || session?.role === "admin";
+  const homeHref = isStaff ? "/guru" : session?.role === "student" ? "/siswa" : "/";
+  const roleChip = session
+    ? session.role === "student" && session.grade
+      ? `${getGradeLabel(session.grade)} · ${session.name}`
+      : `${session.role === "admin" ? "Admin" : "Guru"} · ${session.name}`
+    : null;
+
+  async function handleLogout() {
+    setLoggingOut(true);
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+    } finally {
+      setMenuOpen(false);
+      router.replace("/");
+      router.refresh();
+    }
   }
 
   return (
@@ -73,12 +67,12 @@ export default function Navbar() {
           aria-hidden="true"
           className="h-[2px] w-full shrink-0 bg-gradient-to-r from-[#0B2545] via-[#0EA5E9] to-[#D4A33A]"
         />
-        <div className="max-w-7xl mx-auto w-full flex-1 px-5 sm:px-8 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto w-full flex-1 px-4 sm:px-8 flex items-center justify-between gap-3">
           <Link
-            href="/"
+            href={homeHref}
             className="inline-flex items-center gap-2.5 min-w-0 shrink focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2545] rounded-xl"
             onClick={() => setMenuOpen(false)}
-            aria-label="Beranda E-MODUL SMAM 18 Jakarta"
+            aria-label="Kembali ke Beranda E-MODUL SMAM 18 Jakarta"
           >
             <span className="h-10 w-10 rounded-full overflow-hidden shrink-0 ring-2 ring-[#D4A33A]/55 shadow-sm shadow-[#0B2545]/15 bg-[#061830] flex items-center justify-center">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -88,64 +82,58 @@ export default function Navbar() {
                 className="h-full w-full object-cover scale-[1.03]"
               />
             </span>
-            <span className="flex flex-col min-w-0">
-              <span className="text-[17px] font-extrabold tracking-tight text-[#0B2545] leading-none truncate">
+            <span className="flex flex-col min-w-0 leading-none">
+              <span className="text-[16px] font-extrabold tracking-tight text-[#0B2545] truncate">
                 E-MODUL
               </span>
-              <span className="text-[9.5px] font-bold tracking-[0.18em] text-[#B88928] uppercase mt-0.5 leading-none truncate">
+              <span className="text-[9px] font-bold tracking-[0.18em] text-[#B88928] uppercase mt-0.5 truncate">
                 SMAM 18 JAKARTA
               </span>
             </span>
           </Link>
 
           <nav
-            aria-label="Navigasi utama"
-            className="hidden md:flex items-center gap-6 shrink-0"
+            aria-label="Navigasi halaman dalam"
+            className="hidden md:flex items-center gap-5 shrink-0"
           >
-            {NAV_LINKS.map((item) => {
-              const isActive = item.matchHome && pathname === "/";
-              return (
+            <Link
+              href={homeHref}
+              className="text-sm font-semibold text-slate-600 hover:text-[#0B2545] transition-colors whitespace-nowrap"
+            >
+              Beranda
+            </Link>
+            {isStaff ? (
+              <>
                 <Link
-                  key={item.href}
-                  href={item.href}
-                  className={
-                    isActive
-                      ? "text-sm font-bold text-[#0B2545] underline underline-offset-8 decoration-2 decoration-[#D4A33A] whitespace-nowrap"
-                      : "text-sm font-semibold text-slate-600 hover:text-[#0B2545] transition-colors whitespace-nowrap"
-                  }
+                  href="/studio"
+                  className="text-sm font-semibold text-slate-600 hover:text-[#0B2545] transition-colors whitespace-nowrap"
                 >
-                  {item.label}
+                  Studio
                 </Link>
-              );
-            })}
+                <Link
+                  href="/panduan-guru"
+                  className="text-sm font-semibold text-slate-600 hover:text-[#0B2545] transition-colors whitespace-nowrap"
+                >
+                  Panduan Guru
+                </Link>
+              </>
+            ) : null}
 
-            {session ? (
-              <div className="inline-flex items-center gap-2 shrink-0 pl-1">
-                <Link
-                  href={
-                    session.role === "student" ? "/#katalog" : "/studio"
-                  }
-                  className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 border border-slate-200 px-3 py-1.5 text-xs font-bold text-[#0B2545] hover:bg-slate-200/70 transition-colors whitespace-nowrap"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#D4A33A]" />
-                  <span>{getSessionChipLabel(session)}</span>
-                </Link>
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="rounded-full bg-[#0B2545] hover:bg-[#123A6B] text-white text-xs font-semibold px-4 py-2 shadow-sm transition-colors whitespace-nowrap"
-                >
-                  Keluar
-                </button>
-              </div>
-            ) : (
-              <Link
-                href="/login"
-                className="bg-[#0B2545] hover:bg-[#123A6B] text-white text-sm font-semibold px-5 py-2 rounded-full shadow-md shadow-[#0B2545]/20 transition-all hover:-translate-y-0.5 whitespace-nowrap"
-              >
-                Masuk
-              </Link>
-            )}
+            {roleChip ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 border border-slate-200 px-3 py-1.5 text-xs font-bold text-[#0B2545] max-w-[230px]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#D4A33A] shrink-0" />
+                <span className="truncate">{roleChip}</span>
+              </span>
+            ) : null}
+
+            <button
+              type="button"
+              onClick={handleLogout}
+              disabled={loggingOut}
+              className="bg-[#0B2545] hover:bg-[#123A6B] text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow-sm transition-colors disabled:opacity-60 whitespace-nowrap"
+            >
+              {loggingOut ? "..." : "Keluar"}
+            </button>
           </nav>
 
           <button
@@ -172,57 +160,51 @@ export default function Navbar() {
           className="md:hidden border-t border-slate-200/80 bg-white px-5 py-4 space-y-3 shadow-lg"
         >
           <div className="flex flex-col divide-y divide-slate-100">
-            {NAV_LINKS.map((item) => {
-              const isActive = item.matchHome && pathname === "/";
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMenuOpen(false)}
-                  className={
-                    isActive
-                      ? "py-2.5 text-sm font-bold text-[#0B2545]"
-                      : "py-2.5 text-sm font-semibold text-slate-700 hover:text-[#0B2545] transition-colors"
-                  }
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
             <Link
-              href="/panduan-guru"
+              href={homeHref}
               onClick={() => setMenuOpen(false)}
-              className="py-2.5 text-sm font-semibold text-slate-700 hover:text-[#0B2545] transition-colors"
+              className="py-2.5 text-sm font-semibold text-slate-700 hover:text-[#0B2545]"
             >
-              Panduan Guru
+              Beranda
             </Link>
+            {isStaff ? (
+              <>
+                <Link
+                  href="/studio"
+                  onClick={() => setMenuOpen(false)}
+                  className="py-2.5 text-sm font-semibold text-slate-700 hover:text-[#0B2545]"
+                >
+                  Studio
+                </Link>
+                <Link
+                  href="/panduan-guru"
+                  onClick={() => setMenuOpen(false)}
+                  className="py-2.5 text-sm font-semibold text-slate-700 hover:text-[#0B2545]"
+                >
+                  Panduan Guru
+                </Link>
+              </>
+            ) : null}
           </div>
 
-          {session ? (
-            <div className="flex items-center justify-between gap-3 pt-1">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 border border-slate-200 px-3 py-1.5 text-xs font-bold text-[#0B2545]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#D4A33A]" />
-                <span>
-                  {getSessionChipLabel(session)} &middot; {session.name}
-                </span>
+          <div className="flex items-center justify-between gap-3 pt-1">
+            {roleChip ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 border border-slate-200 px-3 py-1.5 text-xs font-bold text-[#0B2545] min-w-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#D4A33A] shrink-0" />
+                <span className="truncate">{roleChip}</span>
               </span>
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="rounded-full bg-[#0B2545] hover:bg-[#123A6B] text-white text-xs font-semibold px-4 py-2 transition-colors shrink-0"
-              >
-                Keluar
-              </button>
-            </div>
-          ) : (
-            <Link
-              href="/login"
-              onClick={() => setMenuOpen(false)}
-              className="flex w-full items-center justify-center bg-[#0B2545] hover:bg-[#123A6B] text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-md shadow-[#0B2545]/20 transition-colors"
+            ) : (
+              <span />
+            )}
+            <button
+              type="button"
+              onClick={handleLogout}
+              disabled={loggingOut}
+              className="rounded-full bg-[#0B2545] hover:bg-[#123A6B] text-white text-xs font-semibold px-4 py-2 transition-colors shrink-0"
             >
-              Masuk
-            </Link>
-          )}
+              {loggingOut ? "..." : "Keluar"}
+            </button>
+          </div>
         </nav>
       ) : null}
     </header>

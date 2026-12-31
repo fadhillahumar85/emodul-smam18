@@ -13,10 +13,9 @@ import {
 import {
   getGradeLabel,
   getGradeShort,
-  GRADE_OPTIONS,
+  type AuthRole,
   type GradeLevel,
-  type PortalSession,
-} from "@/lib/portalSession";
+} from "@/lib/portalAuth";
 import {
   readChapterProgress,
   subscribeChapterProgress,
@@ -36,12 +35,10 @@ interface ModuleCatalogProps {
   subjects: SubjectEntry[];
   chaptersBySubject: Record<string, CatalogChapterRef[]>;
   selectedGrade: GradeLevel;
-  onSelectGrade: (grade: GradeLevel) => void;
-  session: PortalSession | null;
-  onLogout: () => void;
-  groupFilter?: GroupFilter;
-  onGroupFilterChange?: (group: GroupFilter) => void;
+  onSelectGrade?: (grade: GradeLevel) => void;
+  viewerRole?: AuthRole;
   totalTabsPerChapter?: number;
+  compact?: boolean;
 }
 
 const GROUP_FILTERS: Array<{ value: GroupFilter; label: string }> = [
@@ -50,6 +47,12 @@ const GROUP_FILTERS: Array<{ value: GroupFilter; label: string }> = [
   { value: "bahasa", label: "Bahasa" },
   { value: "ips", label: "IPS" },
   { value: "pai", label: "PAI" },
+];
+
+const GRADE_TABS: Array<{ value: GradeLevel; label: string }> = [
+  { value: "10", label: "Kelas X" },
+  { value: "11", label: "Kelas XI" },
+  { value: "12", label: "Kelas XII" },
 ];
 
 const COVER_GRADIENTS: Record<string, string> = {
@@ -157,14 +160,12 @@ export default function ModuleCatalog({
   chaptersBySubject,
   selectedGrade,
   onSelectGrade,
-  session,
-  onLogout,
-  groupFilter: controlledGroup,
-  onGroupFilterChange,
+  viewerRole = "student",
   totalTabsPerChapter = 5,
+  compact = false,
 }: ModuleCatalogProps) {
   const [searchQuery, setSearchQuery] = useState("");
-  const [internalGroup, setInternalGroup] = useState<GroupFilter>("all");
+  const [groupFilter, setGroupFilter] = useState<GroupFilter>("all");
   const [selectedRoadmap, setSelectedRoadmap] = useState<SubjectEntry | null>(
     null
   );
@@ -172,11 +173,7 @@ export default function ModuleCatalog({
     Record<string, { percent: number; started: boolean }>
   >({});
 
-  const groupFilter = controlledGroup ?? internalGroup;
-  const setGroupFilter = onGroupFilterChange ?? setInternalGroup;
-
-  const isStudentLocked = session?.role === "student" && Boolean(session.grade);
-  const isStaff = session?.role === "teacher" || session?.role === "admin";
+  const isStaff = viewerRole === "teacher" || viewerRole === "admin";
   const gradeLabel = getGradeLabel(selectedGrade);
   const gradeShort = getGradeShort(selectedGrade);
 
@@ -263,88 +260,33 @@ export default function ModuleCatalog({
     <section
       id="katalog"
       aria-labelledby="katalog-mapel-heading"
-      className="scroll-mt-20 bg-white py-12 md:py-16 relative"
+      className={compact ? "py-6" : "scroll-mt-20 bg-white py-12 md:py-16"}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        {/* Banner Sesi Siswa atau Guru/Admin */}
-        {isStudentLocked ? (
-          <div className="mb-6 rounded-2xl border border-[#D4A33A]/45 bg-gradient-to-r from-[#0B2545] to-[#123A6B] px-5 py-3.5 text-white flex flex-wrap items-center justify-between gap-3 shadow-sm">
-            <p className="text-xs sm:text-sm font-semibold">
-              <span className="inline-block w-2 h-2 rounded-full bg-[#F0C04A] mr-2 align-middle" />
-              Masuk sebagai{" "}
-              <span className="text-[#F5D37A] font-bold">
-                Siswa {gradeLabel}
-              </span>{" "}
-              &middot; Menampilkan mata pelajaran {gradeLabel}
-            </p>
-            <div className="flex items-center gap-3 text-xs font-bold shrink-0">
-              <Link
-                href="/login"
-                className="text-[#F5D37A] hover:underline underline-offset-4"
-              >
-                Ganti Kelas
-              </Link>
-              <span aria-hidden="true" className="text-white/30">
-                |
-              </span>
-              <button
-                type="button"
-                onClick={onLogout}
-                className="text-slate-200 hover:text-white transition-colors"
-              >
-                Keluar
-              </button>
-            </div>
-          </div>
-        ) : isStaff && session ? (
-          <div className="mb-6 rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-xs sm:text-sm font-semibold text-[#0B2545]">
-              <span className="inline-block w-2 h-2 rounded-full bg-[#0EA5E9] mr-2 align-middle" />
-              Mode{" "}
-              <span className="font-extrabold">
-                {session.role === "admin" ? "Admin" : "Guru"}
-              </span>{" "}
-              aktif ({session.name})
-            </p>
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
-              <Link
-                href="/studio"
-                className="rounded-full bg-[#0B2545] hover:bg-[#123A6B] text-white text-xs font-bold px-4 py-1.5 transition-colors"
-              >
-                Buka Studio
-              </Link>
-              <Link
-                href="/panduan-guru"
-                className="rounded-full border border-slate-300 bg-white hover:border-[#0B2545] text-[#0B2545] text-xs font-bold px-4 py-1.5 transition-colors"
-              >
-                Panduan Guru
-              </Link>
-            </div>
-          </div>
-        ) : null}
-
-        {/* Header + Segmented Control Jenjang */}
+      <div className={compact ? "w-full" : "max-w-7xl mx-auto px-5 sm:px-8"}>
+        {/* Header + Segmented Control Jenjang (khusus Guru/Admin) */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#B88928]">
-              Katalog Mata Pelajaran &middot; {gradeLabel}
+              {isStaff ? `Pratinjau Katalog · ${gradeLabel}` : `Mata Pelajaran · ${gradeLabel}`}
             </p>
             <h2
               id="katalog-mapel-heading"
-              className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0B2545] mt-1"
+              className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0B2545] mt-0.5"
             >
-              Pilih Mata Pelajaran {gradeLabel}
+              {isStaff
+                ? `Daftar Mata Pelajaran ${gradeLabel}`
+                : `Pilih Mata Pelajaran ${gradeLabel}`}
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-            {!isStudentLocked ? (
+          <div className="flex flex-wrap items-center gap-3">
+            {isStaff && onSelectGrade ? (
               <div
                 role="tablist"
-                aria-label="Pilih jenjang kelas katalog"
+                aria-label="Pratinjau jenjang kelas"
                 className="inline-flex items-center rounded-xl bg-slate-100 border border-slate-200/80 p-1"
               >
-                {GRADE_OPTIONS.map((opt) => {
+                {GRADE_TABS.map((opt) => {
                   const active = selectedGrade === opt.value;
                   return (
                     <button
@@ -365,15 +307,14 @@ export default function ModuleCatalog({
                 })}
               </div>
             ) : null}
-            <p className="text-xs sm:text-sm font-medium text-slate-500 whitespace-nowrap">
-              Menampilkan {filteredItems.length} dari {subjects.length} mata
-              pelajaran
+            <p className="text-xs font-medium text-slate-500 whitespace-nowrap">
+              {filteredItems.length} dari {subjects.length} mapel
             </p>
           </div>
         </div>
 
         {/* Toolbar Filter Rumpun & Pencarian */}
-        <div className="mt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-50/90 border border-slate-200/90 rounded-2xl p-2 shadow-sm">
+        <div className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-50/90 border border-slate-200/90 rounded-2xl p-2 shadow-sm">
           <div
             role="tablist"
             aria-label="Filter rumpun mata pelajaran"
@@ -426,7 +367,7 @@ export default function ModuleCatalog({
           </div>
         </div>
 
-        {/* Grid 12 Kartu Kaya Visual */}
+        {/* Grid 12 Kartu */}
         {filteredItems.length === 0 ? (
           <div className="mt-8 rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 p-10 text-center space-y-3">
             <p className="text-base font-bold text-[#0B2545]">
@@ -444,7 +385,7 @@ export default function ModuleCatalog({
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-7">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-6">
             {filteredItems.map(({ subject, catalogIndex }) => {
               const isAvailable = isSubjectAvailableForGrade(
                 subject,
@@ -463,7 +404,7 @@ export default function ModuleCatalog({
                   key={`${subject.slug}-${selectedGrade}`}
                   className={cardClass}
                 >
-                  {/* Sampul Editorial */}
+                  {/* Sampul Gradien */}
                   <div
                     className={`h-28 md:h-32 relative overflow-hidden p-3.5 flex flex-col justify-between ${coverGradient}`}
                   >
@@ -537,11 +478,9 @@ export default function ModuleCatalog({
 
                     {isAvailable && progressPercent > 0 ? (
                       <div className="mt-3 space-y-1">
-                        <div className="flex items-center justify-between text-[11px] font-bold">
-                          <span className="text-[#0B2545]">
-                            {progressPercent}% selesai
-                          </span>
-                        </div>
+                        <p className="text-[11px] font-bold text-[#0B2545]">
+                          {progressPercent}% selesai
+                        </p>
                         <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
                           <div
                             className="h-full bg-gradient-to-r from-[#0B2545] to-[#0EA5E9] rounded-full transition-all duration-300"
@@ -566,7 +505,7 @@ export default function ModuleCatalog({
                           onClick={() => setSelectedRoadmap(subject)}
                           className="w-full flex items-center justify-between text-xs font-semibold text-slate-500 group-hover:text-[#0B2545] transition-colors py-1"
                         >
-                          <span>Lihat rencana {gradeLabel}</span>
+                          <span>Info materi {gradeLabel}</span>
                           <ArrowRightIcon className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                         </button>
                       )}
@@ -579,7 +518,7 @@ export default function ModuleCatalog({
         )}
       </div>
 
-      {/* Modal Rencana Pengembangan Mapel */}
+      {/* Modal Info Mapel Belum Tersedia */}
       {selectedRoadmap ? (
         <div
           className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#041122]/65 backdrop-blur-xs"
@@ -632,7 +571,7 @@ export default function ModuleCatalog({
                 <button
                   type="button"
                   onClick={() => setSelectedRoadmap(null)}
-                  aria-label="Tutup jendela rencana mapel"
+                  aria-label="Tutup jendela info mapel"
                   className="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 flex items-center justify-center shrink-0 transition-colors"
                 >
                   <XIcon className="w-5 h-5" />
@@ -644,8 +583,8 @@ export default function ModuleCatalog({
               <div className="space-y-2">
                 <p className="text-sm text-slate-700 leading-relaxed">
                   Materi <strong>{selectedRoadmap.name}</strong> untuk{" "}
-                  <strong>{gradeLabel}</strong> saat ini sedang disiapkan dalam
-                  tahap pengembangan sekolah.
+                  <strong>{gradeLabel}</strong> sedang disiapkan secara bertahap
+                  oleh tim guru sekolah.
                 </p>
                 {selectedRoadmap.roadmapNote ? (
                   <p className="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 leading-relaxed">
@@ -687,25 +626,36 @@ export default function ModuleCatalog({
                 </ul>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
-                <Link
-                  href={isStaff ? "/studio" : "/panduan-guru"}
-                  onClick={() => setSelectedRoadmap(null)}
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#0B2545] hover:bg-[#123A6B] text-white text-sm font-bold shadow-sm transition-colors"
-                >
-                  <span>
-                    {isStaff ? "Buka Studio Modul" : "Panduan Guru Pengampu"}
-                  </span>
-                  <ArrowRightIcon className="w-4 h-4" />
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => setSelectedRoadmap(null)}
-                  className="px-5 py-2.5 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-sm font-semibold transition-colors"
-                >
-                  Tutup
-                </button>
-              </div>
+              {isStaff ? (
+                <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+                  <Link
+                    href="/studio"
+                    onClick={() => setSelectedRoadmap(null)}
+                    className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#0B2545] hover:bg-[#123A6B] text-white text-sm font-bold shadow-sm transition-colors"
+                  >
+                    <span>Buka Studio</span>
+                    <ArrowRightIcon className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    href="/panduan-guru"
+                    onClick={() => setSelectedRoadmap(null)}
+                    className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-slate-300 bg-white hover:border-[#0B2545] text-[#0B2545] text-sm font-bold transition-colors"
+                  >
+                    <span>Panduan Guru</span>
+                    <ArrowRightIcon className="w-4 h-4" />
+                  </Link>
+                </div>
+              ) : (
+                <div className="flex justify-end pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedRoadmap(null)}
+                    className="px-6 py-2.5 rounded-full bg-[#0B2545] hover:bg-[#123A6B] text-white text-sm font-bold transition-colors"
+                  >
+                    Tutup
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </div>
