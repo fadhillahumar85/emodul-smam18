@@ -1,5 +1,6 @@
 interface IconProps {
   className?: string;
+  strokeWidth?: number;
 }
 
 const baseProps = {
@@ -11,9 +12,9 @@ const baseProps = {
   "aria-hidden": true,
 };
 
-export function AtomIcon({ className = "w-5 h-5" }: IconProps) {
+export function AtomIcon({ className = "w-5 h-5", strokeWidth }: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" className={className} {...baseProps}>
+    <svg viewBox="0 0 24 24" className={className} {...baseProps} strokeWidth={strokeWidth ?? baseProps.strokeWidth}>
       <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
       <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(35 12 12)" />
       <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-35 12 12)" />
@@ -22,78 +23,78 @@ export function AtomIcon({ className = "w-5 h-5" }: IconProps) {
   );
 }
 
-export function SigmaIcon({ className = "w-5 h-5" }: IconProps) {
+export function SigmaIcon({ className = "w-5 h-5", strokeWidth }: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" className={className} {...baseProps}>
+    <svg viewBox="0 0 24 24" className={className} {...baseProps} strokeWidth={strokeWidth ?? baseProps.strokeWidth}>
       <path d="M18 5H6l6 7-6 7h12" />
     </svg>
   );
 }
 
-export function FlaskIcon({ className = "w-5 h-5" }: IconProps) {
+export function FlaskIcon({ className = "w-5 h-5", strokeWidth }: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" className={className} {...baseProps}>
+    <svg viewBox="0 0 24 24" className={className} {...baseProps} strokeWidth={strokeWidth ?? baseProps.strokeWidth}>
       <path d="M10 3h4M10 3v6l-5.2 9A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-3L14 9V3" />
       <path d="M7.5 15h9" />
     </svg>
   );
 }
 
-export function LeafIcon({ className = "w-5 h-5" }: IconProps) {
+export function LeafIcon({ className = "w-5 h-5", strokeWidth }: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" className={className} {...baseProps}>
+    <svg viewBox="0 0 24 24" className={className} {...baseProps} strokeWidth={strokeWidth ?? baseProps.strokeWidth}>
       <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
       <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
     </svg>
   );
 }
 
-export function CodeIcon({ className = "w-5 h-5" }: IconProps) {
+export function CodeIcon({ className = "w-5 h-5", strokeWidth }: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" className={className} {...baseProps}>
+    <svg viewBox="0 0 24 24" className={className} {...baseProps} strokeWidth={strokeWidth ?? baseProps.strokeWidth}>
       <path d="m16 18 6-6-6-6M8 6l-6 6 6 6M14 4l-4 16" />
     </svg>
   );
 }
 
-export function BookTextIcon({ className = "w-5 h-5" }: IconProps) {
+export function BookTextIcon({ className = "w-5 h-5", strokeWidth }: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" className={className} {...baseProps}>
+    <svg viewBox="0 0 24 24" className={className} {...baseProps} strokeWidth={strokeWidth ?? baseProps.strokeWidth}>
       <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
       <path d="M8 7h8M8 11h6" />
     </svg>
   );
 }
 
-export function GlobeIcon({ className = "w-5 h-5" }: IconProps) {
+export function GlobeIcon({ className = "w-5 h-5", strokeWidth }: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" className={className} {...baseProps}>
+    <svg viewBox="0 0 24 24" className={className} {...baseProps} strokeWidth={strokeWidth ?? baseProps.strokeWidth}>
       <circle cx="12" cy="12" r="9.5" />
       <path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 4 9.5 14.5 14.5 0 0 1-4 9.5 14.5 14.5 0 0 1-4-9.5 14.5 14.5 0 0 1 4-9.5Z" />
     </svg>
   );
 }
 
-export function TrendingUpIcon({ className = "w-5 h-5" }: IconProps) {
+export function TrendingUpIcon({ className = "w-5 h-5", strokeWidth }: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" className={className} {...baseProps}>
+    <svg viewBox="0 0 24 24" className={className} {...baseProps} strokeWidth={strokeWidth ?? baseProps.strokeWidth}>
       <path d="M3 17l6-6 4 4 8-8" />
       <path d="M15 7h6v6" />
     </svg>
   );
 }
 
-export function LandmarkIcon({ className = "w-5 h-5" }: IconProps) {
+export function LandmarkIcon({ className = "w-5 h-5", strokeWidth }: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" className={className} {...baseProps}>
+    <svg viewBox="0 0 24 24" className={className} {...baseProps} strokeWidth={strokeWidth ?? baseProps.strokeWidth}>
       <path d="M3 21h18M4 10h16M6 10v8M10 10v8M14 10v8M18 10v8M12 3l9 5H3l9-5Z" />
     </svg>
   );
 }
 
-export function UsersIcon({ className = "w-5 h-5" }: IconProps) {
+export function UsersIcon({ className = "w-5 h-5", strokeWidth }: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" className={className} {...baseProps}>
+    <svg viewBox="0 0 24 24" className={className} {...baseProps} strokeWidth={strokeWidth ?? baseProps.strokeWidth}>
       <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
       <circle cx="9" cy="7" r="4" />
       <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
@@ -101,18 +102,18 @@ export function UsersIcon({ className = "w-5 h-5" }: IconProps) {
   );
 }
 
-export function CompassIcon({ className = "w-5 h-5" }: IconProps) {
+export function CompassIcon({ className = "w-5 h-5", strokeWidth }: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" className={className} {...baseProps}>
+    <svg viewBox="0 0 24 24" className={className} {...baseProps} strokeWidth={strokeWidth ?? baseProps.strokeWidth}>
       <circle cx="12" cy="12" r="9.5" />
       <polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8" />
     </svg>
   );
 }
 
-export function MoonStarIcon({ className = "w-5 h-5" }: IconProps) {
+export function MoonStarIcon({ className = "w-5 h-5", strokeWidth }: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" className={className} {...baseProps}>
+    <svg viewBox="0 0 24 24" className={className} {...baseProps} strokeWidth={strokeWidth ?? baseProps.strokeWidth}>
       <path d="M12 3a6.5 6.5 0 0 0 9 9 9 9 0 1 1-9-9Z" />
       <path d="M18.5 3.5v4M16.5 5.5h4" />
     </svg>
@@ -321,35 +322,37 @@ export function SlidersIcon({ className = "w-5 h-5" }: IconProps) {
 export function SubjectIcon({
   iconKey,
   className = "w-6 h-6",
+  strokeWidth,
 }: {
   iconKey?: string;
   className?: string;
+  strokeWidth?: number;
 }) {
   switch (iconKey) {
     case "atom":
-      return <AtomIcon className={className} />;
+      return <AtomIcon className={className} strokeWidth={strokeWidth} />;
     case "sigma":
-      return <SigmaIcon className={className} />;
+      return <SigmaIcon className={className} strokeWidth={strokeWidth} />;
     case "flask":
-      return <FlaskIcon className={className} />;
+      return <FlaskIcon className={className} strokeWidth={strokeWidth} />;
     case "leaf":
-      return <LeafIcon className={className} />;
+      return <LeafIcon className={className} strokeWidth={strokeWidth} />;
     case "code":
-      return <CodeIcon className={className} />;
+      return <CodeIcon className={className} strokeWidth={strokeWidth} />;
     case "book-text":
-      return <BookTextIcon className={className} />;
+      return <BookTextIcon className={className} strokeWidth={strokeWidth} />;
     case "globe":
-      return <GlobeIcon className={className} />;
+      return <GlobeIcon className={className} strokeWidth={strokeWidth} />;
     case "trending-up":
-      return <TrendingUpIcon className={className} />;
+      return <TrendingUpIcon className={className} strokeWidth={strokeWidth} />;
     case "landmark":
-      return <LandmarkIcon className={className} />;
+      return <LandmarkIcon className={className} strokeWidth={strokeWidth} />;
     case "users":
-      return <UsersIcon className={className} />;
+      return <UsersIcon className={className} strokeWidth={strokeWidth} />;
     case "compass":
-      return <CompassIcon className={className} />;
+      return <CompassIcon className={className} strokeWidth={strokeWidth} />;
     case "moon-star":
-      return <MoonStarIcon className={className} />;
+      return <MoonStarIcon className={className} strokeWidth={strokeWidth} />;
     default:
       return <BookOpenIcon className={className} />;
   }
