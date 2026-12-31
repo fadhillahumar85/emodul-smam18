@@ -21,6 +21,13 @@ interface ActiveResumeState {
   href: string;
 }
 
+const HERO_STATS = [
+  { value: "12", label: "Mata Pelajaran" },
+  { value: "4 Rumpun", label: "MIPA, Bahasa, IPS, PAI" },
+  { value: "X – XII", label: "Fase E & Fase F" },
+  { value: "Ringan", label: "Optimal HP & Laptop" },
+];
+
 function findLatestProgress(
   chapters: ProgressChapterItem[],
   totalTabsPerChapter: number
@@ -128,67 +135,88 @@ export default function SchoolPortalHero({
   }
 
   return (
-    <section className="relative w-full min-h-[440px] md:min-h-[520px] flex items-center overflow-hidden bg-[#081D36]">
+    <section className="relative w-full overflow-hidden bg-[#041122]">
       <Image
         src="/media/hero-smam18.webp"
-        alt="Gedung SMA Muhammadiyah 18 Jakarta saat senja"
+        alt="Gedung SMA Muhammadiyah 18 Jakarta"
         fill
         priority
         sizes="100vw"
-        className="object-cover object-[72%_center]"
+        className="object-cover object-[76%_center]"
       />
 
       {/* Scrim overlay desktop */}
       <div
         aria-hidden="true"
-        className="hidden md:block absolute inset-0 bg-gradient-to-r from-[#071B33]/94 via-[#0A2544]/78 to-[#0A2544]/22"
+        className="hidden md:block absolute inset-0 bg-gradient-to-r from-[#041122]/95 via-[#07203F]/74 to-[#07203F]/14"
       />
       {/* Scrim overlay mobile */}
       <div
         aria-hidden="true"
-        className="md:hidden absolute inset-0 bg-[#071B33]/72"
+        className="md:hidden absolute inset-0 bg-[#041122]/78"
       />
-      {/* Bottom scrim */}
+      {/* Bottom & top subtle fade */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#071B33]/40 via-transparent to-transparent"
+        className="absolute inset-0 bg-gradient-to-t from-[#041122]/80 via-transparent to-[#041122]/20"
+      />
+      {/* Subtle digital circuit dot grid on left side */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 w-full md:w-3/5 opacity-[0.06]"
+        style={{
+          backgroundImage:
+            "radial-gradient(rgba(56, 189, 248, 0.9) 1px, transparent 1px)",
+          backgroundSize: "22px 22px",
+          maskImage: "linear-gradient(to right, black 35%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to right, black 35%, transparent 100%)",
+        }}
       />
 
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 w-full relative z-10 py-16 md:py-20">
-        <div className="max-w-xl animate-fade-up">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-[#D8B665] font-medium">
-            SMA Muhammadiyah 18 Jakarta &middot; School of Champion
-          </p>
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-16 pb-14 md:pt-24 md:pb-20 relative z-10">
+        <div className="max-w-2xl animate-fade-up">
+          <div className="inline-flex items-center gap-2.5 rounded-full bg-white/10 backdrop-blur-md border border-[#F0C04A]/35 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#F5D37A] max-w-full">
+            <span className="w-2 h-2 rounded-full bg-[#F0C04A] shrink-0" />
+            <span className="leading-snug min-w-0">
+              SMA Muhammadiyah 18 Jakarta &middot; School of Champion
+            </span>
+          </div>
 
-          <h1 className="font-serif text-4xl sm:text-5xl md:text-[52px] leading-[1.08] tracking-tight text-white mt-4 font-normal">
-            Perpustakaan E-Modul Sekolah.
+          <h1 className="text-[36px] sm:text-5xl md:text-[56px] font-extrabold leading-[1.06] tracking-[-0.025em] text-white mt-6">
+            Portal Resmi{" "}
+            <span className="bg-gradient-to-r from-[#FBE29D] via-[#F0C04A] to-[#D4A33A] bg-clip-text text-transparent">
+              E-Modul Digital
+            </span>{" "}
+            SMAM 18.
           </h1>
 
-          <p className="text-base sm:text-lg text-slate-200/90 mt-4 leading-relaxed">
-            Satu ruang belajar tenang untuk seluruh mata pelajaran Kelas X, XI,
-            dan XII.
+          <p className="text-base sm:text-lg text-slate-200/95 mt-5 leading-relaxed max-w-xl font-normal">
+            Satu platform belajar yang terstruktur, interaktif, dan ringan
+            diakses di ponsel maupun laptop untuk seluruh 12 mata pelajaran
+            Kelas X, XI, dan XII.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center gap-3.5">
             <Link
               href="/#katalog"
-              className="inline-flex items-center justify-center bg-[#B8933F] hover:bg-[#A68232] text-[#071B33] font-semibold rounded-full px-6 py-3 text-sm transition-colors"
+              className="inline-flex items-center justify-center bg-gradient-to-r from-[#E0B14A] to-[#C8942A] hover:from-[#F0C04A] hover:to-[#D4A33A] text-[#041122] font-extrabold rounded-full px-7 py-3.5 text-sm shadow-[0_10px_30px_-8px_rgba(212,163,58,0.55)] transition-all hover:-translate-y-0.5"
             >
-              Jelajahi Mapel
+              Jelajahi 12 Mapel
             </Link>
             <Link
               href="/panduan-guru"
-              className="text-sm font-medium text-white/90 hover:text-[#D8B665] transition-colors"
+              className="inline-flex items-center justify-center bg-white/10 hover:bg-white/18 backdrop-blur-md border border-white/25 text-white font-semibold rounded-full px-6 py-3.5 text-sm transition-all"
             >
               Panduan Guru &rarr;
             </Link>
           </div>
 
           {resume ? (
-            <div className="mt-6 inline-flex flex-wrap items-center gap-2.5 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-1.5 text-xs text-white/90 max-w-full">
+            <div className="mt-6 inline-flex flex-wrap items-center gap-2.5 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-1.5 text-xs text-white/95 max-w-full">
               <Link
                 href={resume.href}
-                className="hover:text-[#D8B665] transition-colors truncate"
+                className="font-semibold hover:text-[#F5D37A] transition-colors truncate"
               >
                 Lanjutkan: {resume.subjectName} &middot; {resume.percent}% &rarr;
               </Link>
@@ -200,14 +228,14 @@ export default function SchoolPortalHero({
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="text-[11px] font-semibold text-[#D8B665] hover:underline"
+                    className="text-[11px] font-bold text-[#F5D37A] hover:underline"
                   >
                     Yakin?
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmReset(false)}
-                    className="text-[11px] text-white/70 hover:text-white"
+                    className="text-[11px] text-white/75 hover:text-white"
                   >
                     Batal
                   </button>
@@ -216,13 +244,27 @@ export default function SchoolPortalHero({
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="text-[11px] text-white/65 hover:text-white transition-colors shrink-0"
+                  className="text-[11px] text-white/70 hover:text-white transition-colors shrink-0"
                 >
                   Reset
                 </button>
               )}
             </div>
           ) : null}
+        </div>
+      </div>
+
+      {/* Strip Info Bawah Hero */}
+      <div className="border-t border-white/15 bg-[#041122]/70 backdrop-blur-lg relative z-10">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-4 sm:py-5 grid grid-cols-2 md:grid-cols-4 gap-y-4 gap-x-6 md:divide-x md:divide-white/15">
+          {HERO_STATS.map((stat, idx) => (
+            <div key={stat.label} className={idx > 0 ? "md:pl-6" : ""}>
+              <p className="text-xl font-extrabold text-[#F5D37A] leading-none tracking-tight">
+                {stat.value}
+              </p>
+              <p className="text-xs text-slate-300 mt-1.5">{stat.label}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

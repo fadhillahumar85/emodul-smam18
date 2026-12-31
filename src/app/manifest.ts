@@ -5,17 +5,17 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "E-Modul SMAM 18 Jakarta",
     short_name: "E-Modul SMAM18",
     description:
-      "Portal e-modul interaktif berbasis Experiential Learning dan Virtual Lab untuk SMA Muhammadiyah 18 Jakarta (School of Champion).",
+      "Portal pembelajaran digital resmi SMA Muhammadiyah 18 Jakarta untuk 12 mata pelajaran Kelas X, XI, dan XII.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f8fafc",
-    theme_color: "#0f2942",
+    background_color: "#ffffff",
+    theme_color: "#0B2545",
     lang: "id",
     icons: [
       {
-        src: "/icon.svg",
-        sizes: "any",
-        type: "image/svg+xml",
+        src: "/media/logo-emodul.webp",
+        sizes: "512x512",
+        type: "image/webp",
       },
     ],
   };

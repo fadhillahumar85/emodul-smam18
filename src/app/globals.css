@@ -1,25 +1,25 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-navy: #0e3156;
-  --color-navy-hover: #0a233e;
-  --color-navy-mid: #0b253a;
-  --color-navy-dark: #071b33;
+  --color-navy: #0b2545;
+  --color-navy-hover: #123a6b;
+  --color-navy-mid: #08203e;
+  --color-navy-dark: #041122;
+  --color-cyan-accent: #0ea5e9;
   --color-teal: #0f766e;
   --color-teal-bright: #0d9488;
-  --color-gold: #b8933f;
-  --color-gold-hover: #a68232;
-  --color-gold-light: #d8b665;
+  --color-gold: #d4a33a;
+  --color-gold-light: #f0c04a;
+  --color-gold-deep: #b88928;
   --color-amber: #f59e0b;
   --color-sky: #0284c7;
   --color-emerald: #047857;
   --color-danger: #dc2626;
-  --color-canvas: #fafaf7;
+  --color-canvas: #ffffff;
   --color-surface: #ffffff;
-  --color-ink: #0e1726;
-  --color-muted: #526071;
-  --font-sans: "Plus Jakarta Sans", "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --color-ink: #0b2545;
+  --color-muted: #475569;
+  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -29,14 +29,10 @@ html {
 }
 
 body {
-  background-color: #fafaf7;
-  color: #0e1726;
+  background-color: #ffffff;
+  color: #0b2545;
   font-family: var(--font-sans);
   overflow-x: hidden;
-}
-
-.portal-canvas {
-  background-color: #fafaf7;
 }
 
 .hero-flagship-bg {

@@ -1,25 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import "./globals.css";
 
-const newsreader = Newsreader({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-newsreader",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-plus-jakarta-sans",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "E-Modul SMAM 18 | SMA Muhammadiyah 18 Jakarta",
+    default:
+      "E-Modul SMAM 18 | Portal Pembelajaran Digital SMA Muhammadiyah 18 Jakarta",
     template: "%s | E-Modul SMAM 18 Jakarta",
   },
   description:
-    "Portal e-modul digital SMA Muhammadiyah 18 Jakarta untuk Kelas X, XI, dan XII.",
+    "Portal pembelajaran digital resmi SMA Muhammadiyah 18 Jakarta untuk 12 mata pelajaran Kelas X, XI, dan XII.",
   applicationName: "E-Modul SMAM 18 Jakarta",
   authors: [{ name: "SMA Muhammadiyah 18 Jakarta" }],
+  icons: {
+    icon: [{ url: "/media/logo-emodul.webp", type: "image/webp" }],
+    apple: "/media/logo-emodul.webp",
+  },
   keywords: [
     "E-Modul",
     "SMAM 18 Jakarta",
@@ -32,7 +37,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0E3156",
+  themeColor: "#041122",
   width: "device-width",
   initialScale: 1,
 };
@@ -43,8 +48,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={`h-full antialiased ${newsreader.variable}`}>
-      <body className="min-h-full flex flex-col portal-canvas text-[#0E1726]">
+    <html lang="id" className={`h-full ${plusJakartaSans.variable}`}>
+      <body className="min-h-full flex flex-col font-sans antialiased bg-white text-[#0B2545]">
         <Navbar />
         <main className="flex-1 w-full min-w-0">{children}</main>
         <Footer />

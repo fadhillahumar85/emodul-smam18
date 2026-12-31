@@ -41,12 +41,28 @@ const GROUP_FILTERS: Array<{ value: GroupFilter; label: string }> = [
   { value: "pai", label: "PAI" },
 ];
 
-const MATTE_COVER_BG: Record<string, string> = {
-  mipa: "bg-[#E5EBF2]",
-  bahasa: "bg-[#EFECE4]",
-  ips: "bg-[#E8ECEF]",
-  pai: "bg-[#EEEBE0]",
+const COVER_GRADIENTS: Record<string, string> = {
+  "teal-cyan": "bg-gradient-to-br from-[#0B2545] via-[#123A6B] to-[#0284C7]",
+  "indigo-blue": "bg-gradient-to-br from-[#0F294A] via-[#1E3A8A] to-[#1D4ED8]",
+  "emerald-lime": "bg-gradient-to-br from-[#0A3142] via-[#0E5E6F] to-[#0891B2]",
+  "green-teal": "bg-gradient-to-br from-[#0D3B3E] via-[#115E59] to-[#0F766E]",
+  "slate-cyan": "bg-gradient-to-br from-[#172554] via-[#1E3A8A] to-[#0284C7]",
+  "rose-red": "bg-gradient-to-br from-[#3B1835] via-[#6D2852] to-[#9D3C67]",
+  "sky-indigo": "bg-gradient-to-br from-[#4A1D2F] via-[#7A2D46] to-[#B4535E]",
+  "amber-gold": "bg-gradient-to-br from-[#102F42] via-[#1D556E] to-[#2B7A94]",
+  "orange-stone": "bg-gradient-to-br from-[#2C213C] via-[#4C3B69] to-[#6B548D]",
+  "violet-purple":
+    "bg-gradient-to-br from-[#1B3A3D] via-[#2D5E59] to-[#417E70]",
+  "cyan-emerald": "bg-gradient-to-br from-[#3B2B1A] via-[#6B4B28] to-[#9A7039]",
+  "emerald-gold": "bg-gradient-to-br from-[#08382B] via-[#0F5C46] to-[#197B5E]",
 };
+
+function getCoverGradient(theme?: string): string {
+  if (theme && theme in COVER_GRADIENTS) {
+    return COVER_GRADIENTS[theme];
+  }
+  return "bg-gradient-to-br from-[#0B2545] via-[#123A6B] to-[#0284C7]";
+}
 
 const STANDARD_STAGES = [
   "01. Pemantik nyata & pertanyaan kontekstual",
@@ -197,250 +213,323 @@ export default function ModuleCatalog({
     <section
       id="katalog"
       aria-labelledby="katalog-mapel-heading"
-      className="scroll-mt-20 max-w-6xl mx-auto px-5 sm:px-8 pt-16 pb-20 md:pt-20 md:pb-24"
+      className="scroll-mt-20 bg-white py-16 md:py-22 relative"
     >
-      <h2 id="katalog-mapel-heading" className="sr-only">
-        Katalog Mata Pelajaran
-      </h2>
-
-      {/* Header & Filter 1 Baris */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-200/80">
-        <div
-          role="tablist"
-          aria-label="Filter rumpun mata pelajaran"
-          className="flex items-center gap-6 overflow-x-auto no-scrollbar max-w-full"
-        >
-          {GROUP_FILTERS.map((item) => {
-            const active = groupFilter === item.value;
-            return (
-              <button
-                key={item.value}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setGroupFilter(item.value)}
-                className={`pb-3 text-sm whitespace-nowrap shrink-0 transition-colors border-b-2 -mb-px ${
-                  active
-                    ? "border-[#0E3156] text-[#0E3156] font-semibold"
-                    : "border-transparent text-[#526071] hover:text-[#0E3156] font-medium"
-                }`}
-              >
-                {item.label}
-              </button>
-            );
-          })}
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#B88928]">
+              Katalog Mata Pelajaran
+            </p>
+            <h2
+              id="katalog-mapel-heading"
+              className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0B2545] mt-1.5"
+            >
+              Pilih Mata Pelajaran
+            </h2>
+          </div>
+          <p className="text-sm font-medium text-slate-500">
+            Menampilkan {filteredItems.length} dari {subjects.length} mata
+            pelajaran
+          </p>
         </div>
 
-        <div className="relative pb-3 md:pb-2.5 w-full md:w-56 shrink-0">
-          <label htmlFor="portal-subject-search" className="sr-only">
-            Cari mapel
-          </label>
-          <SearchIcon className="w-3.5 h-3.5 text-[#526071] absolute left-0 top-1/2 -translate-y-1/2 -mt-1.5 md:-mt-1 pointer-events-none" />
-          <input
-            id="portal-subject-search"
-            type="search"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari mapel..."
-            className="w-full pl-5 pr-6 py-1 bg-transparent border-b border-slate-300 focus:border-[#0E3156] text-sm text-[#0E1726] placeholder:text-slate-400 focus:outline-none transition-colors"
-          />
-          {searchQuery ? (
+        {/* Toolbar Filter Modern */}
+        <div className="mt-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-50/90 border border-slate-200/90 rounded-2xl p-2 shadow-sm">
+          <div
+            role="tablist"
+            aria-label="Filter rumpun mata pelajaran"
+            className="flex flex-wrap gap-1.5"
+          >
+            {GROUP_FILTERS.map((item) => {
+              const active = groupFilter === item.value;
+              return (
+                <button
+                  key={item.value}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setGroupFilter(item.value)}
+                  className={
+                    active
+                      ? "bg-[#0B2545] text-white shadow-md shadow-[#0B2545]/20 rounded-xl px-4 py-2 text-sm font-bold transition-all"
+                      : "text-slate-600 hover:bg-white hover:text-[#0B2545] rounded-xl px-4 py-2 text-sm font-semibold transition-all"
+                  }
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="relative w-full sm:w-64 shrink-0">
+            <label htmlFor="portal-subject-search" className="sr-only">
+              Cari mata pelajaran
+            </label>
+            <SearchIcon className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              id="portal-subject-search"
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Cari mata pelajaran..."
+              className="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-8 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0B2545] transition-all"
+            />
+            {searchQuery ? (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                aria-label="Hapus pencarian"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0B2545]"
+              >
+                <XIcon className="w-4 h-4" />
+              </button>
+            ) : null}
+          </div>
+        </div>
+
+        {/* Grid 12 Kartu Kaya Visual */}
+        {filteredItems.length === 0 ? (
+          <div className="mt-10 rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 p-12 text-center space-y-3">
+            <p className="text-base font-bold text-[#0B2545]">
+              Mata pelajaran tidak ditemukan.
+            </p>
+            <p className="text-sm text-slate-500">
+              Coba kata kunci lain atau pilih filter Semua.
+            </p>
             <button
               type="button"
-              onClick={() => setSearchQuery("")}
-              aria-label="Hapus pencarian"
-              className="absolute right-0 top-1/2 -translate-y-1/2 -mt-1.5 md:-mt-1 text-slate-400 hover:text-[#0E3156]"
+              onClick={handleReset}
+              className="mt-1 inline-flex items-center justify-center rounded-xl bg-[#0B2545] hover:bg-[#123A6B] text-white text-sm font-bold px-5 py-2.5 transition-colors"
             >
-              <XIcon className="w-3.5 h-3.5" />
+              Tampilkan Semua Mapel
             </button>
-          ) : null}
-        </div>
-      </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
+            {filteredItems.map(({ subject, catalogIndex }) => {
+              const isActive = subject.status === "active";
+              const coverGradient = getCoverGradient(subject.theme);
+              const prog = progressMap[subject.slug];
+              const progressPercent = prog?.percent ?? 0;
 
-      {/* Grid 12 Kartu Rak Buku Setara */}
-      {filteredItems.length === 0 ? (
-        <div className="py-16 text-center space-y-3">
-          <p className="text-base font-semibold text-[#0E1726]">
-            Mata pelajaran tidak ditemukan.
-          </p>
-          <p className="text-sm text-[#526071]">
-            Coba kata kunci lain atau pilih tab Semua.
-          </p>
-          <button
-            type="button"
-            onClick={handleReset}
-            className="mt-1 text-sm font-semibold text-[#0E3156] hover:text-[#0A233E] underline underline-offset-4"
-          >
-            Tampilkan semua mapel
-          </button>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 mt-10">
-          {filteredItems.map(({ subject, catalogIndex }) => {
-            const isActive = subject.status === "active";
-            const coverBg =
-              MATTE_COVER_BG[subject.group ?? "mipa"] ?? "bg-[#E5EBF2]";
-            const prog = progressMap[subject.slug];
-            const progressPercent = prog?.percent ?? 0;
+              const cardClass = isActive
+                ? "group bg-white rounded-2xl border border-[#D4A33A]/50 ring-1 ring-[#D4A33A]/55 overflow-hidden flex flex-col h-full shadow-[0_10px_28px_-10px_rgba(11,37,69,0.16)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-14px_rgba(11,37,69,0.22)] hover:border-[#D4A33A]/80"
+                : "group bg-white rounded-2xl border border-slate-200/90 overflow-hidden flex flex-col h-full shadow-[0_2px_12px_rgba(11,37,69,0.04)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-14px_rgba(11,37,69,0.22)] hover:border-[#0B2545]/25";
 
-            const cardContent = (
-              <>
-                {/* Sampul Matte Minimalis */}
-                <div
-                  className={`aspect-[16/10] w-full rounded-xl overflow-hidden relative transition-transform duration-300 group-hover:-translate-y-1 ${coverBg}`}
+              return (
+                <article
+                  key={`${subject.slug}-${subject.grade}`}
+                  className={cardClass}
                 >
-                  <span className="font-serif absolute top-4 left-4 text-xs tracking-[0.18em] text-[#0E3156]/60">
-                    {catalogIndex}
-                  </span>
-
-                  {isActive ? (
-                    <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 text-[11px] font-medium text-[#0E3156]">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#B8933F]" />
-                      <span>Tersedia</span>
-                    </span>
-                  ) : null}
-
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <SubjectIcon
-                      iconKey={subject.iconKey}
-                      className="w-14 h-14 text-[#0E3156]/25 transition-transform duration-300 group-hover:scale-105"
-                      strokeWidth={1.1}
+                  {/* Sampul Editorial Kaya Kedalaman */}
+                  <div
+                    className={`h-36 relative overflow-hidden p-4 flex flex-col justify-between ${coverGradient}`}
+                  >
+                    {/* Ambient sheen */}
+                    <div
+                      aria-hidden="true"
+                      className={
+                        isActive
+                          ? "pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_88%_12%,rgba(255,255,255,0.28),transparent_52%),radial-gradient(circle_at_10%_92%,rgba(240,192,74,0.34),transparent_52%)]"
+                          : "pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_88%_12%,rgba(255,255,255,0.2),transparent_52%),radial-gradient(circle_at_10%_92%,rgba(212,163,58,0.18),transparent_52%)]"
+                      }
                     />
-                  </div>
-                </div>
-
-                {/* Meta di bawah sampul */}
-                <div className="pt-4 flex flex-col gap-1 flex-1">
-                  <p className="text-[11px] uppercase tracking-[0.14em] text-[#B8933F] font-medium">
-                    {subject.groupLabel ?? "Kurikulum SMA"}
-                  </p>
-                  <h3 className="text-lg font-semibold text-[#0E1726] tracking-tight group-hover:text-[#0E3156] transition-colors">
-                    {subject.name}
-                  </h3>
-                  <p className="text-sm text-[#526071] line-clamp-1">
-                    {subject.description}
-                  </p>
-
-                  <div className="relative mt-auto pt-2.5 border-t border-slate-200/75 flex items-center justify-between text-xs">
-                    {isActive && progressPercent > 0 ? (
-                      <span
-                        aria-hidden="true"
-                        className="absolute -top-px left-0 h-[2px] bg-[#0E3156] transition-all duration-300"
-                        style={{ width: `${progressPercent}%` }}
+                    {/* Subtle digital dot matrix */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 opacity-[0.12]"
+                      style={{
+                        backgroundImage:
+                          "radial-gradient(rgba(255,255,255,0.9) 1px, transparent 1px)",
+                        backgroundSize: "14px 14px",
+                      }}
+                    />
+                    {/* Watermark outline icon */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -right-5 -bottom-5 text-white/[0.13] rotate-6 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-0"
+                    >
+                      <SubjectIcon
+                        iconKey={subject.iconKey}
+                        className="w-32 h-32"
+                        strokeWidth={1.15}
                       />
+                    </div>
+
+                    {/* Baris atas sampul */}
+                    <div className="relative z-10 flex items-center justify-between gap-2">
+                      <span className="bg-black/20 backdrop-blur-md border border-white/15 text-white text-[11px] font-bold tracking-wider px-2.5 py-0.5 rounded-lg">
+                        {catalogIndex}
+                      </span>
+
+                      {isActive ? (
+                        <span className="bg-gradient-to-r from-[#F5D37A] to-[#D4A33A] text-[#041122] text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-md flex items-center gap-1.5 whitespace-nowrap">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#041122]" />
+                          <span>Tersedia</span>
+                        </span>
+                      ) : (
+                        <span className="bg-black/28 backdrop-blur-md border border-white/15 text-white/90 text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full whitespace-nowrap">
+                          Segera
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Baris bawah sampul */}
+                    <div className="relative z-10 flex items-end justify-between">
+                      <span className="w-11 h-11 rounded-xl bg-white/18 backdrop-blur-md border border-white/30 shadow-inner flex items-center justify-center text-white transition-transform duration-300 group-hover:scale-105">
+                        <SubjectIcon
+                          iconKey={subject.iconKey}
+                          className="w-5 h-5"
+                          strokeWidth={1.9}
+                        />
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Isi Kartu */}
+                  <div className="p-5 flex flex-col flex-1">
+                    <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#B88928]">
+                      {subject.groupLabel ?? "Kurikulum SMA"}
+                    </p>
+                    <h3 className="text-[18px] font-extrabold text-[#0B2545] tracking-tight mt-1 leading-snug">
+                      {subject.name}
+                    </h3>
+                    <p className="text-[13px] text-slate-600 leading-relaxed line-clamp-2 mt-1.5 flex-1">
+                      {subject.description}
+                    </p>
+
+                    {isActive && progressPercent > 0 ? (
+                      <div className="mt-3.5 space-y-1.5">
+                        <div className="flex items-center justify-between text-[11px] font-bold">
+                          <span className="text-[#0B2545]">
+                            {progressPercent}% selesai
+                          </span>
+                        </div>
+                        <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                          <div
+                            className="h-full bg-gradient-to-r from-[#0B2545] to-[#0EA5E9] rounded-full transition-all duration-300"
+                            style={{ width: `${progressPercent}%` }}
+                          />
+                        </div>
+                      </div>
                     ) : null}
 
-                    {isActive ? (
-                      <>
-                        <span className="text-[#0E3156] font-semibold group-hover:text-[#0A233E]">
-                          Buka modul &rarr;
-                        </span>
-                        {progressPercent > 0 ? (
-                          <span className="text-[#526071] tabular-nums">
-                            {progressPercent}%
-                          </span>
-                        ) : null}
-                      </>
-                    ) : (
-                      <span className="text-slate-400 group-hover:text-[#526071] transition-colors">
-                        Segera hadir
-                      </span>
-                    )}
+                    <div className="mt-4 pt-3.5 border-t border-slate-100">
+                      {isActive ? (
+                        <Link
+                          href={`/modul/${subject.slug}/${subject.grade}`}
+                          className="w-full flex items-center justify-center gap-2 bg-[#0B2545] hover:bg-[#123A6B] text-white text-xs font-bold py-2.5 rounded-xl shadow-sm transition-all"
+                        >
+                          <span>Buka Modul</span>
+                          <ArrowRightIcon className="w-3.5 h-3.5" />
+                        </Link>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setSelectedRoadmap(subject)}
+                          className="w-full flex items-center justify-between text-xs font-semibold text-slate-500 group-hover:text-[#0B2545] transition-colors py-1"
+                        >
+                          <span>Lihat rencana</span>
+                          <ArrowRightIcon className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                        </button>
+                      )}
+                    </div>
                   </div>
-                </div>
-              </>
-            );
-
-            if (isActive) {
-              return (
-                <Link
-                  key={`${subject.slug}-${subject.grade}`}
-                  href={`/modul/${subject.slug}/${subject.grade}`}
-                  className="group flex flex-col h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E3156] rounded-xl"
-                >
-                  {cardContent}
-                </Link>
+                </article>
               );
-            }
+            })}
+          </div>
+        )}
+      </div>
 
-            return (
-              <button
-                key={`${subject.slug}-${subject.grade}`}
-                type="button"
-                onClick={() => setSelectedRoadmap(subject)}
-                className="group flex flex-col h-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E3156] rounded-xl"
-              >
-                {cardContent}
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      {/* Modal Minimalis Info Rencana Pengembangan Mapel */}
+      {/* Modal Rencana Pengembangan Mapel */}
       {selectedRoadmap ? (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#071B33]/55 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#041122]/65 backdrop-blur-xs"
           onClick={() => setSelectedRoadmap(null)}
           role="dialog"
           aria-modal="true"
           aria-labelledby="roadmap-modal-title"
         >
           <div
-            className="w-full sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-[#FAFAF7] border border-slate-200 shadow-2xl"
+            className="w-full sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white border border-slate-200 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-6 sm:p-7 border-b border-slate-200/80 flex items-start justify-between gap-4">
-              <div className="space-y-1.5 min-w-0">
-                <p className="text-[11px] uppercase tracking-[0.16em] text-[#B8933F] font-semibold">
-                  {selectedRoadmap.groupLabel} &middot;{" "}
-                  {selectedRoadmap.phases ?? selectedRoadmap.phase}
-                </p>
-                <h3
-                  id="roadmap-modal-title"
-                  className="font-serif text-2xl sm:text-3xl text-[#0E1726] tracking-tight"
-                >
-                  {selectedRoadmap.name}
-                </h3>
-                <p className="text-xs text-[#526071]">
-                  Status: Segera hadir dalam tahap pengembangan sekolah
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedRoadmap(null)}
-                aria-label="Tutup jendela rencana mapel"
-                className="w-9 h-9 rounded-full text-[#526071] hover:bg-[#0E3156]/8 hover:text-[#0E3156] flex items-center justify-center shrink-0 transition-colors"
+            <div
+              className={`relative p-6 text-white overflow-hidden ${getCoverGradient(
+                selectedRoadmap.theme
+              )}`}
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-6 -bottom-6 text-white/[0.12]"
               >
-                <XIcon className="w-5 h-5" />
-              </button>
+                <SubjectIcon
+                  iconKey={selectedRoadmap.iconKey}
+                  className="w-32 h-32"
+                  strokeWidth={1.1}
+                />
+              </div>
+              <div className="relative z-10 flex items-start justify-between gap-4">
+                <div className="space-y-2 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-[11px] font-bold">
+                      {selectedRoadmap.phases ?? selectedRoadmap.phase}
+                    </span>
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#F0C04A] text-[#041122] text-[11px] font-extrabold">
+                      Segera Hadir
+                    </span>
+                  </div>
+                  <div className="pt-1">
+                    <p className="text-[10px] uppercase tracking-[0.16em] text-white/80 font-bold">
+                      {selectedRoadmap.groupLabel}
+                    </p>
+                    <h3
+                      id="roadmap-modal-title"
+                      className="text-2xl font-extrabold leading-tight tracking-tight mt-0.5"
+                    >
+                      {selectedRoadmap.name}
+                    </h3>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedRoadmap(null)}
+                  aria-label="Tutup jendela rencana mapel"
+                  className="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 flex items-center justify-center shrink-0 transition-colors"
+                >
+                  <XIcon className="w-5 h-5" />
+                </button>
+              </div>
             </div>
 
-            <div className="p-6 sm:p-7 space-y-6">
-              <div className="space-y-2.5">
-                <p className="text-sm text-[#0E1726] leading-relaxed">
+            <div className="p-6 space-y-5">
+              <div className="space-y-2">
+                <p className="text-sm text-slate-700 leading-relaxed">
                   {selectedRoadmap.description}
                 </p>
                 {selectedRoadmap.roadmapNote ? (
-                  <p className="text-xs text-[#526071] leading-relaxed">
+                  <p className="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 leading-relaxed">
                     {selectedRoadmap.roadmapNote}
                   </p>
                 ) : null}
               </div>
 
               {selectedRoadmap.topics?.length ? (
-                <div className="space-y-2.5 pt-4 border-t border-slate-200/75">
-                  <h4 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0E3156] flex items-center gap-1.5">
-                    <BookOpenIcon className="w-3.5 h-3.5 text-[#B8933F]" />
+                <div className="space-y-2.5">
+                  <h4 className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#0B2545] flex items-center gap-1.5">
+                    <BookOpenIcon className="w-4 h-4 text-[#B88928]" />
                     <span>Rencana Cakupan Materi</span>
                   </h4>
                   <ul className="space-y-2">
                     {selectedRoadmap.topics.map((topic) => (
                       <li
                         key={topic}
-                        className="flex items-start gap-2.5 text-sm text-[#0E1726]"
+                        className="flex items-start gap-2.5 text-sm text-slate-800"
                       >
-                        <CheckCircleIcon className="w-4 h-4 text-[#0E3156]/60 mt-0.5 shrink-0" />
+                        <CheckCircleIcon className="w-4 h-4 text-[#0EA5E9] mt-0.5 shrink-0" />
                         <span>{topic}</span>
                       </li>
                     ))}
@@ -448,11 +537,11 @@ export default function ModuleCatalog({
                 </div>
               ) : null}
 
-              <div className="space-y-2 pt-4 border-t border-slate-200/75">
-                <h4 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0E3156]">
+              <div className="rounded-2xl bg-slate-50 border border-slate-200/90 p-4 space-y-2">
+                <h4 className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#0B2545]">
                   Standar Empat Tahap Belajar
                 </h4>
-                <ul className="space-y-1.5 text-xs text-[#526071]">
+                <ul className="space-y-1.5 text-xs text-slate-600">
                   {STANDARD_STAGES.map((stage) => (
                     <li key={stage} className="leading-relaxed">
                       {stage}
@@ -461,19 +550,19 @@ export default function ModuleCatalog({
                 </ul>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200/75">
+              <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
                 <Link
                   href="/panduan-guru"
                   onClick={() => setSelectedRoadmap(null)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0E3156] hover:bg-[#0A233E] text-white text-xs sm:text-sm font-semibold px-5 py-2.5 transition-colors"
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#0B2545] hover:bg-[#123A6B] text-white text-sm font-bold shadow-sm transition-colors"
                 >
                   <span>Panduan Guru Pengampu</span>
-                  <ArrowRightIcon className="w-3.5 h-3.5" />
+                  <ArrowRightIcon className="w-4 h-4" />
                 </Link>
                 <button
                   type="button"
                   onClick={() => setSelectedRoadmap(null)}
-                  className="text-xs sm:text-sm font-medium text-[#526071] hover:text-[#0E3156] transition-colors px-2 py-1"
+                  className="px-5 py-2.5 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-sm font-semibold transition-colors"
                 >
                   Tutup
                 </button>
