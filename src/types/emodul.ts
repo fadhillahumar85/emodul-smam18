@@ -59,6 +59,8 @@ export interface SubjectEntry {
   theme?: string;
   pilotLabel?: string;
   phases?: string;
+  availableGrades?: string[];
+  grades?: string[];
   topics?: string[];
   roadmapNote?: string;
 }
