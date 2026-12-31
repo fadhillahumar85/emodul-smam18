@@ -4,19 +4,26 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MenuIcon, XIcon } from "@/components/PortalIcons";
-import { getGradeLabel, type AuthSession } from "@/lib/portalAuth";
+import { getGradeLabel, type GradeLevel } from "@/lib/studentSession";
+
+interface ClientSessionInfo {
+  role: "student" | "teacher" | "admin";
+  name: string;
+  email?: string;
+  grade?: GradeLevel;
+}
 
 export default function Navbar() {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [session, setSession] = useState<AuthSession | null>(null);
+  const [session, setSession] = useState<ClientSessionInfo | null>(null);
   const [loggingOut, setLoggingOut] = useState(false);
 
   useEffect(() => {
     let active = true;
     fetch("/api/auth/session", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
-      .then((data: { session?: AuthSession | null } | null) => {
+      .then((data: { session?: ClientSessionInfo | null } | null) => {
         if (active && data?.session) {
           setSession(data.session);
         }

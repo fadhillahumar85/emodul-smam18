@@ -11,11 +11,12 @@ import {
   BookOpenIcon,
   LayersIcon,
 } from "@/components/PortalIcons";
-import type { AuthRole, GradeLevel } from "@/lib/portalAuth";
+import type { GradeLevel } from "@/lib/studentSession";
+import type { StaffRole } from "@/lib/supabase/server";
 import type { SubjectEntry } from "@/types/emodul";
 
 interface TeacherDashboardClientProps {
-  role: Extract<AuthRole, "teacher" | "admin">;
+  role: StaffRole;
   displayName: string;
   email?: string;
   subjects: SubjectEntry[];
@@ -128,6 +129,10 @@ export default function TeacherDashboardClient({
                 {displayName}
                 {email ? ` · ${email}` : ""} &middot; Akses seluruh jenjang
                 Kelas X, XI, dan XII
+              </p>
+              <p className="text-[11px] text-slate-300/80 mt-2">
+                Pembaruan konten modul dilakukan melalui repositori sekolah atau
+                bantuan agent AI agar tetap ringan dan terstandar.
               </p>
             </div>
           </div>

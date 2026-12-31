@@ -1,13 +1,11 @@
-export const PORTAL_COOKIE = "smam18_session";
+export const STUDENT_COOKIE = "smam18_student";
 
-export type AuthRole = "student" | "teacher" | "admin";
 export type GradeLevel = "10" | "11" | "12";
 
-export interface AuthSession {
-  role: AuthRole;
+export interface StudentSession {
+  role: "student";
   name: string;
-  email?: string;
-  grade?: GradeLevel;
+  grade: GradeLevel;
   exp: number;
 }
 
@@ -49,64 +47,28 @@ export function constantTimeEqual(a: string, b: string): boolean {
   return diff === 0;
 }
 
-async function sha256Hex(value: string): Promise<string> {
-  const digest = await crypto.subtle.digest(
-    "SHA-256",
-    textEncoder.encode(value)
-  );
-  const bytes = new Uint8Array(digest);
-  let hex = "";
-  for (let i = 0; i < bytes.length; i += 1) {
-    hex += bytes[i].toString(16).padStart(2, "0");
-  }
-  return hex;
-}
-
-export async function verifyCredentialPair(
-  inputEmail: string,
-  inputPassword: string,
-  expectedEmail: string,
-  expectedPassword: string
-): Promise<boolean> {
-  const [inEmailHash, exEmailHash, inPassHash, exPassHash] = await Promise.all([
-    sha256Hex(inputEmail.trim().toLowerCase()),
-    sha256Hex(expectedEmail.trim().toLowerCase()),
-    sha256Hex(inputPassword),
-    sha256Hex(expectedPassword),
-  ]);
-  const emailMatch = constantTimeEqual(inEmailHash, exEmailHash);
-  const passMatch = constantTimeEqual(inPassHash, exPassHash);
-  return emailMatch && passMatch;
-}
-
-export function getAuthSecret(options?: {
-  allowDevFallback?: boolean;
-}): string | null {
+function getStudentSecret(): string | null {
   const configured = process.env.AUTH_SECRET?.trim();
   if (configured && configured.length > 0) {
     return configured;
   }
-  if (options?.allowDevFallback && process.env.NODE_ENV !== "production") {
-    return "dev-only-preview-signing-key-smam18-nonprod";
+  if (process.env.NODE_ENV !== "production") {
+    return "dev-only-student-cookie-key-smam18-nonprod";
   }
   return null;
-}
-
-async function importHmacKey(secret: string): Promise<CryptoKey> {
-  return crypto.subtle.importKey(
-    "raw",
-    textEncoder.encode(secret),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign"]
-  );
 }
 
 async function computeHmacBase64Url(
   data: string,
   secret: string
 ): Promise<string> {
-  const key = await importHmacKey(secret);
+  const key = await crypto.subtle.importKey(
+    "raw",
+    textEncoder.encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
   const signature = await crypto.subtle.sign(
     "HMAC",
     key,
@@ -115,21 +77,14 @@ async function computeHmacBase64Url(
   return bytesToBase64Url(new Uint8Array(signature));
 }
 
-function isValidRole(value: unknown): value is AuthRole {
-  return value === "student" || value === "teacher" || value === "admin";
-}
-
 function isValidGrade(value: unknown): value is GradeLevel {
   return value === "10" || value === "11" || value === "12";
 }
 
-export async function signSession(
-  payload: AuthSession,
-  options?: { allowDevFallback?: boolean }
+export async function signStudentToken(
+  payload: StudentSession
 ): Promise<string | null> {
-  const secret = getAuthSecret({
-    allowDevFallback: options?.allowDevFallback ?? false,
-  });
+  const secret = getStudentSecret();
   if (!secret) return null;
 
   const encodedPayload = bytesToBase64Url(
@@ -139,12 +94,12 @@ export async function signSession(
   return `${encodedPayload}.${signature}`;
 }
 
-export async function verifySession(
+export async function verifyStudentToken(
   token: string | undefined | null
-): Promise<AuthSession | null> {
+): Promise<StudentSession | null> {
   if (!token || typeof token !== "string") return null;
 
-  const secret = getAuthSecret({ allowDevFallback: true });
+  const secret = getStudentSecret();
   if (!secret) return null;
 
   const parts = token.split(".");
@@ -161,30 +116,22 @@ export async function verifySession(
   try {
     const parsed = JSON.parse(
       textDecoder.decode(payloadBytes)
-    ) as Partial<AuthSession>;
-    if (!parsed || !isValidRole(parsed.role)) return null;
-    if (typeof parsed.name !== "string" || parsed.name.trim().length === 0) {
+    ) as Partial<StudentSession>;
+    if (!parsed || parsed.role !== "student") return null;
+    if (typeof parsed.name !== "string" || parsed.name.trim().length < 2) {
       return null;
     }
+    if (!isValidGrade(parsed.grade)) return null;
+
     const now = Math.floor(Date.now() / 1000);
     if (typeof parsed.exp !== "number" || parsed.exp <= now) {
       return null;
     }
 
-    if (parsed.role === "student") {
-      if (!isValidGrade(parsed.grade)) return null;
-      return {
-        role: "student",
-        name: parsed.name.trim(),
-        grade: parsed.grade,
-        exp: parsed.exp,
-      };
-    }
-
     return {
-      role: parsed.role,
+      role: "student",
       name: parsed.name.trim(),
-      email: typeof parsed.email === "string" ? parsed.email.trim() : undefined,
+      grade: parsed.grade,
       exp: parsed.exp,
     };
   } catch {
@@ -192,7 +139,7 @@ export async function verifySession(
   }
 }
 
-export function buildSessionCookieOptions(maxAge: number) {
+export function buildStudentCookieOptions(maxAge: number) {
   return {
     httpOnly: true,
     sameSite: "lax" as const,

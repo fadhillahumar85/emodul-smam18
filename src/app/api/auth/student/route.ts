@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import {
-  buildSessionCookieOptions,
-  PORTAL_COOKIE,
-  signSession,
+  buildStudentCookieOptions,
+  signStudentToken,
+  STUDENT_COOKIE,
   type GradeLevel,
-} from "@/lib/portalAuth";
+} from "@/lib/studentSession";
 
 const STUDENT_MAX_AGE = 60 * 60 * 24 * 7; // 7 hari
 
@@ -38,21 +38,18 @@ export async function POST(request: Request) {
     );
   }
 
-  const token = await signSession(
-    {
-      role: "student",
-      name,
-      grade: body.grade,
-      exp: Math.floor(Date.now() / 1000) + STUDENT_MAX_AGE,
-    },
-    { allowDevFallback: true }
-  );
+  const token = await signStudentToken({
+    role: "student",
+    name,
+    grade: body.grade,
+    exp: Math.floor(Date.now() / 1000) + STUDENT_MAX_AGE,
+  });
 
   if (!token) {
     return NextResponse.json(
       {
         error:
-          "Autentikasi portal belum dikonfigurasi di server. Hubungi admin untuk mengatur AUTH_SECRET.",
+          "Autentikasi siswa belum dikonfigurasi di server. Hubungi admin untuk mengatur AUTH_SECRET.",
       },
       { status: 503 }
     );
@@ -60,9 +57,9 @@ export async function POST(request: Request) {
 
   const response = NextResponse.json({ ok: true, redirect: "/siswa" });
   response.cookies.set(
-    PORTAL_COOKIE,
+    STUDENT_COOKIE,
     token,
-    buildSessionCookieOptions(STUDENT_MAX_AGE)
+    buildStudentCookieOptions(STUDENT_MAX_AGE)
   );
   return response;
 }

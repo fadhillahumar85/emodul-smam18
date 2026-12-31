@@ -1,11 +1,20 @@
-import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
-import { PORTAL_COOKIE, verifySession } from "@/lib/portalAuth";
+import { createServerClient } from "@supabase/ssr";
+import { NextResponse, type NextRequest } from "next/server";
+import { STUDENT_COOKIE, verifyStudentToken } from "@/lib/studentSession";
+
+function applySupabaseCookies(
+  target: NextResponse,
+  source: NextResponse
+): NextResponse {
+  for (const cookie of source.cookies.getAll()) {
+    target.cookies.set(cookie);
+  }
+  return target;
+}
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const token = request.cookies.get(PORTAL_COOKIE)?.value;
-  const session = await verifySession(token);
+  let supabaseResponse = NextResponse.next({ request });
 
   const isLoginPath = pathname === "/" || pathname === "/login";
   const isStudentPath = pathname === "/siswa" || pathname.startsWith("/siswa/");
@@ -18,37 +27,89 @@ export async function proxy(request: NextRequest) {
     pathname.startsWith("/panduan-guru/");
   const isModulePath = pathname.startsWith("/modul/");
 
-  // Belum login
-  if (!session) {
-    if (pathname === "/login") {
-      return NextResponse.redirect(new URL("/", request.url));
+  // 1. Verifikasi sesi Guru / Admin via Supabase Auth + public.profiles
+  let isVerifiedStaff = false;
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
+
+  if (supabaseUrl && supabaseAnonKey) {
+    const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
+      cookies: {
+        getAll() {
+          return request.cookies.getAll();
+        },
+        setAll(cookiesToSet) {
+          for (const { name, value } of cookiesToSet) {
+            request.cookies.set(name, value);
+          }
+          supabaseResponse = NextResponse.next({ request });
+          for (const { name, value, options } of cookiesToSet) {
+            supabaseResponse.cookies.set(name, value, options);
+          }
+        },
+      },
+    });
+
+    const {
+      data: { user },
+      error: userError,
+    } = await supabase.auth.getUser();
+
+    if (!userError && user) {
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (profile?.role === "teacher" || profile?.role === "admin") {
+        isVerifiedStaff = true;
+      }
     }
-    if (isStudentPath || isTeacherArea || isModulePath) {
-      return NextResponse.redirect(new URL("/", request.url));
-    }
-    return NextResponse.next();
   }
 
-  // Sesi siswa
-  if (session.role === "student") {
+  if (isVerifiedStaff) {
+    if (isLoginPath || isStudentPath) {
+      return applySupabaseCookies(
+        NextResponse.redirect(new URL("/guru", request.url)),
+        supabaseResponse
+      );
+    }
+    return supabaseResponse;
+  }
+
+  // 2. Jika bukan Guru/Admin, periksa cookie siswa (smam18_student)
+  const studentToken = request.cookies.get(STUDENT_COOKIE)?.value;
+  const studentSession = await verifyStudentToken(studentToken);
+
+  if (studentSession) {
     if (isLoginPath || isTeacherArea) {
-      return NextResponse.redirect(new URL("/siswa", request.url));
+      return applySupabaseCookies(
+        NextResponse.redirect(new URL("/siswa", request.url)),
+        supabaseResponse
+      );
     }
     if (isModulePath) {
       const match = pathname.match(/^\/modul\/[^/]+\/kelas-([^/]+)(?:\/|$)/);
-      if (match && match[1] !== session.grade) {
-        return NextResponse.redirect(new URL("/siswa", request.url));
+      if (match && match[1] !== studentSession.grade) {
+        return applySupabaseCookies(
+          NextResponse.redirect(new URL("/siswa", request.url)),
+          supabaseResponse
+        );
       }
     }
-    return NextResponse.next();
+    return supabaseResponse;
   }
 
-  // Sesi guru / admin
-  if (isLoginPath || isStudentPath) {
-    return NextResponse.redirect(new URL("/guru", request.url));
+  // 3. Belum login
+  if (pathname === "/login" || isStudentPath || isTeacherArea || isModulePath) {
+    return applySupabaseCookies(
+      NextResponse.redirect(new URL("/", request.url)),
+      supabaseResponse
+    );
   }
 
-  return NextResponse.next();
+  return supabaseResponse;
 }
 
 export const config = {

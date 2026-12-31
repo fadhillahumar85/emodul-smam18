@@ -1,29 +1,23 @@
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import {
-  buildSessionCookieOptions,
-  getAuthSecret,
-  PORTAL_COOKIE,
-  signSession,
-  verifyCredentialPair,
-} from "@/lib/portalAuth";
+  buildStudentCookieOptions,
+  STUDENT_COOKIE,
+} from "@/lib/studentSession";
+import { getSupabaseConfig } from "@/lib/supabase/server";
 
-const STAFF_MAX_AGE = 60 * 60 * 12; // 12 jam
-
-function delay(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+interface PendingCookie {
+  name: string;
+  value: string;
+  options: CookieOptions;
 }
 
 export async function POST(request: Request) {
-  const teacherEmail = process.env.TEACHER_EMAIL?.trim();
-  const teacherPassword = process.env.TEACHER_PASSWORD;
-  const authSecret = getAuthSecret({ allowDevFallback: false });
-
-  if (!teacherEmail || !teacherPassword || !authSecret) {
+  const config = getSupabaseConfig();
+  if (!config) {
     return NextResponse.json(
-      {
-        error:
-          "Akses guru belum dikonfigurasi di server. Hubungi admin untuk mengatur Environment Variables.",
-      },
+      { error: "Konfigurasi Supabase belum diisi di server." },
       { status: 503 }
     );
   }
@@ -48,64 +42,60 @@ export async function POST(request: Request) {
     );
   }
 
-  const adminEmail = process.env.ADMIN_EMAIL?.trim();
-  const adminPassword = process.env.ADMIN_PASSWORD;
+  const cookieStore = await cookies();
+  const pendingCookies: PendingCookie[] = [];
 
-  const isTeacher = await verifyCredentialPair(
-    email,
-    password,
-    teacherEmail,
-    teacherPassword
-  );
+  const supabase = createServerClient(config.url, config.anonKey, {
+    cookies: {
+      getAll() {
+        return cookieStore.getAll();
+      },
+      setAll(cookiesToSet) {
+        for (const item of cookiesToSet) {
+          pendingCookies.push(item);
+        }
+      },
+    },
+  });
 
-  let isAdmin = false;
-  if (!isTeacher && adminEmail && adminPassword) {
-    isAdmin = await verifyCredentialPair(
-      email,
-      password,
-      adminEmail,
-      adminPassword
-    );
-  }
+  const { data: authData, error: signInError } =
+    await supabase.auth.signInWithPassword({ email, password });
 
-  if (!isTeacher && !isAdmin) {
-    await delay(400);
+  if (signInError || !authData.user) {
     return NextResponse.json(
       { error: "Email atau password salah." },
       { status: 401 }
     );
   }
 
-  const role = isAdmin ? "admin" : "teacher";
-  const displayName = isAdmin
-    ? process.env.ADMIN_NAME?.trim() || "Admin Sekolah"
-    : process.env.TEACHER_NAME?.trim() || "Guru SMAM 18";
+  const { data: profile, error: profileError } = await supabase
+    .from("profiles")
+    .select("role, full_name, email")
+    .eq("id", authData.user.id)
+    .maybeSingle();
 
-  const token = await signSession(
-    {
-      role,
-      name: displayName,
-      email: email.toLowerCase(),
-      exp: Math.floor(Date.now() / 1000) + STAFF_MAX_AGE,
-    },
-    { allowDevFallback: false }
-  );
-
-  if (!token) {
-    return NextResponse.json(
-      {
-        error:
-          "Akses guru belum dikonfigurasi di server. Hubungi admin untuk mengatur Environment Variables.",
-      },
-      { status: 503 }
+  if (
+    profileError ||
+    !profile ||
+    (profile.role !== "teacher" && profile.role !== "admin")
+  ) {
+    pendingCookies.length = 0;
+    await supabase.auth.signOut();
+    const deniedResponse = NextResponse.json(
+      { error: "Akun ini belum terdaftar sebagai Guru atau Admin." },
+      { status: 403 }
     );
+    for (const cookie of pendingCookies) {
+      deniedResponse.cookies.set(cookie.name, cookie.value, cookie.options);
+    }
+    return deniedResponse;
   }
 
   const response = NextResponse.json({ ok: true, redirect: "/guru" });
-  response.cookies.set(
-    PORTAL_COOKIE,
-    token,
-    buildSessionCookieOptions(STAFF_MAX_AGE)
-  );
+  for (const cookie of pendingCookies) {
+    response.cookies.set(cookie.name, cookie.value, cookie.options);
+  }
+  // Bersihkan cookie siswa bila sebelumnya pernah masuk sebagai siswa
+  response.cookies.set(STUDENT_COOKIE, "", buildStudentCookieOptions(0));
   return response;
 }

@@ -6,7 +6,7 @@ import type { ProgressChapterItem } from "@/components/DashboardProgressPanel";
 import type { CatalogChapterRef } from "@/components/ModuleCatalog";
 import StudentDashboardClient from "@/components/StudentDashboardClient";
 import { getModulesBySubject, getSubjects } from "@/lib/contentRepository";
-import { PORTAL_COOKIE, verifySession } from "@/lib/portalAuth";
+import { STUDENT_COOKIE, verifyStudentToken } from "@/lib/studentSession";
 
 export const metadata: Metadata = {
   title: "Ruang Belajar Siswa",
@@ -16,10 +16,10 @@ export const metadata: Metadata = {
 
 async function StudentDashboardLoader() {
   const cookieStore = await cookies();
-  const token = cookieStore.get(PORTAL_COOKIE)?.value;
-  const session = await verifySession(token);
+  const token = cookieStore.get(STUDENT_COOKIE)?.value;
+  const session = await verifyStudentToken(token);
 
-  if (!session || session.role !== "student" || !session.grade) {
+  if (!session) {
     redirect("/");
   }
 

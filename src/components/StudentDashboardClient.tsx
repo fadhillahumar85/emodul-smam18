@@ -8,7 +8,7 @@ import ModuleCatalog, {
   type CatalogChapterRef,
 } from "@/components/ModuleCatalog";
 import { ArrowRightIcon } from "@/components/PortalIcons";
-import { getGradeLabel, type GradeLevel } from "@/lib/portalAuth";
+import { getGradeLabel, type GradeLevel } from "@/lib/studentSession";
 import {
   readChapterProgress,
   subscribeChapterProgress,

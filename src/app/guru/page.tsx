@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import type { CatalogChapterRef } from "@/components/ModuleCatalog";
 import TeacherDashboardClient from "@/components/TeacherDashboardClient";
 import { getModulesBySubject, getSubjects } from "@/lib/contentRepository";
-import { PORTAL_COOKIE, verifySession } from "@/lib/portalAuth";
+import { getVerifiedTeacherSession } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
   title: "Panel Guru & Admin",
@@ -14,11 +14,11 @@ export const metadata: Metadata = {
 };
 
 async function TeacherDashboardLoader() {
-  const cookieStore = await cookies();
-  const token = cookieStore.get(PORTAL_COOKIE)?.value;
-  const session = await verifySession(token);
+  // Pastikan route selalu dievaluasi per-request pada Next.js Cache Components
+  await cookies();
+  const session = await getVerifiedTeacherSession();
 
-  if (!session || (session.role !== "teacher" && session.role !== "admin")) {
+  if (!session) {
     redirect("/");
   }
 

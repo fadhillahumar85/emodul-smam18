@@ -124,11 +124,10 @@ export default function LoginPortal() {
   return (
     <main className="min-h-[100svh] grid grid-cols-1 lg:grid-cols-12 bg-white">
       {/* Sisi Kiri — Visual Cerah & Elegan */}
-      <section className="lg:col-span-7 relative min-h-[240px] lg:min-h-full overflow-hidden bg-[#061830] flex flex-col justify-between p-6 sm:p-9 lg:p-11 text-white">
-        {/* Foto utama halaman masuk (ganti ke /media/login-smam18.webp saat file foto kelas sudah ditaruh di public/media/) */}
+      <section className="lg:col-span-7 relative min-h-[230px] lg:min-h-full overflow-hidden bg-[#061830] flex flex-col justify-between p-6 sm:p-9 lg:p-11 text-white">
         <Image
-          src="/media/hero-smam18.webp"
-          alt="Suasana belajar di SMA Muhammadiyah 18 Jakarta"
+          src="/media/login-smam18.webp"
+          alt="Suasana belajar di kelas SMA Muhammadiyah 18 Jakarta"
           fill
           priority
           sizes="(min-width: 1024px) 58vw, 100vw"
@@ -136,7 +135,7 @@ export default function LoginPortal() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#061830]/85 via-[#061830]/20 to-[#061830]/30"
+          className="absolute inset-0 bg-gradient-to-t from-[#061830]/85 via-[#061830]/18 to-[#061830]/28"
         />
 
         {/* Brand Kiri Atas */}
@@ -389,7 +388,7 @@ export default function LoginPortal() {
 
               <p className="inline-flex w-full items-center justify-center gap-1.5 text-[11px] text-slate-500 text-center leading-relaxed pt-1">
                 <LockIcon className="w-3.5 h-3.5 text-[#B88928] shrink-0" />
-                <span>Dilindungi email &amp; password khusus pengajar terdaftar.</span>
+                <span>Autentikasi aman melalui Supabase Auth.</span>
               </p>
             </form>
           )}

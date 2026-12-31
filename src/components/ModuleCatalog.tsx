@@ -13,9 +13,8 @@ import {
 import {
   getGradeLabel,
   getGradeShort,
-  type AuthRole,
   type GradeLevel,
-} from "@/lib/portalAuth";
+} from "@/lib/studentSession";
 import {
   readChapterProgress,
   subscribeChapterProgress,
@@ -23,6 +22,7 @@ import {
 import type { SubjectEntry, SubjectGroup } from "@/types/emodul";
 
 export type GroupFilter = "all" | SubjectGroup;
+export type ViewerRole = "student" | "teacher" | "admin";
 
 export interface CatalogChapterRef {
   id: string;
@@ -36,7 +36,7 @@ interface ModuleCatalogProps {
   chaptersBySubject: Record<string, CatalogChapterRef[]>;
   selectedGrade: GradeLevel;
   onSelectGrade?: (grade: GradeLevel) => void;
-  viewerRole?: AuthRole;
+  viewerRole?: ViewerRole;
   totalTabsPerChapter?: number;
   compact?: boolean;
 }
