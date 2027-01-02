@@ -42,7 +42,7 @@ const MEDIA_MATRIX = [
 ];
 
 const SCHOOL_CHECKLIST = [
-  "Profil tim guru serumpun lengkap: foto/avatar inisial, nama lengkap, email @guru.sma.belajar.id, dan motto mengajar.",
+  "Profil guru mata pelajaran lengkap: foto/avatar inisial, nama lengkap, email @guru.sma.belajar.id, dan motto mengajar.",
   "Ayat Al-Qur'an atau Hadist yang relevan dengan substansi setiap bab (integrasi ISMUBA).",
   "Tujuan Pembelajaran (TP) tertulis eksplisit di Beranda Bab.",
   "Tiga komponen media tersedia di setiap bab: Materi tertulis, Presentasi (SlideDeckViewer + opsi unduh .pptx), dan Video Pembelajaran (.mp4 mandiri).",

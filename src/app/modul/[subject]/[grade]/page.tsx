@@ -171,9 +171,9 @@ export default async function SubjectPage({
           <SubjectChapterBrowser chapters={chapterItems} />
         </section>
 
-        {/* Profil Guru Serumpun */}
-        <div id="tim-guru" className="scroll-mt-24">
-          <TeacherRoster teachers={teachers} heading="Tim Guru Serumpun" />
+        {/* Guru Mata Pelajaran */}
+        <div id="guru-mapel" className="scroll-mt-24">
+          <TeacherRoster teachers={teachers} heading="Guru Mata Pelajaran" />
         </div>
       </div>
     </div>

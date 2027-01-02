@@ -50,7 +50,7 @@ function TeacherAvatar({ teacher }: { teacher: TeacherProfile }) {
 
 export default function TeacherRoster({
   teachers,
-  heading = "Profil Tim Guru Serumpun",
+  heading = "Guru Mata Pelajaran",
   compact = false,
 }: TeacherRosterProps) {
   if (!teachers.length) {
@@ -58,9 +58,9 @@ export default function TeacherRoster({
       <section className="rounded-xl border border-dashed border-slate-300 bg-white p-5 text-sm text-[#64748b]">
         <p className="font-semibold text-[#0f2942]">{heading}</p>
         <p className="mt-1">
-          Profil guru serumpun belum didaftarkan. Siapkan nama lengkap, email{" "}
-          <span className="font-mono text-xs">@guru.sma.belajar.id</span>, dan
-          motto mengajar.
+          Profil guru mata pelajaran belum didaftarkan. Siapkan nama lengkap,
+          email <span className="font-mono text-xs">@guru.sma.belajar.id</span>,
+          dan motto mengajar.
         </p>
       </section>
     );
@@ -73,18 +73,15 @@ export default function TeacherRoster({
         compact ? "p-4 sm:p-5" : "p-5 sm:p-6"
       } shadow-xs print-panel`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <div className="mb-4">
         <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#0e7490]">
           {heading}
         </h2>
-        <span className="text-xs text-[#64748b]">
-          {teachers.length} pengampu
-        </span>
       </div>
 
       <div
         className={`grid gap-4 ${
-          teachers.length > 1 ? "sm:grid-cols-2" : "grid-cols-1"
+          teachers.length > 1 ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1"
         }`}
       >
         {teachers.map((teacher) => (

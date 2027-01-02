@@ -651,10 +651,10 @@ export default function ChapterShell({
             <MediaSlot asset={moduleData.referencePdf} />
           ) : null}
 
-          {/* 5. Profil Tim Guru Serumpun (Rubrik #1A–D & #5) */}
+          {/* 5. Guru Mata Pelajaran (Rubrik #1A–D & #5) */}
           <TeacherRoster
             teachers={teachers}
-            heading="Profil Tim Guru Serumpun"
+            heading="Guru Mata Pelajaran"
           />
 
           {/* Accordion tertutup: Cek Miskonsepsi setelah mencoba Lab */}
