@@ -1,0 +1,358 @@
+{
+  "id": "gerak-dan-gaya",
+  "subjectSlug": "fisika",
+  "grade": "kelas-10",
+  "semester": 1,
+  "order": 2,
+  "status": "published",
+  "coverImage": "/media/fisika/kelas-10/hero-fisika-x.webp",
+  "title": "Gerak dan Gaya",
+  "subtitle": "Vektor, kinematika gerak (GLB, GLBB, vertikal, parabola, GMB, GMBB), berbagai jenis gaya, serta Hukum I, II, dan III Newton.",
+  "teacherSlugs": [
+    "fadhillah-umar"
+  ],
+  "ayat": {
+    "ref": "QS. Yasin [36]: 40",
+    "translation": "Tidaklah mungkin bagi matahari mengejar bulan dan malam pun tidak dapat mendahului siang. Masing-masing beredar pada garis edarnya.",
+    "reflection": "Keteraturan lintasan benda langit dan gerak di bumi mengikuti hukum yang terukur. Mempelajari gerak dan gaya menumbuhkan ketelitian serta sikap disiplin dalam berkendara dan bereksperimen."
+  },
+  "objectives": [
+    {
+      "code": "TP 2.1",
+      "text": "Menguraikan dan menjumlahkan vektor secara grafis serta analitis (komponen Fₓ, Fᵧ, dan resultan segitiga siku-siku).",
+      "status": "pengayaan-fase-f"
+    },
+    {
+      "code": "TP 2.2",
+      "text": "Menganalisis besaran gerak lurus beraturan (GLB) dan gerak lurus berubah beraturan (GLBB) melalui persamaan serta grafik s-t dan v-t.",
+      "status": "cp-046-2025"
+    },
+    {
+      "code": "TP 2.3",
+      "text": "Menerapkan kinematika gerak vertikal, gerak parabola, gerak melingkar beraturan (GMB), dan GMBB dengan g = 10 m/s².",
+      "status": "pengayaan-fase-f"
+    },
+    {
+      "code": "TP 2.4",
+      "text": "Mengidentifikasi jenis-jenis gaya (berat, normal, gesek, tegangan tali, dan sentripetal) menggunakan diagram benda bebas.",
+      "status": "cp-046-2025"
+    },
+    {
+      "code": "TP 2.5",
+      "text": "Menerapkan Hukum I, II, dan III Newton (ΣF = m·a) untuk menjelaskan fenomena gerak dan keselamatan transportasi.",
+      "status": "cp-046-2025"
+    }
+  ],
+  "misconceptions": [
+    {
+      "myth": "Benda yang sedang bergerak selalu membutuhkan gaya dorong agar tetap bergerak lurus dengan kecepatan konstan.",
+      "fact": "Menurut Hukum I Newton, benda tetap bergerak lurus beraturan (v konstan) bila resultan gaya ΣF = 0. Gaya dorong diperlukan hanya untuk melawan gesekan atau mempercepat benda."
+    },
+    {
+      "myth": "Pada titik tertinggi gerak lempar ke atas, percepatan gravitasi benda menjadi nol.",
+      "fact": "Pada titik tertinggi kecepatan sesaat v = 0, tetapi percepatan gravitasi tetap g = 10 m/s² mengarah ke bawah."
+    },
+    {
+      "myth": "Pasangan gaya aksi-reaksi pada Hukum III Newton bekerja pada benda yang sama sehingga saling meniadakan.",
+      "fact": "Gaya aksi dan reaksi selalu sama besar, berlawanan arah, dan bekerja pada DUA benda berbeda sehingga tidak saling meniadakan."
+    },
+    {
+      "myth": "Jarak tempuh dan perpindahan selalu memiliki nilai yang sama.",
+      "fact": "Jarak adalah total panjang lintasan (skalar), sedangkan perpindahan adalah perubahan posisi awal ke akhir (vektor). Jika benda kembali ke titik awal, perpindahannya nol."
+    }
+  ],
+  "phenomena": [
+    {
+      "id": "pengereman-bus",
+      "label": "Kasus A · Keselamatan Jalan",
+      "title": "Jarak Henti Bus Saat Pengereman Mendadak",
+      "summary": "Ketika sebuah bus melaju dengan kecepatan konstan lalu pengemudi menginjak rem, bus tidak langsung berhenti seketika melainkan menempuh jarak perlambatan tertentu yang bergantung pada kelajuan awal, massa muatan, dan gaya gesek antara ban dengan aspal.",
+      "promptQuestion": "Mengapa menjaga jarak aman berkendara sangat menentukan keselamatan, terutama saat jalanan licin akibat hujan?",
+      "characterNote": "Disiplin menjaga jarak dan kecepatan adalah bentuk kepedulian terhadap nyawa sesama."
+    },
+    {
+      "id": "tendangan-bola",
+      "label": "Kasus B · Olahraga & Lintasan",
+      "title": "Lintasan Melengkung Tendangan Bebas Sepak Bola",
+      "summary": "Bola yang ditendang dengan sudut kemiringan tertentu membentuk lintasan melengkung (parabola). Komponen gerak mendatar dan vertikalnya dapat dianalisis secara terpisah menggunakan konsep vektor.",
+      "promptQuestion": "Saat bola mencapai titik puncak lintasannya, besaran gerak mana yang bernilai nol dan besaran mana yang tetap tidak nol?",
+      "characterNote": "Mengamati gerak dengan nalar analitis melatih ketenangan saat mengambil keputusan."
+    },
+    {
+      "id": "sabuk-pengaman",
+      "label": "Kasus C · Inersia & Hukum Newton",
+      "title": "Mengapa Tubuh Terdorong ke Depan Saat Rem Mendadak?",
+      "summary": "Saat mobil direm tiba-tiba, tubuh penumpang yang semula ikut bergerak cenderung mempertahankan keadaan geraknya ke depan. Sabuk pengaman memberikan gaya hambat terarah agar tubuh tidak terbentur ke dasbor.",
+      "promptQuestion": "Hukum Newton mana yang menjelaskan kecenderungan tubuh tetap bergerak ke depan, dan mengapa fitur keselamatan kendaraan wajib digunakan?",
+      "characterNote": "Kepatuhan pada aturan keselamatan lahir dari pemahaman sains, bukan sekadar takut sanksi."
+    }
+  ],
+  "labConfig": {
+    "type": "case-checklist",
+    "title": "Eksplorasi Studi Kasus: Vektor, Kinematika & Diagram Benda Bebas",
+    "description": "Kerangka eksplorasi terstruktur untuk Bab 2 (simulasi gerak interaktif SVG/Canvas akan diperluas pada tahap pengayaan berikutnya). Gunakan daftar periksa dan tabel LKPD cetak untuk memverifikasi komponen vektor, grafik GLB/GLBB, serta arah gaya pada benda.",
+    "observationHint": "Tentukan sumbu acuan positif (+x ke kanan, +y ke atas) terlebih dahulu sebelum menuliskan tanda positif/negatif gaya dan percepatan.",
+    "ethicsNote": "Laporkan hasil pengukuran waktu atau jarak dari percobaan kelas apa adanya, tanpa memaksa angka agar sesuai rumus ideal.",
+    "analysisQuestions": [
+      {
+        "q": "Bagaimana membedakan grafik s-t dan v-t antara GLB dengan GLBB dipercepat?",
+        "hint": "Pada GLB kemiringan grafik s-t konstan (v tetap); pada GLBB kemiringan grafik v-t konstan (a tetap)."
+      },
+      {
+        "q": "Mengapa gaya normal tidak selalu sama dengan gaya berat (w = m·g)?",
+        "hint": "Perhatikan kasus bidang miring atau adanya gaya dorong/tarik miring yang memiliki komponen vertikal."
+      },
+      {
+        "q": "Berikan satu contoh pasangan aksi-reaksi pada aktivitas sehari-hari dan sebutkan kedua benda yang saling berinteraksi.",
+        "hint": "Pastikan kedua gaya bekerja pada benda yang berbeda."
+      }
+    ]
+  },
+  "conceptSections": [
+    {
+      "heading": "2.1 Vektor: Penguraian & Resultan",
+      "summary": "Vektor memiliki besar dan arah (misalnya perpindahan, kecepatan, percepatan, dan gaya). Dua vektor yang saling tegak lurus dijumlahkan menggunakan teorema Pythagoras.",
+      "bullets": [
+        "Komponen vektor gaya F bersudut θ terhadap sumbu-x: Fₓ = F cos θ dan Fᵧ = F sin θ.",
+        "Resultan dua vektor tegak lurus: R = √(Fₓ² + Fᵧ²).",
+        "Penguatan jembatan ke Fase F: penulisan vektor satuan dan analisis keseimbangan titik partikel (ΣFₓ = 0, ΣFᵧ = 0)."
+      ],
+      "formula": {
+        "expr": "R = √(Fₓ² + Fᵧ²)  |  Fₓ = F cos θ, Fᵧ = F sin θ",
+        "note": "Gunakan segitiga istimewa 3-4-5 atau sudut 30°, 37°, 45°, 53°, 60° untuk hitungan rapi."
+      }
+    },
+    {
+      "heading": "2.2 Gerak: GLB, GLBB, Vertikal, Parabola, GMB & GMBB",
+      "summary": "Kinematika mempelajari gerak benda tanpa meninjau penyebabnya. Seluruh hitungan pada modul ini memakai g = 10 m/s².",
+      "bullets": [
+        "GLB (a = 0, v konstan): s = v · t.",
+        "GLBB (a konstan): vₜ = v₀ + a·t ; s = v₀·t + ½·a·t² ; vₜ² = v₀² + 2·a·s.",
+        "Gerak Vertikal (a = ±g = ±10 m/s²): jatuh bebas memiliki v₀ = 0; lempar ke atas mencapai puncak saat vₜ = 0.",
+        "Gerak Parabola (pengayaan Fase F): perpaduan GLB pada sumbu-x (vₓ = v₀ cos θ) dan GLBB pada sumbu-y (vᵧ = v₀ sin θ − g·t).",
+        "GMB & GMBB (pengayaan Fase F): laju linear v = ω·r, percepatan sentripetal aₛ = v² / r = ω²·r."
+      ],
+      "formula": {
+        "expr": "vₜ = v₀ + a·t  |  s = v₀·t + ½·a·t²  |  aₛ = v² / r",
+        "note": "Gunakan g = 10 m/s² untuk seluruh latihan gerak vertikal dan parabola."
+      }
+    },
+    {
+      "heading": "2.3 Gaya & Diagram Benda Bebas",
+      "summary": "Gaya adalah interaksi dorongan atau tarikan yang dapat mengubah kecepatan atau bentuk benda. Satuan SI gaya adalah Newton (N = kg·m/s²).",
+      "bullets": [
+        "Gaya berat (w = m·g): selalu mengarah vertikal ke pusat Bumi.",
+        "Gaya normal (N): tegak lurus terhadap bidang sentuh.",
+        "Gaya gesek (f): sejajar bidang sentuh dan menghambat gerak relatif (fₛ ≤ μₛ·N dan fₖ = μₖ·N).",
+        "Gaya tegangan tali (T) dan gaya sentripetal (Fₛ = m·v²/r menuju pusat lintasan melingkar)."
+      ]
+    },
+    {
+      "heading": "2.4 Hukum I, II, dan III Newton",
+      "summary": "Dinamika menjelaskan hubungan antara resultan gaya dan perubahan gerak benda.",
+      "bullets": [
+        "Hukum I Newton (Inersia): jika ΣF = 0, benda diam tetap diam atau bergerak lurus beraturan (v konstan).",
+        "Hukum II Newton: percepatan sebanding dengan resultan gaya dan berbanding terbalik dengan massa (ΣF = m·a).",
+        "Hukum III Newton (Aksi-Reaksi): F_aksi = −F_reaksi, bekerja pada dua benda berbeda secara bersamaan."
+      ],
+      "formula": {
+        "expr": "ΣF = m · a  |  F_aksi = −F_reaksi",
+        "note": "Dimensi gaya adalah [M][L][T]⁻²."
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Resultan Dua Vektor Tegak Lurus",
+      "problem": "Dua gaya F₁ = 3 N ke timur dan F₂ = 4 N ke utara bekerja pada satu titik materi. Tentukan besar resultan gaya tersebut.",
+      "given": [
+        "F₁ = 3 N (sumbu-x)",
+        "F₂ = 4 N (sumbu-y, sudut 90°)"
+      ],
+      "steps": [
+        "R = √(F₁² + F₂²)",
+        "R = √(3² + 4²) = √(9 + 16) = √25"
+      ],
+      "answer": "R = 5 N"
+    },
+    {
+      "title": "Kinematika GLBB Dipercepat",
+      "problem": "Sebuah sepeda bergerak lurus dengan kecepatan awal 4 m/s dan percepatan konstan 2 m/s² selama 3 sekon. Hitung kecepatan akhir dan jarak tempuhnya.",
+      "given": [
+        "v₀ = 4 m/s",
+        "a = 2 m/s²",
+        "t = 3 s"
+      ],
+      "steps": [
+        "vₜ = v₀ + a·t = 4 + (2 × 3) = 10 m/s",
+        "s = v₀·t + ½·a·t² = (4 × 3) + ½(2)(3²) = 12 + 9 = 21 m"
+      ],
+      "answer": "vₜ = 10 m/s dan s = 21 m"
+    },
+    {
+      "title": "Hukum II Newton dengan Gaya Gesek",
+      "problem": "Balok bermassa 4 kg ditarik mendatar dengan gaya 20 N di lantai yang memberikan gaya gesek kinetis 8 N. Hitung percepatan balok.",
+      "given": [
+        "m = 4 kg",
+        "F = 20 N",
+        "f = 8 N"
+      ],
+      "steps": [
+        "ΣF = F − f = 20 − 8 = 12 N",
+        "a = ΣF / m = 12 / 4 = 3 m/s²"
+      ],
+      "answer": "a = 3 m/s² searah tarikan"
+    }
+  ],
+  "slideDeck": [
+    {
+      "title": "Slide 1 — Gerak dan Gaya di Sekitar Kita",
+      "points": [
+        "QS. Yasin [36]: 40 mengajarkan keteraturan lintasan dan hukum alam.",
+        "Bab ini menghubungkan Vektor → Kinematika → Gaya → Hukum Newton."
+      ]
+    },
+    {
+      "title": "Slide 2 — Vektor & Komponen Sumbu",
+      "points": [
+        "Vektor memiliki besar dan arah; diuraikan ke Fₓ = F cos θ dan Fᵧ = F sin θ.",
+        "Pasangan tegak lurus dihitung dengan Pythagoras: R = √(Fₓ² + Fᵧ²)."
+      ]
+    },
+    {
+      "title": "Slide 3 — Kinematika GLB, GLBB & Vertikal",
+      "points": [
+        "GLB: s = v·t (percepatan a = 0).",
+        "GLBB: vₜ = v₀ + a·t dan s = v₀·t + ½·a·t² (gunakan g = 10 m/s² untuk gerak vertikal)."
+      ]
+    },
+    {
+      "title": "Slide 4 — Diagram Gaya & Hukum Newton",
+      "points": [
+        "Hukum I (ΣF = 0), Hukum II (ΣF = m·a), Hukum III (F_aksi = −F_reaksi).",
+        "Gaya berat w = m·g selalu ke bawah; gaya normal N tegak lurus bidang."
+      ]
+    }
+  ],
+  "media": {
+    "videoPath": "",
+    "videoUrl": "",
+    "ebookUrl": "",
+    "pptxPath": "",
+    "deckPdfPath": "",
+    "pdfPath": ""
+  },
+  "quiz": [
+    {
+      "id": "gg-q1",
+      "type": "single",
+      "difficulty": "mudah",
+      "question": "Dua gaya masing-masing 6 N ke kanan dan 8 N ke atas bekerja pada satu titik. Besar resultan gaya tersebut adalah...",
+      "options": [
+        "2 N",
+        "10 N",
+        "12 N",
+        "14 N"
+      ],
+      "answerIndex": 1,
+      "explanation": "Karena kedua gaya saling tegak lurus: R = √(6² + 8²) = √(36 + 64) = √100 = 10 N."
+    },
+    {
+      "id": "gg-q2",
+      "type": "single",
+      "difficulty": "mudah",
+      "question": "Sebuah benda jatuh bebas dari keadaan diam (v₀ = 0) dengan percepatan gravitasi g = 10 m/s². Kecepatan benda setelah 2 sekon adalah...",
+      "options": [
+        "5 m/s",
+        "10 m/s",
+        "20 m/s",
+        "40 m/s"
+      ],
+      "answerIndex": 2,
+      "explanation": "vₜ = v₀ + g·t = 0 + (10 × 2) = 20 m/s."
+    },
+    {
+      "id": "gg-q3",
+      "type": "single",
+      "difficulty": "sedang",
+      "question": "Balok bermassa 5 kg didorong dengan gaya mendatar 30 N dan mengalami gaya gesek 10 N. Percepatan yang dialami balok adalah...",
+      "options": [
+        "2 m/s²",
+        "4 m/s²",
+        "6 m/s²",
+        "8 m/s²"
+      ],
+      "answerIndex": 1,
+      "explanation": "ΣF = 30 − 10 = 20 N, maka a = ΣF / m = 20 / 5 = 4 m/s²."
+    },
+    {
+      "id": "gg-q4",
+      "type": "single",
+      "difficulty": "sedang",
+      "question": "Sebuah benda bergerak melingkar beraturan dengan laju 4 m/s pada lintasan berjari-jari 2 m. Besar percepatan sentripetalnya adalah...",
+      "options": [
+        "2 m/s²",
+        "4 m/s²",
+        "8 m/s²",
+        "16 m/s²"
+      ],
+      "answerIndex": 2,
+      "explanation": "aₛ = v² / r = 4² / 2 = 16 / 2 = 8 m/s²."
+    },
+    {
+      "id": "gg-q5",
+      "type": "complex",
+      "difficulty": "sedang",
+      "question": "Pilih SEMUA pernyataan yang BENAR mengenai gerak dan Hukum Newton:",
+      "options": [
+        "Pada GLB, percepatan benda bernilai nol sehingga kecepatan tetap.",
+        "Saat bola dilempar ke atas dan berada di titik puncak, percepatan gravitasinya tetap 10 m/s² ke bawah.",
+        "Gaya aksi dan reaksi pada Hukum III Newton bekerja pada benda yang sama.",
+        "Sabuk pengaman bekerja melindungi penumpang akibat sifat inersia (Hukum I Newton)."
+      ],
+      "answerIndices": [0, 1, 3],
+      "explanation": "Gaya aksi dan reaksi selalu bekerja pada dua benda berbeda sehingga tidak saling meniadakan."
+    },
+    {
+      "id": "gg-q6",
+      "type": "matching",
+      "difficulty": "mudah",
+      "question": "Cocokkan konsep fisika di kolom kiri dengan persamaan atau cirinya di kolom kanan:",
+      "pairs": [
+        { "left": "GLB", "right": "s = v · t (a = 0)" },
+        { "left": "Hukum II Newton", "right": "ΣF = m · a" },
+        { "left": "Gaya berat", "right": "w = m · g (arah ke bawah)" },
+        { "left": "Percepatan sentripetal", "right": "aₛ = v² / r (menuju pusat)" }
+      ],
+      "rightOptions": [
+        "aₛ = v² / r (menuju pusat)",
+        "s = v · t (a = 0)",
+        "w = m · g (arah ke bawah)",
+        "ΣF = m · a"
+      ],
+      "explanation": "Membedakan persamaan dasar membantu memilih model analisis yang tepat untuk setiap kasus gerak."
+    },
+    {
+      "id": "gg-q7",
+      "type": "essay",
+      "difficulty": "sedang",
+      "question": "Sebuah bola dilempar vertikal ke atas dengan kecepatan awal 20 m/s (g = 10 m/s²). Hitung waktu yang diperlukan hingga mencapai titik tertinggi serta ketinggian maksimumnya!",
+      "rubric": "Skor penuh (4 poin): (1) Di puncak vₜ = 0 → 0 = 20 − 10t → t = 2 s; (2) h_maks = v₀t − ½gt² = 40 − 20 = 20 m (atau v₀² / 2g = 400 / 20 = 20 m).",
+      "explanation": "Waktu naik adalah 2 sekon dan tinggi maksimumnya adalah 20 meter."
+    },
+    {
+      "id": "gg-q8",
+      "type": "essay",
+      "difficulty": "hots",
+      "question": "Jelaskan penerapan Hukum I Newton dan gaya gesek pada keselamatan berkendara (misalnya penggunaan sabuk pengaman dan bahaya jalan basah)!",
+      "rubric": "Skor penuh (4 poin): (1) Mengaitkan kecenderungan tubuh bergerak terus ke depan (inersia) saat rem mendadak; (2) Fungsi sabuk pengaman menahan tubuh; (3) Menjelaskan turunnya gaya gesek ban di jalan basah sehingga jarak pengereman bertambah panjang.",
+      "explanation": "Pemahaman konsep gerak dan gaya membantu mengambil keputusan berkendara yang aman dan bertanggung jawab."
+    }
+  ],
+  "actionTitle": "Aksi & Refleksi Keselamatan Gerak",
+  "actionPrompt": "Amati satu situasi gerak atau keselamatan berkendara di sekitar sekolahmu (misalnya marka jarak aman atau penggunaan helm/sabuk pengaman). Jelaskan kaitannya dengan Hukum Newton dan kerjakan evaluasi di bawah ini.",
+  "reflectionPrompts": [
+    "Miskonsepsi mana tentang gaya atau percepatan yang paling mengubah cara pandangmu?",
+    "Bagaimana penerapan Hukum I–III Newton dapat meningkatkan keselamatanmu di jalan raya?"
+  ]
+}

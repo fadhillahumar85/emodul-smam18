@@ -1,3 +1,5 @@
+import type { ObjectiveItem } from "@/types/emodul";
+
 /**
  * Utilitas pemformatan angka dan mata uang sesuai kaidah Indonesia
  * (pemisah ribuan titik, pemisah desimal koma).
@@ -39,4 +41,22 @@ export function formatRupiah(
 export function formatScorePercent(correct: number, total: number): number {
   if (total <= 0) return 0;
   return Math.round((correct / total) * 100);
+}
+
+export function getObjectiveText(item: ObjectiveItem): string {
+  return typeof item === "string" ? item : item.text;
+}
+
+export function getObjectiveCode(item: ObjectiveItem): string | undefined {
+  return typeof item === "string" ? undefined : item.code;
+}
+
+export function getObjectiveStatusMeta(
+  item: ObjectiveItem
+): { label: string; isEnrichment: boolean } | null {
+  if (typeof item === "string" || !item.status) return null;
+  if (item.status === "pengayaan-fase-f") {
+    return { label: "Pengayaan Fase F", isEnrichment: true };
+  }
+  return { label: "CP Fase E 046/2025", isEnrichment: false };
 }

@@ -15,6 +15,14 @@ import QuizEngine from "@/components/QuizEngine";
 import SlideDeckViewer from "@/components/SlideDeckViewer";
 import TeacherRoster from "@/components/TeacherRoster";
 import {
+  getObjectiveCode,
+  getObjectiveStatusMeta,
+  getObjectiveText,
+} from "@/lib/format";
+import { resolveMediaUrl } from "@/lib/mediaUrl";
+import {
+  CORE_STAGE_TABS,
+  countCoreStagesCompleted,
   readChapterProgress,
   writeChapterProgress,
 } from "@/lib/safeStorage";
@@ -115,12 +123,23 @@ export default function ChapterShell({
   const [bestQuizScore, setBestQuizScore] = useState<number | null>(null);
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
   const [openEnrich, setOpenEnrich] = useState<"biologi" | "kimia" | null>(null);
+  const [misconceptionsOpen, setMisconceptionsOpen] = useState(false);
+  const [videoModalOpen, setVideoModalOpen] = useState(false);
 
   const { subjectSlug, grade, id: chapterId } = moduleData;
   const selfMedia: SelfHostedMediaConfig | null = !Array.isArray(moduleData.media)
     ? moduleData.media
     : null;
   const legacyMediaList = Array.isArray(moduleData.media) ? moduleData.media : [];
+  const resolvedVideoUrl = resolveMediaUrl(
+    selfMedia?.videoUrl || selfMedia?.videoPath
+  );
+  const resolvedEbookUrl = resolveMediaUrl(
+    selfMedia?.ebookUrl || selfMedia?.deckPdfPath || selfMedia?.pptxPath
+  );
+  const isDirectVideoFile = Boolean(
+    resolvedVideoUrl && /\.(mp4|webm|ogg)(\?.*)?$/i.test(resolvedVideoUrl)
+  );
 
   useEffect(() => {
     const frameId = window.requestAnimationFrame(() => {
@@ -140,8 +159,23 @@ export default function ChapterShell({
     return () => window.cancelAnimationFrame(frameId);
   }, [subjectSlug, grade, chapterId]);
 
+  useEffect(() => {
+    if (!videoModalOpen) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setVideoModalOpen(false);
+    };
+    document.addEventListener("keydown", handleKey);
+    return () => document.removeEventListener("keydown", handleKey);
+  }, [videoModalOpen]);
+
   const activeIndex = TABS.findIndex((t) => t.id === activeTab);
-  const progressPercent = Math.round((visitedTabs.length / TABS.length) * 100);
+  const completedStagesCount = countCoreStagesCompleted(visitedTabs);
+  const totalCoreStages = CORE_STAGE_TABS.length;
+  const progressPercent = Math.round(
+    (completedStagesCount / totalCoreStages) * 100
+  );
+  const firstUnvisitedCoreId =
+    CORE_STAGE_TABS.find((id) => !visitedTabs.includes(id)) ?? null;
 
   function goToTab(tabId: TabId) {
     setActiveTab(tabId);
@@ -267,24 +301,14 @@ export default function ChapterShell({
             <p className="mt-2 text-sm sm:text-base text-slate-200 leading-relaxed">
               {moduleData.subtitle}
             </p>
-
-            {/* Tadabbur singkat */}
-            <p className="mt-3 inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-sm text-emerald-100 bg-[#047857]/35 border border-emerald-300/30 backdrop-blur-xs rounded-xl px-3 py-1.5">
-              <span className="font-bold text-emerald-200">
-                {moduleData.ayat.ref}
-              </span>
-              <span className="italic">
-                &ldquo;{moduleData.ayat.translation}&rdquo;
-              </span>
-            </p>
           </div>
 
-          {/* Progress Bar */}
+          {/* Progress Bar (4 tahap inti, Beranda tidak dihitung) */}
           <div className="max-w-md pt-1">
             <div className="flex items-center justify-between text-xs text-cyan-100 mb-1.5">
               <span>Progres belajar bab ini</span>
-              <span className="font-bold text-white">
-                {visitedTabs.length}/{TABS.length} tahap ({progressPercent}%)
+              <span className="font-bold text-white tabular-nums">
+                {completedStagesCount}/{totalCoreStages} tahap ({progressPercent}%)
               </span>
             </div>
             <div className="h-2 rounded-full bg-white/20 overflow-hidden">
@@ -358,9 +382,9 @@ export default function ChapterShell({
               : "hidden print:block print:space-y-4"
           }
         >
-          {/* Tadabbur Ayat (ISMUBA) */}
-          <section className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-5 sm:p-6 print-panel">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#047857]">
+          {/* 1. Tadabbur Ayat (Rubrik #2) — garis aksen emas kiri tipis */}
+          <section className="rounded-2xl border border-slate-200/90 border-l-4 border-l-[#D4A33A] bg-gradient-to-r from-amber-50/55 via-white to-white p-5 sm:p-6 shadow-xs print-panel">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#B88928]">
               Tadabbur · {moduleData.ayat.ref}
             </p>
             {moduleData.ayat.arabic ? (
@@ -372,101 +396,311 @@ export default function ChapterShell({
                 {moduleData.ayat.arabic}
               </p>
             ) : null}
-            <blockquote className="mt-3 text-sm sm:text-base font-medium text-[#1e293b] italic">
+            <blockquote className="mt-2.5 text-sm sm:text-base font-semibold text-[#0f2942] italic leading-relaxed">
               &ldquo;{moduleData.ayat.translation}&rdquo;
             </blockquote>
-            <p className="mt-2 text-xs sm:text-sm text-[#64748b] leading-relaxed">
+            <p className="mt-2 text-xs sm:text-sm text-[#475569] leading-relaxed">
               {moduleData.ayat.reflection}
             </p>
           </section>
 
-          {/* Tujuan Pembelajaran */}
-          <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs print-panel">
-            <h2 className="text-lg font-bold text-[#0f2942]">
-              Tujuan Pembelajaran (TP)
-            </h2>
-            <ol className="mt-3 space-y-2.5 text-sm text-[#1e293b]">
-              {moduleData.objectives.map((obj, idx) => (
-                <li key={obj} className="flex items-start gap-3">
-                  <span className="w-6 h-6 rounded-full bg-[#0e7490] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                    {idx + 1}
-                  </span>
-                  <span className="leading-relaxed">{obj}</span>
-                </li>
-              ))}
-            </ol>
-          </section>
+          {/* 2. Alur Experiential Learning 4 Tahap — horizontal berpanah */}
+          <section className="no-print rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-lg font-bold text-[#0f2942]">
+                  Alur Experiential Learning (4 Tahap)
+                </h2>
+                <p className="text-xs sm:text-sm text-[#64748b] mt-0.5">
+                  Pilih tahap untuk langsung belajar sesuai alur David Kolb.
+                </p>
+              </div>
+              <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-cyan-50 text-[#0e7490] border border-cyan-200 tabular-nums">
+                {completedStagesCount}/{totalCoreStages} Selesai
+              </span>
+            </div>
 
-          {/* Peta 4 Tahap Kolb */}
-          <section className="no-print rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
-            <h2 className="text-lg font-bold text-[#0f2942]">
-              Alur Experiential Learning (David Kolb)
-            </h2>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {TABS.slice(1).map((step, i) => (
-                <button
-                  key={step.id}
-                  type="button"
-                  onClick={() => goToTab(step.id)}
-                  className="text-left rounded-xl border border-slate-200 bg-[#f8fafc] hover:border-[#0e7490] p-4 transition-colors"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-[#0e7490]">
-                      Tahap {i + 1}
-                    </span>
-                    <span className="text-[#0e7490]">{step.icon}</span>
+            <div className="mt-4 flex flex-col lg:flex-row lg:items-stretch gap-2.5 lg:gap-2">
+              {TABS.slice(1).map((step, i) => {
+                const isDone = visitedTabs.includes(step.id);
+                const isNextActive = !isDone && step.id === firstUnvisitedCoreId;
+                const badgeLabel = isDone
+                  ? "Selesai"
+                  : isNextActive
+                    ? "Aktif"
+                    : "Berikutnya";
+                const badgeClasses = isDone
+                  ? "bg-emerald-50 text-[#047857] border-emerald-200"
+                  : isNextActive
+                    ? "bg-cyan-50 text-[#0e7490] border-cyan-200"
+                    : "bg-slate-100 text-[#64748b] border-slate-200";
+                const cardClasses = isDone
+                  ? "border-emerald-200 bg-emerald-50/35 hover:border-[#047857]"
+                  : isNextActive
+                    ? "border-[#0e7490] bg-cyan-50/35 ring-1 ring-[#0e7490]/25 hover:bg-cyan-50/60"
+                    : "border-slate-200 bg-[#f8fafc] hover:border-[#0e7490]";
+
+                return (
+                  <div
+                    key={step.id}
+                    className="flex flex-col lg:flex-row lg:items-center flex-1 min-w-0 gap-2"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => goToTab(step.id)}
+                      className={`w-full h-full flex-1 text-left rounded-xl border p-4 transition-all flex flex-col justify-between gap-2.5 min-w-0 ${cardClasses}`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={`inline-flex items-center px-2 py-0.5 rounded-full border text-[10px] font-bold uppercase tracking-wide ${badgeClasses}`}
+                        >
+                          {badgeLabel}
+                        </span>
+                        <span className="text-[#0e7490] shrink-0">
+                          {step.icon}
+                        </span>
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-bold text-sm sm:text-[15px] text-[#0f2942] leading-snug">
+                          {step.label}
+                        </p>
+                        <p className="text-xs text-[#64748b] mt-0.5">
+                          {step.stage}
+                        </p>
+                      </div>
+                    </button>
+                    {i < 3 ? (
+                      <span
+                        aria-hidden="true"
+                        className="hidden lg:inline-flex items-center justify-center text-[#0e7490] font-bold text-lg shrink-0 select-none"
+                      >
+                        &rarr;
+                      </span>
+                    ) : null}
                   </div>
-                  <p className="font-bold text-[#0f2942] mt-1.5">
-                    {step.label}
-                  </p>
-                  <p className="text-xs text-[#64748b] mt-0.5">{step.stage}</p>
-                </button>
-              ))}
+                );
+              })}
             </div>
           </section>
 
-          {/* Miskonsepsi Kunci */}
-          {moduleData.misconceptions.length > 0 ? (
-            <section className="rounded-xl border border-amber-200 bg-amber-50/60 p-5 sm:p-6 print-panel">
-              <h2 className="text-base sm:text-lg font-bold text-[#0f2942]">
-                Luruskan Miskonsepsi Kunci
+          {/* 3. Tujuan Pembelajaran (Rubrik #3) — grid 2 kolom di desktop */}
+          <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs print-panel">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-lg font-bold text-[#0f2942]">
+                Tujuan Pembelajaran (TP)
               </h2>
-              <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                {moduleData.misconceptions.map((m, idx) => (
-                  <article
-                    key={m.id ?? `misc-${idx}`}
-                    className="rounded-lg bg-white border border-amber-200 p-4 text-sm"
+              <span className="text-xs font-medium text-[#64748b]">
+                {moduleData.objectives.length} indikator target
+              </span>
+            </div>
+            <ol className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-[#1e293b]">
+              {moduleData.objectives.map((obj, idx) => {
+                const text = getObjectiveText(obj);
+                const code = getObjectiveCode(obj);
+                const statusMeta = getObjectiveStatusMeta(obj);
+                return (
+                  <li
+                    key={`${code ?? idx}-${text}`}
+                    className="flex items-start gap-3 rounded-xl border border-slate-200/85 bg-[#f8fafc] p-3.5 min-w-0"
                   >
-                    <p className="text-xs font-bold uppercase text-[#dc2626]">
-                      Miskonsepsi
-                    </p>
-                    <p className="mt-1 text-[#1e293b]">{m.myth}</p>
-                    <p className="mt-3 text-xs font-bold uppercase text-[#047857]">
-                      Konsep Benar
-                    </p>
-                    <p className="mt-1 font-medium text-[#0f2942]">
-                      {m.fact ?? m.truth}
-                    </p>
-                    {m.explanation ? (
-                      <p className="mt-2 text-xs text-[#64748b]">
-                        {m.explanation}
+                    <span className="w-6 h-6 rounded-full bg-[#0e7490] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      {idx + 1}
+                    </span>
+                    <div className="min-w-0 flex-1 space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {code ? (
+                          <span className="text-[11px] font-extrabold text-[#0f2942] tracking-tight">
+                            {code}
+                          </span>
+                        ) : null}
+                        {statusMeta ? (
+                          <span
+                            className={`inline-flex items-center px-2 py-0.5 rounded-full border text-[10px] font-semibold tracking-tight ${
+                              statusMeta.isEnrichment
+                                ? "bg-amber-50 text-amber-800 border-amber-200"
+                                : "bg-emerald-50 text-[#047857] border-emerald-200"
+                            }`}
+                          >
+                            {statusMeta.label}
+                          </span>
+                        ) : null}
+                      </div>
+                      <p className="leading-relaxed text-xs sm:text-sm text-[#1e293b] break-words">
+                        {text}
                       </p>
-                    ) : null}
-                  </article>
-                ))}
-              </div>
-            </section>
-          ) : null}
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+
+          {/* 4. Media Pembelajaran (Rubrik #4A–C) — 3 kartu sejajar */}
+          <section className="no-print rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">
+            <div>
+              <h2 className="text-lg font-bold text-[#0f2942]">
+                Media Pembelajaran
+              </h2>
+              <p className="text-xs sm:text-sm text-[#64748b] mt-0.5">
+                Tiga komponen media utama untuk mendukung pemahaman konsep.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {/* 4A. Materi Tertulis */}
+              <article className="rounded-xl border border-slate-200 bg-[#f8fafc] p-4 flex flex-col justify-between gap-3 min-w-0">
+                <div className="space-y-2">
+                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-teal-50 text-[#0F766E] border border-teal-200">
+                    <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                    </svg>
+                  </span>
+                  <h3 className="font-bold text-[#0f2942] text-sm sm:text-base">
+                    Materi Tertulis
+                  </h3>
+                  <p className="text-xs text-[#475569] leading-relaxed">
+                    Ringkasan konsep, diagram vektor presisi, contoh soal bertahap, dan pelurusan miskonsepsi.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => goToTab("konsep")}
+                  className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0e7490] hover:bg-[#0b5d73] text-white text-xs font-bold transition-colors"
+                >
+                  <span>Buka Tahap 3: Konsep</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </article>
+
+              {/* 4B. Slide Presentasi / E-Book */}
+              <article className="rounded-xl border border-slate-200 bg-[#f8fafc] p-4 flex flex-col justify-between gap-3 min-w-0">
+                <div className="space-y-2">
+                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-amber-50 text-[#B88928] border border-amber-200">
+                    <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <rect x="2" y="3" width="20" height="14" rx="2" />
+                      <path d="M8 21h8M12 17v4" />
+                    </svg>
+                  </span>
+                  <h3 className="font-bold text-[#0f2942] text-sm sm:text-base">
+                    Slide Presentasi / E-Book
+                  </h3>
+                  <p className="text-xs text-[#475569] leading-relaxed">
+                    Salindia ajar terstruktur dan dokumen bacaan pendamping untuk diskusi di kelas maupun mandiri.
+                  </p>
+                </div>
+                {resolvedEbookUrl ? (
+                  <a
+                    href={resolvedEbookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0f2942] hover:bg-[#123A6B] text-white text-xs font-bold transition-colors"
+                  >
+                    <span>Buka Slide / E-Book</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                ) : moduleData.slideDeck?.length ? (
+                  <button
+                    type="button"
+                    onClick={() => goToTab("konsep")}
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold transition-colors"
+                  >
+                    <span>Lihat Salindia ({moduleData.slideDeck.length} Slide)</span>
+                  </button>
+                ) : (
+                  <span className="inline-flex w-full items-center justify-center px-3 py-2 rounded-lg bg-slate-100 border border-slate-200 text-xs font-semibold text-[#64748b]">
+                    Segera tersedia
+                  </span>
+                )}
+              </article>
+
+              {/* 4C. Video Pembelajaran */}
+              <article className="rounded-xl border border-slate-200 bg-[#f8fafc] p-4 flex flex-col justify-between gap-3 min-w-0">
+                <div className="space-y-2">
+                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-sky-50 text-[#0284C7] border border-sky-200">
+                    <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <rect x="2" y="6" width="14" height="12" rx="2" />
+                      <path d="m16 10 6-3v10l-6-3" />
+                    </svg>
+                  </span>
+                  <h3 className="font-bold text-[#0f2942] text-sm sm:text-base">
+                    Video Pembelajaran
+                  </h3>
+                  <p className="text-xs text-[#475569] leading-relaxed">
+                    Penjelasan visual berformat 16:9 yang dimuat saat diklik agar tetap ringan dan hemat kuota.
+                  </p>
+                </div>
+                {resolvedVideoUrl ? (
+                  <button
+                    type="button"
+                    onClick={() => setVideoModalOpen(true)}
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0284C7] hover:bg-sky-700 text-white text-xs font-bold transition-colors"
+                  >
+                    <span>Putar Video (16:9)</span>
+                  </button>
+                ) : (
+                  <span className="inline-flex w-full items-center justify-center px-3 py-2 rounded-lg bg-slate-100 border border-slate-200 text-xs font-semibold text-[#64748b]">
+                    Segera tersedia
+                  </span>
+                )}
+              </article>
+            </div>
+          </section>
 
           {moduleData.referencePdf ? (
             <MediaSlot asset={moduleData.referencePdf} />
           ) : null}
 
+          {/* 5. Profil Tim Guru Serumpun (Rubrik #1A–D & #5) */}
           <TeacherRoster
             teachers={teachers}
-            heading="Guru Pengampu Bab Ini"
-            compact
+            heading="Profil Tim Guru Serumpun"
           />
+
+          {/* Accordion tertutup: Cek Miskonsepsi setelah mencoba Lab */}
+          {moduleData.misconceptions.length > 0 ? (
+            <section className="no-print rounded-2xl border border-amber-200 bg-amber-50/45 overflow-hidden shadow-xs">
+              <button
+                type="button"
+                aria-expanded={misconceptionsOpen}
+                onClick={() => setMisconceptionsOpen((prev) => !prev)}
+                className="w-full px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-amber-50/80 transition-colors"
+              >
+                <span className="font-bold text-sm sm:text-base text-[#0f2942] min-w-0">
+                  Cek Miskonsepsi (Buka setelah mencoba Lab)
+                </span>
+                <span className="text-xs font-bold text-[#B88928] shrink-0">
+                  {misconceptionsOpen ? "Tutup ▲" : "Buka ▼"}
+                </span>
+              </button>
+              {misconceptionsOpen ? (
+                <div className="px-5 pb-5 grid gap-3 sm:grid-cols-2 border-t border-amber-200/70 pt-4">
+                  {moduleData.misconceptions.map((m, idx) => (
+                    <article
+                      key={m.id ?? `home-misc-${idx}`}
+                      className="rounded-xl bg-white border border-amber-200 p-4 text-sm"
+                    >
+                      <p className="text-xs font-bold uppercase text-[#d97706]">
+                        Dugaan Keliru
+                      </p>
+                      <p className="mt-1 text-[#1e293b]">{m.myth}</p>
+                      <p className="mt-3 text-xs font-bold uppercase text-[#047857]">
+                        Konsep Benar
+                      </p>
+                      <p className="mt-1 font-medium text-[#0f2942]">
+                        {m.fact ?? m.truth}
+                      </p>
+                      {m.explanation ? (
+                        <p className="mt-2 text-xs text-[#64748b]">
+                          {m.explanation}
+                        </p>
+                      ) : null}
+                    </article>
+                  ))}
+                </div>
+              ) : null}
+            </section>
+          ) : null}
         </div>
 
         {/* KONTEN TAB 1: FENOMENA */}
@@ -637,6 +871,42 @@ export default function ChapterShell({
             })}
           </div>
 
+          {/* Luruskan Miskonsepsi Kunci (dipindah dari Beranda ke Tahap 3: Konsep) */}
+          {moduleData.misconceptions.length > 0 ? (
+            <section className="rounded-2xl border border-amber-200 bg-amber-50/60 p-5 sm:p-6 print-panel">
+              <h2 className="text-base sm:text-lg font-bold text-[#0f2942]">
+                Luruskan Miskonsepsi Kunci
+              </h2>
+              <p className="text-xs sm:text-sm text-[#64748b] mt-1">
+                Bandingkan dugaan umum yang sering keliru dengan konsep fisika yang tepat.
+              </p>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {moduleData.misconceptions.map((m, idx) => (
+                  <article
+                    key={m.id ?? `concept-misc-${idx}`}
+                    className="rounded-xl bg-white border border-amber-200 p-4 text-sm"
+                  >
+                    <p className="text-xs font-bold uppercase text-[#d97706]">
+                      Miskonsepsi
+                    </p>
+                    <p className="mt-1 text-[#1e293b]">{m.myth}</p>
+                    <p className="mt-3 text-xs font-bold uppercase text-[#047857]">
+                      Konsep Benar
+                    </p>
+                    <p className="mt-1 font-medium text-[#0f2942]">
+                      {m.fact ?? m.truth}
+                    </p>
+                    {m.explanation ? (
+                      <p className="mt-2 text-xs text-[#64748b]">
+                        {m.explanation}
+                      </p>
+                    ) : null}
+                  </article>
+                ))}
+              </div>
+            </section>
+          ) : null}
+
           {/* Contoh Soal Bertahap */}
           {moduleData.workedExamples.length > 0 ? (
             <section className="space-y-4">
@@ -753,8 +1023,8 @@ export default function ChapterShell({
             </section>
           )}
 
-          {/* Khusus Bab 3 Pemanasan Global: Audit CO₂, Banding Hipotesis & Rubrik /48 × 100 */}
-          {chapterId === "pemanasan-global" ? (
+          {/* Khusus Pemanasan Global / Energi & Iklim: Audit CO₂, Banding Hipotesis & Rubrik /48 × 100 */}
+          {chapterId === "pemanasan-global" || chapterId === "energi-dan-iklim" ? (
             <IklimActionWidgets
               subjectSlug={subjectSlug}
               grade={grade}
@@ -1042,6 +1312,57 @@ export default function ChapterShell({
           </p>
         ) : null}
       </div>
+
+      {/* Modal Video Pembelajaran 16:9 */}
+      {videoModalOpen && resolvedVideoUrl ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Video Pembelajaran — ${moduleData.title}`}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#041122]/80 backdrop-blur-xs p-4"
+          onClick={() => setVideoModalOpen(false)}
+        >
+          <div
+            className="w-full max-w-3xl rounded-2xl bg-[#071627] border border-white/15 overflow-hidden shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/10 text-white">
+              <p className="text-sm font-bold truncate">
+                Video Pembelajaran &middot; {moduleData.title}
+              </p>
+              <button
+                type="button"
+                onClick={() => setVideoModalOpen(false)}
+                aria-label="Tutup video"
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold shrink-0"
+              >
+                &times;
+              </button>
+            </div>
+            <div className="aspect-video w-full bg-black">
+              {isDirectVideoFile ? (
+                <video
+                  controls
+                  autoPlay
+                  preload="metadata"
+                  src={resolvedVideoUrl}
+                  className="w-full h-full"
+                >
+                  Browser Anda tidak mendukung pemutar video HTML5.
+                </video>
+              ) : (
+                <iframe
+                  src={resolvedVideoUrl}
+                  title={`Video Pembelajaran — ${moduleData.title}`}
+                  className="w-full h-full border-0"
+                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                  allowFullScreen
+                />
+              )}
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

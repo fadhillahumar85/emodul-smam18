@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import type { CatalogChapterRef } from "@/components/ModuleCatalog";
 import TeacherDashboardClient from "@/components/TeacherDashboardClient";
 import { getModulesBySubject, getSubjects } from "@/lib/contentRepository";
+import { getObjectiveText } from "@/lib/format";
 import {
   TEACHER_COOKIE,
   verifyTeacherToken,
@@ -49,7 +50,7 @@ export default async function TeacherPage() {
       searchText: [
         mod.title,
         mod.subtitle,
-        ...mod.objectives,
+        ...mod.objectives.map(getObjectiveText),
         ...mod.conceptSections.map((s) => s.heading ?? s.title ?? ""),
       ]
         .join(" ")

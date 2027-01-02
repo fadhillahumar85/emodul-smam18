@@ -1,6 +1,23 @@
 const STORAGE_PREFIX = "emodul";
 export const PROGRESS_CHANGE_EVENT = "emodul:progress-change";
 
+/** Empat tahap inti Experiential Learning (Beranda tidak dihitung sebagai tahap). */
+export const CORE_STAGE_TABS = [
+  "fenomena",
+  "lab",
+  "konsep",
+  "evaluasi",
+] as const;
+
+export function countCoreStagesCompleted(visitedTabs: string[]): number {
+  const unique = new Set(visitedTabs);
+  let count = 0;
+  for (const stage of CORE_STAGE_TABS) {
+    if (unique.has(stage)) count += 1;
+  }
+  return count;
+}
+
 export interface ChapterProgressState {
   visitedTabs: string[];
   activeTab: string;

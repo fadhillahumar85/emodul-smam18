@@ -1,6 +1,9 @@
 import teachersData from "@/data/teachers.json";
 import subjectsData from "@/data/subjects.json";
 import pengukuranData from "@/data/modules/fisika/kelas-10/pengukuran.json";
+import gerakDanGayaData from "@/data/modules/fisika/kelas-10/gerak-dan-gaya.json";
+import kekekalanMekanikaData from "@/data/modules/fisika/kelas-10/kekekalan-mekanika.json";
+import energiDanIklimData from "@/data/modules/fisika/kelas-10/energi-dan-iklim.json";
 import energiTerbarukanData from "@/data/modules/fisika/kelas-10/energi-terbarukan.json";
 import pemanasanGlobalData from "@/data/modules/fisika/kelas-10/pemanasan-global.json";
 import type {
@@ -13,6 +16,9 @@ const LOCAL_TEACHERS = teachersData as TeacherProfile[];
 const LOCAL_SUBJECTS = subjectsData as SubjectEntry[];
 const LOCAL_MODULES: ModuleData[] = [
   pengukuranData as ModuleData,
+  gerakDanGayaData as ModuleData,
+  kekekalanMekanikaData as ModuleData,
+  energiDanIklimData as ModuleData,
   energiTerbarukanData as ModuleData,
   pemanasanGlobalData as ModuleData,
 ];
@@ -55,11 +61,16 @@ export async function getSubject(
 
 export async function getModulesBySubject(
   subjectSlug: string,
-  grade: string
+  grade: string,
+  options?: { includeLegacy?: boolean }
 ): Promise<ModuleData[]> {
   assertLocalMode();
+  const includeLegacy = options?.includeLegacy ?? false;
   return LOCAL_MODULES.filter(
-    (mod) => mod.subjectSlug === subjectSlug && mod.grade === grade
+    (mod) =>
+      mod.subjectSlug === subjectSlug &&
+      mod.grade === grade &&
+      (includeLegacy || !mod.legacyHiddenFromCatalog)
   ).sort((a, b) => {
     if (a.semester !== b.semester) return a.semester - b.semester;
     return a.order - b.order;

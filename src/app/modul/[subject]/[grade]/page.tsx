@@ -11,6 +11,7 @@ import {
   getSubjects,
   getTeachersBySlugs,
 } from "@/lib/contentRepository";
+import { getObjectiveText } from "@/lib/format";
 
 export async function generateStaticParams() {
   const subjects = await getSubjects();
@@ -79,7 +80,7 @@ export default async function SubjectPage({
         mod.title,
         mod.subtitle,
         mod.ayat.ref,
-        ...mod.objectives,
+        ...mod.objectives.map(getObjectiveText),
         ...mod.conceptSections.map((s) => s.heading ?? s.title ?? ""),
         ...mod.conceptSections.map((s) => s.summary ?? ""),
       ]
@@ -91,7 +92,10 @@ export default async function SubjectPage({
   const isFisikaKelas10 = entry.slug === "fisika" && entry.grade === "kelas-10";
 
   const shortHeroTitles: Record<string, string> = {
-    pengukuran: "Pengukuran dalam Kerja Ilmiah",
+    pengukuran: "Pengukuran",
+    "gerak-dan-gaya": "Gerak & Gaya",
+    "kekekalan-mekanika": "Energi & Momentum",
+    "energi-dan-iklim": "Energi & Iklim",
     "energi-terbarukan": "Energi Terbarukan",
     "pemanasan-global": "Pemanasan Global",
   };
@@ -112,7 +116,7 @@ export default async function SubjectPage({
         backgroundImage={
           entry.coverImage ?? "/media/fisika/kelas-10/hero-fisika-x.webp"
         }
-        eyebrow={`${entry.phase.toUpperCase()} · SEMESTER GANJIL · SMA MUHAMMADIYAH 18 JAKARTA`}
+        eyebrow={`${entry.phase.toUpperCase()} · ${modules.length} BAB ESENSIAL · SMA MUHAMMADIYAH 18 JAKARTA`}
         title={`${entry.name} ${entry.gradeLabel}`}
         subtitle={
           isFisikaKelas10
@@ -156,7 +160,7 @@ export default async function SubjectPage({
               className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#071627]"
             >
               {isFisikaKelas10
-                ? "Daftar Bab Semester Ganjil"
+                ? `Daftar Bab Fisika Kelas X (${modules.length} Bab · 2 Semester)`
                 : `Daftar Bab ${entry.gradeLabel}`}
             </h2>
             <p className="text-sm sm:text-base text-[#475569]">

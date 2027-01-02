@@ -1,3 +1,8 @@
+import {
+  getObjectiveCode,
+  getObjectiveStatusMeta,
+  getObjectiveText,
+} from "@/lib/format";
 import type { ModuleData, QuizQuestion } from "@/types/emodul";
 
 interface PrintableLkpdProps {
@@ -137,11 +142,66 @@ function renderObservationTable(moduleData: ModuleData) {
     );
   }
 
+  if (labType === "greenhouse") {
+    return (
+      <div className="space-y-1.5">
+        <p className="text-[8.5pt] text-slate-700">
+          Catat hasil simulasi neraca energi &amp; efek rumah kaca untuk setiap
+          skenario:
+        </p>
+        <table className="w-full border-collapse border border-slate-700 text-[8.5pt]">
+          <thead>
+            <tr className="bg-slate-100">
+              <th className="border border-slate-700 px-2 py-1 text-center w-10">
+                No
+              </th>
+              <th className="border border-slate-700 px-2 py-1 text-left">
+                Skenario
+              </th>
+              <th className="border border-slate-700 px-2 py-1 text-center">
+                CO₂ (ppm)
+              </th>
+              <th className="border border-slate-700 px-2 py-1 text-center">
+                Albedo (%)
+              </th>
+              <th className="border border-slate-700 px-2 py-1 text-center">
+                Diserap (W/m²)
+              </th>
+              <th className="border border-slate-700 px-2 py-1 text-center">
+                Suhu (°C)
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {[
+              "Tanpa GRK",
+              "Pra-Industri 1850",
+              "Saat Ini (420 ppm)",
+              "600 ppm, Albedo 30%",
+              "600 ppm, Albedo 25%",
+            ].map((label, idx) => (
+              <tr key={label}>
+                <td className="border border-slate-700 px-2 py-2 text-center">
+                  {idx + 1}
+                </td>
+                <td className="border border-slate-700 px-2 py-2">{label}</td>
+                <td className="border border-slate-700 px-2 py-2" />
+                <td className="border border-slate-700 px-2 py-2" />
+                <td className="border border-slate-700 px-2 py-2" />
+                <td className="border border-slate-700 px-2 py-2" />
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-1.5">
       <p className="text-[8.5pt] text-slate-700">
-        Catat hasil simulasi neraca energi &amp; efek rumah kaca untuk setiap
-        skenario:
+        Catat data pengamatan, perhitungan, atau studi kasus untuk bab ini secara
+        jujur apa adanya:
       </p>
       <table className="w-full border-collapse border border-slate-700 text-[8.5pt]">
         <thead>
@@ -150,39 +210,29 @@ function renderObservationTable(moduleData: ModuleData) {
               No
             </th>
             <th className="border border-slate-700 px-2 py-1 text-left">
-              Skenario
+              Variabel / Kasus
             </th>
             <th className="border border-slate-700 px-2 py-1 text-center">
-              CO₂ (ppm)
+              Nilai / Hasil
             </th>
             <th className="border border-slate-700 px-2 py-1 text-center">
-              Albedo (%)
+              Satuan
             </th>
-            <th className="border border-slate-700 px-2 py-1 text-center">
-              Diserap (W/m²)
-            </th>
-            <th className="border border-slate-700 px-2 py-1 text-center">
-              Suhu (°C)
+            <th className="border border-slate-700 px-2 py-1 text-left">
+              Keterangan / Analisis
             </th>
           </tr>
         </thead>
         <tbody>
-          {[
-            "Tanpa GRK",
-            "Pra-Industri 1850",
-            "Saat Ini (420 ppm)",
-            "600 ppm, Albedo 30%",
-            "600 ppm, Albedo 25%",
-          ].map((label, idx) => (
-            <tr key={label}>
-              <td className="border border-slate-700 px-2 py-2 text-center">
-                {idx + 1}
+          {[1, 2, 3, 4, 5].map((n) => (
+            <tr key={n}>
+              <td className="border border-slate-700 px-2 py-2.5 text-center">
+                {n}
               </td>
-              <td className="border border-slate-700 px-2 py-2">{label}</td>
-              <td className="border border-slate-700 px-2 py-2" />
-              <td className="border border-slate-700 px-2 py-2" />
-              <td className="border border-slate-700 px-2 py-2" />
-              <td className="border border-slate-700 px-2 py-2" />
+              <td className="border border-slate-700 px-2 py-2.5" />
+              <td className="border border-slate-700 px-2 py-2.5" />
+              <td className="border border-slate-700 px-2 py-2.5" />
+              <td className="border border-slate-700 px-2 py-2.5" />
             </tr>
           ))}
         </tbody>
@@ -269,9 +319,23 @@ export default function PrintableLkpd({
           A. Tujuan Pembelajaran
         </h2>
         <ol className="list-decimal list-inside text-[8.5pt] space-y-0.5 pl-1">
-          {moduleData.objectives.map((obj) => (
-            <li key={obj}>{obj}</li>
-          ))}
+          {moduleData.objectives.map((obj, idx) => {
+            const text = getObjectiveText(obj);
+            const code = getObjectiveCode(obj);
+            const statusMeta = getObjectiveStatusMeta(obj);
+            return (
+              <li key={`${code ?? idx}-${text}`}>
+                {code ? <strong>{code}: </strong> : null}
+                {text}
+                {statusMeta ? (
+                  <span className="text-[7.5pt] text-slate-600">
+                    {" "}
+                    [{statusMeta.label}]
+                  </span>
+                ) : null}
+              </li>
+            );
+          })}
         </ol>
       </section>
 

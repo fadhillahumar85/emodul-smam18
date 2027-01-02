@@ -16,6 +16,8 @@ import {
   type GradeLevel,
 } from "@/lib/studentSession";
 import {
+  CORE_STAGE_TABS,
+  countCoreStagesCompleted,
   readChapterProgress,
   subscribeChapterProgress,
 } from "@/lib/safeStorage";
@@ -127,9 +129,9 @@ function computeProgressMap(
 
     for (const ref of refs) {
       const p = readChapterProgress(ref.subjectSlug, ref.grade, ref.id);
-      const uniqueTabs = Array.from(new Set(p.visitedTabs));
+      const completedStages = countCoreStagesCompleted(p.visitedTabs);
       const hasAny =
-        uniqueTabs.length > 1 ||
+        completedStages > 0 ||
         p.hypothesis.trim().length > 0 ||
         p.commitment.trim().length > 0 ||
         p.bestQuizScore !== null ||
@@ -139,9 +141,7 @@ function computeProgressMap(
         started = true;
         sumPct += Math.min(
           100,
-          Math.round(
-            (Math.max(1, uniqueTabs.length) / totalTabsPerChapter) * 100
-          )
+          Math.round((completedStages / totalTabsPerChapter) * 100)
         );
       }
     }
@@ -161,7 +161,7 @@ export default function ModuleCatalog({
   selectedGrade,
   onSelectGrade,
   viewerRole = "student",
-  totalTabsPerChapter = 5,
+  totalTabsPerChapter = CORE_STAGE_TABS.length,
   compact = false,
 }: ModuleCatalogProps) {
   const [searchQuery, setSearchQuery] = useState("");

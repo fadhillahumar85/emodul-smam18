@@ -5,6 +5,7 @@ import type { ProgressChapterItem } from "@/components/DashboardProgressPanel";
 import type { CatalogChapterRef } from "@/components/ModuleCatalog";
 import StudentDashboardClient from "@/components/StudentDashboardClient";
 import { getModulesBySubject, getSubjects } from "@/lib/contentRepository";
+import { getObjectiveText } from "@/lib/format";
 import {
   STUDENT_COOKIE,
   verifyStudentToken,
@@ -50,7 +51,7 @@ export default async function StudentPage() {
       searchText: [
         mod.title,
         mod.subtitle,
-        ...mod.objectives,
+        ...mod.objectives.map(getObjectiveText),
         ...mod.conceptSections.map((s) => s.heading ?? s.title ?? ""),
       ]
         .join(" ")

@@ -13,6 +13,8 @@ import {
   XIcon,
 } from "@/components/PortalIcons";
 import {
+  CORE_STAGE_TABS,
+  countCoreStagesCompleted,
   readChapterProgress,
   subscribeChapterProgress,
 } from "@/lib/safeStorage";
@@ -62,7 +64,7 @@ const GRADE_ROADMAPS: Record<
 
 function ChapterCardCTA({
   chapter,
-  totalTabs = 5,
+  totalTabs = CORE_STAGE_TABS.length,
 }: {
   chapter: SpotlightChapterItem;
   totalTabs?: number;
@@ -76,14 +78,14 @@ function ChapterCardCTA({
         chapter.grade,
         chapter.id
       );
-      const unique = Array.from(new Set(p.visitedTabs));
+      const completed = countCoreStagesCompleted(p.visitedTabs);
       setHasStarted(
-        unique.length > 1 ||
+        completed > 0 ||
           p.hypothesis.trim().length > 0 ||
           p.commitment.trim().length > 0 ||
           p.bestQuizScore !== null ||
           Boolean(p.updatedAt) ||
-          unique.length >= totalTabs
+          completed >= totalTabs
       );
     };
     const frameId = window.requestAnimationFrame(check);

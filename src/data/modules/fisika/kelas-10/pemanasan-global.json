@@ -5,6 +5,7 @@
   "semester": 2,
   "order": 3,
   "status": "published",
+  "legacyHiddenFromCatalog": true,
   "coverImage": "/media/fisika/kelas-10/bab-3-iklim.webp",
   "title": "Pemanasan Global: Konsep dan Solusi",
   "subtitle": "Neraca energi radiasi Bumi, mekanisme efek rumah kaca, albedo, dampak perubahan iklim, serta audit energi dan aksi mitigasi.",

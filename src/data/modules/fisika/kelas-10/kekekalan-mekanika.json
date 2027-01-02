@@ -1,0 +1,359 @@
+{
+  "id": "kekekalan-mekanika",
+  "subjectSlug": "fisika",
+  "grade": "kelas-10",
+  "semester": 2,
+  "order": 3,
+  "status": "published",
+  "coverImage": "/media/fisika/kelas-10/bab-2-energi.webp",
+  "title": "Kekekalan Energi & Momentum",
+  "subtitle": "Hukum kekekalan energi mekanik, usaha dan daya, impuls dan momentum, serta analisis jenis-jenis tumbukan.",
+  "teacherSlugs": [
+    "fadhillah-umar"
+  ],
+  "ayat": {
+    "ref": "QS. Ar-Rahman [55]: 7–8",
+    "translation": "Dan langit telah ditinggikan-Nya dan Dia ciptakan keseimbangan. Agar kamu jangan merusak keseimbangan itu.",
+    "reflection": "Kekekalan energi dan kekekalan momentum mencerminkan keseimbangan ciptaan Allah. Pada setiap interaksi benda, jumlah energi total dan momentum sistem terisolasi selalu terjaga."
+  },
+  "objectives": [
+    {
+      "code": "TP 3.1",
+      "text": "Menganalisis Hukum Kekekalan Energi Mekanik (EM = EP + EK) pada sistem ideal maupun sistem dengan gaya gesek.",
+      "status": "cp-046-2025"
+    },
+    {
+      "code": "TP 3.2",
+      "text": "Menghitung usaha (W = F·s), energi kinetik, energi potensial, daya (P = W/t), dan efisiensi dengan dimensi [M][L]²[T]⁻².",
+      "status": "cp-046-2025"
+    },
+    {
+      "code": "TP 3.3",
+      "text": "Menganalisis hubungan impuls (I = F·Δt) dan perubahan momentum (Δp = m·Δv) pada desain keselamatan transportasi dan olahraga.",
+      "status": "pengayaan-fase-f"
+    },
+    {
+      "code": "TP 3.4",
+      "text": "Menerapkan Hukum Kekekalan Momentum Linear pada tumbukan lenting sempurna, lenting sebagian, dan tidak lenting sama sekali.",
+      "status": "pengayaan-fase-f"
+    }
+  ],
+  "misconceptions": [
+    {
+      "myth": "Dimensi usaha dan energi adalah [M][L][T]⁻² sama seperti gaya.",
+      "fact": "Salah! Dimensi gaya adalah [M][L][T]⁻², sedangkan usaha dan semua bentuk energi berdimensi [M][L]²[T]⁻² (satuan Joule = N·m)."
+    },
+    {
+      "myth": "Saat mobil berhenti menabrak tembok, momentum mobil hilang begitu saja tanpa impuls.",
+      "fact": "Momentum berubah karena adanya gaya impuls selama selang waktu kontak (I = F·Δt = Δp). Zona remuk dan kantung udara memperpanjang Δt sehingga gaya rata-rata F menjadi lebih kecil."
+    },
+    {
+      "myth": "Pada tumbukan tidak lenting sama sekali, hukum kekekalan momentum tidak berlaku.",
+      "fact": "Pada sistem terisolasi (tanpa gaya luar bersih), kekekalan momentum SELALU berlaku untuk semua jenis tumbukan. Yang tidak kekal hanyalah energi kinetiknya."
+    },
+    {
+      "myth": "Benda yang sangat berat tidak mungkin melakukan usaha nol saat digeser.",
+      "fact": "Jika gaya tegak lurus terhadap arah perpindahan (misalnya menahan tas di bahu sambil berjalan lurus mendatar), usaha oleh gaya angkat tangan bernilai nol."
+    }
+  ],
+  "phenomena": [
+    {
+      "id": "roller-coaster",
+      "label": "Kasus A · Kekekalan Energi",
+      "title": "Lintasan Turunan Wahana Luncur & Energi Mekanik",
+      "summary": "Ketika kereta luncur dilepas dari puncak lintasan, lajunya meningkat tajam saat turun dan melambat kembali ketika menaiki bukit berikutnya. Sepanjang lintasan ideal tanpa gesekan, energi potensial gravitasi dan energi kinetik saling bertukar namun jumlah totalnya tetap.",
+      "promptQuestion": "Mengapa puncak bukit kedua pada lintasan wahana luncur tanpa mesin pendorong tidak boleh lebih tinggi daripada puncak awalnya?",
+      "characterNote": "Memahami batas energi mengajarkan kita merancang sistem yang realistis dan aman."
+    },
+    {
+      "id": "helm-airbag",
+      "label": "Kasus B · Impuls & Keselamatan",
+      "title": "Fungsi Busa Helm dan Zona Remuk Kendaraan",
+      "summary": "Saat terjadi benturan, busa tebal di dalam helm dan airbag mobil memperpanjang selang waktu kontak (Δt) antara kepala atau tubuh dengan permukaan keras. Walaupun perubahan momentumnya sama, gaya benturan rata-rata yang diterima tubuh turun drastis.",
+      "promptQuestion": "Mengapa helm tanpa busa bagian dalam jauh lebih berbahaya dibandingkan helm berstandar keselamatan?",
+      "characterNote": "Ikhtiar melindungi keselamatan diri adalah bentuk menjaga amanah kehidupan."
+    },
+    {
+      "id": "bola-biliar",
+      "label": "Kasus C · Tumbukan",
+      "title": "Tumbukan Bola Biliar vs Tanah Liat Jatuh",
+      "summary": "Dua bola biliar keras yang bertumbukan hampir mempertahankan seluruh energi kinetiknya dan memantul terpisah. Sebaliknya, segumpal tanah liat yang dilempar ke lantai menempel tanpa memantul karena sebagian besar energi kinetik berubah menjadi kalor dan perubahan bentuk.",
+      "promptQuestion": "Besaran fisika apa yang tetap kekal pada kedua peristiwa tumbukan tersebut bila sistem dianggap terisolasi?",
+      "characterNote": "Mengamati perubahan bentuk energi mengajarkan bahwa tidak ada tindakan tanpa akibat."
+    }
+  ],
+  "labConfig": {
+    "type": "case-checklist",
+    "title": "Eksplorasi Studi Kasus: Neraca Energi Mekanik & Tumbukan",
+    "description": "Kerangka eksplorasi terstruktur untuk Bab 3 (simulasi tumbukan interaktif akan ditambahkan pada tahap berikutnya). Gunakan tabel pengamatan LKPD cetak untuk membandingkan perubahan EP, EK, momentum awal, dan momentum akhir.",
+    "observationHint": "Tentukan acuan tinggi h = 0 m sebelum menghitung EP, dan tetapkan arah positif (+x) sebelum memasukkan nilai kecepatan bertanda pada tumbukan.",
+    "ethicsNote": "Laporkan selisih energi akibat gesekan atau bunyi apa adanya—justru selisih itu membuktikan perubahan bentuk energi.",
+    "analysisQuestions": [
+      {
+        "q": "Pada sistem ideal tanpa gesekan, bagaimana hubungan antara ΔEP dan ΔEK?",
+        "hint": "Karena EM = EP + EK konstan, maka ΔEP = −ΔEK."
+      },
+      {
+        "q": "Bagaimana nilai koefisien restitusi (e) membedakan tiga jenis tumbukan?",
+        "hint": "Lenting sempurna e = 1, lenting sebagian 0 < e < 1, tidak lenting sama sekali e = 0."
+      },
+      {
+        "q": "Mengapa memperpanjang waktu benturan Δt menurunkan besar gaya impuls F?",
+        "hint": "Gunakan hubungan F = Δp / Δt."
+      }
+    ]
+  },
+  "conceptSections": [
+    {
+      "heading": "3.1 Kekekalan Energi Mekanik",
+      "summary": "Energi mekanik merupakan jumlah energi potensial gravitasi dan energi kinetik suatu benda.",
+      "bullets": [
+        "Energi potensial gravitasi: EP = m·g·h (dengan g = 10 m/s²).",
+        "Energi kinetik translasi: EK = ½·m·v².",
+        "Hukum Kekekalan Energi Mekanik (tanpa gaya non-konservatif/gesekan): EP₁ + EK₁ = EP₂ + EK₂."
+      ],
+      "formula": {
+        "expr": "EM = EP + EK = konstan  |  EP = m·g·h, EK = ½·m·v²",
+        "note": "Seluruh bentuk energi memiliki dimensi [M][L]²[T]⁻² dan satuan Joule (J)."
+      }
+    },
+    {
+      "heading": "3.2 Usaha, Daya & Efisiensi",
+      "summary": "Usaha terjadi saat gaya menghasilkan perpindahan searah komponen gaya tersebut. Daya adalah laju melakukan usaha tiap satuan waktu.",
+      "bullets": [
+        "Usaha: W = F·s·cos θ (satuan Joule). Jika gaya searah gerak (θ = 0°), W = F·s.",
+        "Teorema usaha–energi: W_total = ΔEK = ½·m·(vₜ² − v₀²).",
+        "Daya: P = W / t (satuan Watt = J/s).",
+        "Efisiensi: η = (E_keluaran / E_masukan) × 100%."
+      ],
+      "formula": {
+        "expr": "W = F·s·cos θ  |  P = W / t  |  η = (P_out / P_in) × 100%",
+        "note": "Koreksi buku cetak: dimensi usaha adalah [M][L]²[T]⁻²."
+      }
+    },
+    {
+      "heading": "3.3 Momentum & Impuls",
+      "summary": "Momentum mengukur kecenderungan gerak benda bermassa, sedangkan impuls adalah hasil kali gaya dan selang waktu kontak.",
+      "bullets": [
+        "Momentum linear: p = m·v (satuan kg·m/s, besaran vektor).",
+        "Impuls: I = F·Δt (satuan N·s).",
+        "Teorema impuls–momentum: I = Δp = m·(vₜ − v₀)."
+      ],
+      "formula": {
+        "expr": "p = m·v  |  I = F·Δt = Δp",
+        "note": "Perhatikan tanda arah (+) atau (−) pada kecepatan benda."
+      }
+    },
+    {
+      "heading": "3.4 Tumbukan & Kekekalan Momentum",
+      "summary": "Pada sistem terisolasi, total momentum sebelum tumbukan sama dengan total momentum sesudah tumbukan.",
+      "bullets": [
+        "Hukum Kekekalan Momentum: m₁v₁ + m₂v₂ = m₁v₁' + m₂v₂'.",
+        "Koefisien restitusi: e = −(v₁' − v₂') / (v₁ − v₂).",
+        "Lenting sempurna (e = 1): momentum dan energi kinetik kekal.",
+        "Lenting sebagian (0 < e < 1): momentum kekal, sebagian EK berubah menjadi bunyi/kalor.",
+        "Tidak lenting sama sekali (e = 0): setelah bertumbukan kedua benda menyatu (v₁' = v₂' = v')."
+      ],
+      "formula": {
+        "expr": "m₁v₁ + m₂v₂ = m₁v₁' + m₂v₂'  |  e = −(v₁' − v₂') / (v₁ − v₂)",
+        "note": "Untuk e = 0 berlaku v' = (m₁v₁ + m₂v₂) / (m₁ + m₂)."
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Kekekalan Energi Mekanik Benda Jatuh",
+      "problem": "Benda bermassa 2 kg dilepas tanpa kecepatan awal dari ketinggian 5 m di atas tanah (g = 10 m/s², tanpa gesekan udara). Hitung energi mekanik dan kecepatan saat menyentuh tanah.",
+      "given": [
+        "m = 2 kg",
+        "h₁ = 5 m, v₁ = 0",
+        "h₂ = 0 m, g = 10 m/s²"
+      ],
+      "steps": [
+        "EM = EP₁ + EK₁ = (2 × 10 × 5) + 0 = 100 J",
+        "Di tanah: EK₂ = EM = 100 J → ½ × 2 × v₂² = 100",
+        "v₂² = 100 → v₂ = 10 m/s"
+      ],
+      "answer": "EM = 100 J dan v = 10 m/s"
+    },
+    {
+      "title": "Usaha dan Daya",
+      "problem": "Sebuah kotak digeser sejauh 5 m oleh gaya konstan 40 N searah perpindahan selama 4 sekon. Hitung usaha dan daya yang dilakukan.",
+      "given": [
+        "F = 40 N",
+        "s = 5 m",
+        "t = 4 s"
+      ],
+      "steps": [
+        "W = F · s = 40 × 5 = 200 J",
+        "P = W / t = 200 / 4 = 50 W"
+      ],
+      "answer": "W = 200 J dan P = 50 W"
+    },
+    {
+      "title": "Tumbukan Tidak Lenting Sama Sekali",
+      "problem": "Benda A bermassa 2 kg bergerak 6 m/s ke kanan menumbuk benda B bermassa 4 kg yang diam. Jika setelah tumbukan keduanya menempel menyatu, hitung kecepatan gabungan mereka.",
+      "given": [
+        "m₁ = 2 kg, v₁ = 6 m/s",
+        "m₂ = 4 kg, v₂ = 0 m/s"
+      ],
+      "steps": [
+        "m₁v₁ + m₂v₂ = (m₁ + m₂) v'",
+        "(2 × 6) + (4 × 0) = (2 + 4) v'",
+        "12 = 6 v' → v' = 2 m/s"
+      ],
+      "answer": "v' = 2 m/s ke kanan"
+    }
+  ],
+  "slideDeck": [
+    {
+      "title": "Slide 1 — Keseimbangan Energi & Momentum",
+      "points": [
+        "QS. Ar-Rahman [55]: 7–8 menegaskan prinsip keseimbangan alam.",
+        "Empat pilar bab: Kekekalan Energi, Usaha & Daya, Momentum & Impuls, dan Tumbukan."
+      ]
+    },
+    {
+      "title": "Slide 2 — Kekekalan Energi Mekanik",
+      "points": [
+        "EM = EP + EK selalu konstan pada sistem tanpa gaya gesek.",
+        "Gunakan g = 10 m/s² dan dimensi energi [M][L]²[T]⁻²."
+      ]
+    },
+    {
+      "title": "Slide 3 — Usaha, Daya & Efisiensi",
+      "points": [
+        "W = F·s·cos θ (Joule) dan P = W / t (Watt).",
+        "Efisiensi η = (energi berguna / energi masuk) × 100%."
+      ]
+    },
+    {
+      "title": "Slide 4 — Momentum, Impuls & Jenis Tumbukan",
+      "points": [
+        "p = m·v dan I = F·Δt = Δp.",
+        "Momentum kekal pada ketiga jenis tumbukan (e = 1, 0 < e < 1, e = 0)."
+      ]
+    }
+  ],
+  "media": {
+    "videoPath": "",
+    "videoUrl": "",
+    "ebookUrl": "",
+    "pptxPath": "",
+    "deckPdfPath": "",
+    "pdfPath": ""
+  },
+  "quiz": [
+    {
+      "id": "km-q1",
+      "type": "single",
+      "difficulty": "mudah",
+      "question": "Dimensi yang benar untuk besaran usaha (W) dan energi mekanik (EM) adalah...",
+      "options": [
+        "[M][L][T]⁻²",
+        "[M][L]²[T]⁻²",
+        "[M][L]²[T]⁻³",
+        "[M][L]⁻¹[T]⁻²"
+      ],
+      "answerIndex": 1,
+      "explanation": "Usaha = gaya × perpindahan = [M][L][T]⁻² × [L] = [M][L]²[T]⁻²."
+    },
+    {
+      "id": "km-q2",
+      "type": "single",
+      "difficulty": "mudah",
+      "question": "Sebuah bola bermassa 1 kg jatuh bebas dari ketinggian 5 m (g = 10 m/s²). Energi kinetiknya tepat sebelum menyentuh tanah (abaikan gesekan udara) adalah...",
+      "options": [
+        "5 J",
+        "10 J",
+        "50 J",
+        "100 J"
+      ],
+      "answerIndex": 2,
+      "explanation": "EK di tanah = EP di puncak = m·g·h = 1 × 10 × 5 = 50 J."
+    },
+    {
+      "id": "km-q3",
+      "type": "single",
+      "difficulty": "sedang",
+      "question": "Gaya konstan 60 N menggeser sebuah meja sejauh 4 m searah gaya dalam waktu 8 sekon. Daya yang dihasilkan adalah...",
+      "options": [
+        "30 W",
+        "60 W",
+        "120 W",
+        "240 W"
+      ],
+      "answerIndex": 0,
+      "explanation": "W = 60 × 4 = 240 J, sehingga P = W / t = 240 / 8 = 30 W."
+    },
+    {
+      "id": "km-q4",
+      "type": "single",
+      "difficulty": "sedang",
+      "question": "Dua troli bermassa sama 2 kg saling mendekat. Troli A bergerak 4 m/s ke kanan dan troli B diam. Jika setelah tumbukan keduanya menempel menyatu, kecepatan gabungannya adalah...",
+      "options": [
+        "1 m/s",
+        "2 m/s",
+        "4 m/s",
+        "8 m/s"
+      ],
+      "answerIndex": 1,
+      "explanation": "(2 × 4) + (2 × 0) = (2 + 2) v' → 8 = 4 v' → v' = 2 m/s ke kanan."
+    },
+    {
+      "id": "km-q5",
+      "type": "complex",
+      "difficulty": "sedang",
+      "question": "Pilih SEMUA pernyataan yang BENAR mengenai impuls, momentum, dan tumbukan:",
+      "options": [
+        "Helm berbusa dan airbag memperpanjang selang waktu benturan Δt sehingga memperkecil gaya rata-rata F.",
+        "Hukum kekekalan momentum berlaku pada sistem terisolasi untuk tumbukan lenting sempurna, sebagian, maupun tidak lenting sama sekali.",
+        "Pada tumbukan tidak lenting sama sekali (e = 0), energi kinetik total selalu kekal.",
+        "Nilai koefisien restitusi tumbukan lenting sempurna adalah e = 1."
+      ],
+      "answerIndices": [0, 1, 3],
+      "explanation": "Pada tumbukan tidak lenting sama sekali, momentum tetap kekal tetapi sebagian besar energi kinetik berubah menjadi bentuk energi lain (kalor, bunyi, deformasi)."
+    },
+    {
+      "id": "km-q6",
+      "type": "matching",
+      "difficulty": "mudah",
+      "question": "Pasangkan besaran di kolom kiri dengan rumusnya yang tepat di kolom kanan:",
+      "pairs": [
+        { "left": "Energi potensial gravitasi", "right": "EP = m · g · h" },
+        { "left": "Energi kinetik", "right": "EK = ½ · m · v²" },
+        { "left": "Momentum linear", "right": "p = m · v" },
+        { "left": "Impuls", "right": "I = F · Δt" }
+      ],
+      "rightOptions": [
+        "I = F · Δt",
+        "EK = ½ · m · v²",
+        "EP = m · g · h",
+        "p = m · v"
+      ],
+      "explanation": "Keempat besaran ini merupakan pondasi analisis kekekalan energi dan momentum."
+    },
+    {
+      "id": "km-q7",
+      "type": "essay",
+      "difficulty": "sedang",
+      "question": "Sebuah benda bermassa 2 kg bergerak dengan kecepatan awal 3 m/s, lalu mengalami gaya konstan selama 2 sekon hingga kecepatannya menjadi 9 m/s searah. Hitung impuls dan gaya rata-rata yang bekerja pada benda!",
+      "rubric": "Skor penuh (4 poin): (1) I = Δp = m(vₜ − v₀) = 2(9 − 3) = 12 N·s; (2) F = I / Δt = 12 / 2 = 6 N.",
+      "explanation": "Impuls sebesar 12 N·s selama 2 sekon setara dengan gaya rata-rata 6 N."
+    },
+    {
+      "id": "km-q8",
+      "type": "essay",
+      "difficulty": "hots",
+      "question": "Jelaskan dengan konsep kekekalan energi mekanik mengapa bola basket yang dijatuhkan dari ketinggian 2 meter tidak pernah memantul kembali mencapai 2 meter (anggap energi pantulan tersisa 75%). Ke mana perginya 25% energi tersebut?",
+      "rubric": "Skor penuh (4 poin): (1) Tinggi pantulan = 75% × 2 m = 1,5 m; (2) Energi tidak musnah (kekal), melainkan 25% berubah menjadi bunyi pantulan, kalor (panas), dan energi deformasi sementara bola/lantai.",
+      "explanation": "Energi total alam semesta selalu kekal; perubahan bentuk membuat energi mekanik berguna tampak berkurang."
+    }
+  ],
+  "actionTitle": "Analisis Keseimbangan Energi & Keselamatan",
+  "actionPrompt": "Identifikasi satu benda atau alat di sekitar sekolah yang memanfaatkan konsep kekekalan energi atau pengurangan gaya impuls (misalnya matras olahraga, helm, atau tangga). Tuliskan analisis singkatnya di kolom refleksi.",
+  "reflectionPrompts": [
+    "Apa perbedaan utama antara kekekalan energi mekanik dan kekekalan momentum?",
+    "Bagaimana konsep impuls membantu merancang alat pelindung yang lebih aman?"
+  ]
+}

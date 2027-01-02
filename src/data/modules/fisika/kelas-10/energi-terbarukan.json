@@ -5,6 +5,7 @@
   "semester": 1,
   "order": 2,
   "status": "published",
+  "legacyHiddenFromCatalog": true,
   "coverImage": "/media/fisika/kelas-10/bab-2-energi.webp",
   "title": "Energi Terbarukan",
   "subtitle": "Usaha, daya, energi kinetik dan potensial, kekekalan energi mekanik, efisiensi, serta potensi sumber energi ramah lingkungan di Indonesia.",

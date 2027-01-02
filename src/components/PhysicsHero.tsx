@@ -29,18 +29,23 @@ interface PhysicsHeroProps {
 const DEFAULT_CHAPTERS: HeroChapterChip[] = [
   {
     orderLabel: "01",
-    title: "Pengukuran dalam Kerja Ilmiah",
+    title: "Pengukuran",
     href: "/modul/fisika/kelas-10/pengukuran",
   },
   {
     orderLabel: "02",
-    title: "Energi Terbarukan",
-    href: "/modul/fisika/kelas-10/energi-terbarukan",
+    title: "Gerak & Gaya",
+    href: "/modul/fisika/kelas-10/gerak-dan-gaya",
   },
   {
     orderLabel: "03",
-    title: "Pemanasan Global",
-    href: "/modul/fisika/kelas-10/pemanasan-global",
+    title: "Energi & Momentum",
+    href: "/modul/fisika/kelas-10/kekekalan-mekanika",
+  },
+  {
+    orderLabel: "04",
+    title: "Energi & Iklim",
+    href: "/modul/fisika/kelas-10/energi-dan-iklim",
   },
 ];
 
@@ -53,7 +58,7 @@ const LEARNING_STAGES = [
 
 export default function PhysicsHero({
   backgroundImage = "/media/fisika/kelas-10/hero-fisika-x.webp",
-  eyebrow = "FASE E · SEMESTER GANJIL · SMA MUHAMMADIYAH 18 JAKARTA",
+  eyebrow = "FASE E · KURIKULUM MERDEKA · SMA MUHAMMADIYAH 18 JAKARTA",
   title = "Fisika Kelas X",
   subtitle = "Sains, Energi & Masa Depan Bumi",
   chapters = DEFAULT_CHAPTERS,
@@ -117,14 +122,14 @@ export default function PhysicsHero({
             </div>
           </div>
 
-          {/* Spotlight 3 Bab Interaktif */}
+          {/* Spotlight 4 Bab Interaktif */}
           {chapters.length > 0 ? (
             <div className="flex flex-wrap gap-2" aria-label="Daftar bab utama">
               {chapters.map((chapter) => (
                 <Link
                   key={chapter.href}
                   href={chapter.href}
-                  className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white transition max-w-full"
+                  className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 rounded-xl px-3 py-2 text-xs sm:text-sm text-white transition max-w-full"
                 >
                   <span className="font-bold text-[#E6B85C] shrink-0">
                     {chapter.orderLabel}

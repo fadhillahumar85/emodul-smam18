@@ -10,7 +10,9 @@ import {
 } from "@/components/PortalIcons";
 import { formatNumberID } from "@/lib/format";
 import {
+  CORE_STAGE_TABS,
   clearSubjectProgress,
+  countCoreStagesCompleted,
   readChapterProgress,
   subscribeChapterProgress,
 } from "@/lib/safeStorage";
@@ -86,9 +88,9 @@ function computeSummary(
       chapter.grade,
       chapter.id
     );
-    const uniqueTabs = Array.from(new Set(progress.visitedTabs));
+    const completedStages = countCoreStagesCompleted(progress.visitedTabs);
     const hasStarted =
-      uniqueTabs.length > 1 ||
+      completedStages > 0 ||
       progress.hypothesis.trim().length > 0 ||
       progress.commitment.trim().length > 0 ||
       progress.bestQuizScore !== null ||
@@ -98,7 +100,7 @@ function computeSummary(
       startedCount += 1;
       const pct = Math.min(
         100,
-        Math.round((Math.max(1, uniqueTabs.length) / totalTabsPerChapter) * 100)
+        Math.round((completedStages / totalTabsPerChapter) * 100)
       );
       totalPercentSum += pct;
       if (pct >= 100) {
@@ -147,7 +149,7 @@ export default function DashboardProgressPanel({
   subjectSlug,
   grade,
   heading = "Aktivitas Belajar Terakhir",
-  totalTabsPerChapter = 5,
+  totalTabsPerChapter = CORE_STAGE_TABS.length,
   variant = "full",
 }: DashboardProgressPanelProps) {
   const [summary, setSummary] = useState<ProgressSummary | null>(null);

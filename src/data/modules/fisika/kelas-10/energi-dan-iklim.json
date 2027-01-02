@@ -1,0 +1,373 @@
+{
+  "id": "energi-dan-iklim",
+  "subjectSlug": "fisika",
+  "grade": "kelas-10",
+  "semester": 2,
+  "order": 4,
+  "status": "published",
+  "coverImage": "/media/fisika/kelas-10/bab-3-iklim.webp",
+  "title": "Energi Terbarukan & Perubahan Iklim",
+  "subtitle": "Konversi dan efisiensi energi, potensi energi bersih Indonesia (SDG 7), mekanisme efek rumah kaca (inframerah 5–50 μm), serta aksi mitigasi iklim.",
+  "teacherSlugs": [
+    "fadhillah-umar"
+  ],
+  "ayat": {
+    "ref": "QS. Al-Jatsiyah [45]: 13 & QS. Ar-Rum [30]: 41",
+    "translation": "Dan Dia menundukkan apa yang ada di langit dan apa yang ada di bumi untukmu semuanya (sebagai rahmat) dari-Nya... Telah tampak kerusakan di darat dan di laut disebabkan karena perbuatan tangan manusia, agar mereka kembali (ke jalan yang benar).",
+    "reflection": "Matahari, angin, air, dan panas bumi adalah rahmat energi bersih. Pemanfaatan energi yang boros dan tak terkendali memicu pemanasan global sehingga kita dituntut beralih ke energi efisien dan ramah lingkungan."
+  },
+  "objectives": [
+    {
+      "code": "TP 4.1",
+      "text": "Mengklasifikasikan bentuk energi, proses konversi energi, efisiensi (η), dan satuan kWh dengan perhitungan bilangan bulat yang logis.",
+      "status": "cp-046-2025"
+    },
+    {
+      "code": "TP 4.2",
+      "text": "Mengevaluasi potensi sumber energi terbarukan dan tak terbarukan di Indonesia dalam kerangka SDG 7 (Energi Bersih dan Terjangkau).",
+      "status": "cp-046-2025"
+    },
+    {
+      "code": "TP 4.3",
+      "text": "Mengidentifikasi fakta perubahan lingkungan dan iklim global maupun nasional (suhu laut, es kutub, El Niño/La Niña, serta bencana hidrometeorologi).",
+      "status": "cp-046-2025"
+    },
+    {
+      "code": "TP 4.4",
+      "text": "Menganalisis mekanisme efek rumah kaca (radiasi gelombang pendek vs inframerah 5–50 μm), albedo, serta peran Freon 22 (CHClF₂) terhadap ozon dan iklim.",
+      "status": "cp-046-2025"
+    },
+    {
+      "code": "TP 4.5",
+      "text": "Merancang audit energi listrik sederhana dan kampanye mitigasi perubahan iklim berbasis data ilmiah yang valid.",
+      "status": "cp-046-2025"
+    }
+  ],
+  "misconceptions": [
+    {
+      "myth": "Radiasi inframerah yang diserap gas rumah kaca memiliki panjang gelombang 5–50 nm.",
+      "fact": "Salah cetak buku referensi! Panjang gelombang radiasi inframerah Bumi berada pada kisaran 5–50 μm (mikrometer), bukan nanometer (nm). Rentang nm termasuk sinar ultraviolet/X."
+    },
+    {
+      "myth": "Efek rumah kaca disebabkan oleh banyaknya kaca pada gedung pencakar langit di kota besar.",
+      "fact": "Istilah 'rumah kaca' adalah analogi. Penyebab utamanya adalah gas rumah kaca di atmosfer (H₂O, CO₂, CH₄, N₂O, serta senyawa pendingin seperti Freon 22 / CHClF₂) yang menyerap lalu memancarkan balik inframerah."
+    },
+    {
+      "myth": "Semua efek rumah kaca merugikan sehingga harus dihilangkan seluruhnya.",
+      "fact": "Efek rumah kaca alami justru menjaga suhu rata-rata Bumi di sekitar 14 °C. Tanpanya, Bumi membeku di sekitar −18,6 °C. Masalah muncul akibat peningkatan gas rumah kaca berlebih dari aktivitas manusia."
+    },
+    {
+      "myth": "Cuaca panas hari ini adalah bukti tunggal terjadinya perubahan iklim.",
+      "fact": "Cuaca bersifat sesaat/harian, sedangkan iklim adalah rata-rata pola cuaca jangka panjang (umumnya ≥ 30 tahun). Perubahan iklim dinilai dari tren data panjang."
+    }
+  ],
+  "phenomena": [
+    {
+      "id": "kincir-dan-surya",
+      "label": "Kasus A · Transisi Energi Bersih",
+      "title": "Kincir Air Tradisional & Panel Surya Sekolah",
+      "summary": "Dari kincir air bambu di tepi sungai hingga panel surya atap sekolah, sumber energi terbarukan mengubah gerak air dan cahaya matahari menjadi energi listrik tanpa menghasilkan emisi CO₂ langsung saat beroperasi.",
+      "promptQuestion": "Rangkaian perubahan bentuk energi apa yang terjadi pada pembangkit listrik tenaga air dan panel surya, serta mengapa efisiensi konversi tetap penting diperhatikan?",
+      "characterNote": "Kreativitas memanfaatkan energi alam harus disertai tanggung jawab menjaga kelestariannya."
+    },
+    {
+      "id": "malam-pengap-albedo",
+      "label": "Kasus B · Efek Rumah Kaca & Albedo",
+      "title": "Kabin Mobil Terik & Kota Beraspal Gelap",
+      "summary": "Kabin mobil tertutup di bawah matahari terasa sangat panas karena cahaya tampak menembus kaca namun panas inframerah tertahan di dalam. Di skala kota, permukaan aspal gelap memiliki albedo rendah sehingga menyerap lebih banyak energi surya.",
+      "promptQuestion": "Apa kesamaan fisik antara kaca mobil tertutup dengan lapisan gas rumah kaca di atmosfer Bumi?",
+      "characterNote": "Menambah ruang hijau dan mengurangi pemborosan listrik adalah aksi nyata menyejukkan lingkungan."
+    },
+    {
+      "id": "iklim-pesisir",
+      "label": "Kasus C · Dampak Iklim Global",
+      "title": "Laut Menghangat, Pemuaian Termal & Bencana Hidrometeorologi",
+      "summary": "Peningkatan suhu global memicu mencairnya es kutub, pemuaian termal air laut, pemutihan terumbu karang, serta meningkatnya kejadian banjir dan kekeringan ekstrem di berbagai wilayah kepulauan Indonesia.",
+      "promptQuestion": "Mengapa perubahan suhu rata-rata Bumi yang tampak kecil dapat berdampak luas bagi pesisir dan kehidupan sehari-hari?",
+      "characterNote": "Menjaga bumi adalah bentuk kepatuhan terhadap perintah tidak merusak keseimbangan alam."
+    }
+  ],
+  "labConfig": {
+    "type": "greenhouse",
+    "title": "Virtual Lab: Neraca Energi Bumi, Efek Rumah Kaca & Albedo",
+    "instructions": [
+      "Klik preset 'Tanpa GRK', amati aliran energi gelombang pendek vs inframerah (5–50 μm), lalu klik '+ Catat Data'.",
+      "Bandingkan dengan preset 'Pra-Industri 1850' (CO₂ = 280 ppm, Albedo = 30%) dan 'Saat Ini' (CO₂ = 420 ppm, Albedo = 30%).",
+      "Ubah CO₂ ke 600 ppm pada albedo 30%, lalu turunkan albedo ke 25% untuk melihat efek umpan balik mencairnya es kutub.",
+      "Klik 'Salin Tabel (TSV)' untuk melampirkan data pengamatan jujur ke laporan audit energi."
+    ],
+    "analysisQuestions": [
+      {
+        "q": "Mengapa tanpa gas rumah kaca alami suhu rata-rata Bumi turun di bawah 0 °C?",
+        "hint": "Tanpa GRK, radiasi inframerah (5–50 μm) langsung lolos ke luar angkasa sehingga suhu turun ke sekitar −18,6 °C."
+      },
+      {
+        "q": "Apa yang terjadi pada energi surya yang diserap Bumi saat albedo turun dari 30% ke 25% (radiasi masuk 340 W/m²)?",
+        "hint": "Hitung 70% × 340 = 238 W/m² dibanding 75% × 340 = 255 W/m² (+17 W/m²)."
+      },
+      {
+        "q": "Bagaimana transisi ke energi terbarukan dan efisiensi listrik di sekolah membantu menahan kenaikan CO₂?",
+        "hint": "Berkurangnya pemakaian listrik berbasis fosil langsung menekan emisi CO₂."
+      }
+    ]
+  },
+  "conceptSections": [
+    {
+      "heading": "4.1 Konversi, Efisiensi Energi & Satuan kWh",
+      "summary": "Energi tidak dapat diciptakan atau dimusnahkan, hanya diubah dari satu bentuk ke bentuk lain. Semakin tinggi efisiensi, semakin sedikit energi yang terbuang menjadi kalor atau bunyi.",
+      "bullets": [
+        "1 kWh = 1.000 W × 3.600 s = 3,6 × 10⁶ J.",
+        "Efisiensi: η = (energi keluaran berguna / energi masukan) × 100%.",
+        "Dimensi seluruh bentuk energi dan usaha adalah [M][L]²[T]⁻²."
+      ],
+      "formula": {
+        "expr": "E (kWh) = P (kW) × t (jam)  |  η = (E_out / E_in) × 100%",
+        "note": "Contoh: 10 lampu 20 W (0,2 kW) menyala 5 jam/hari = 1 kWh/hari = 30 kWh/bulan."
+      }
+    },
+    {
+      "heading": "4.2 Energi Terbarukan & Potensi Indonesia (SDG 7)",
+      "summary": "Indonesia memiliki potensi energi bersih melimpah berupa panas bumi (PLTP), air (PLTA/mikrohidro), surya (PLTS), angin (PLTB), dan biomassa.",
+      "bullets": [
+        "Energi terbarukan: surya, air, angin, panas bumi, dan biomassa yang dapat pulih secara alami.",
+        "Energi tak terbarukan: batu bara, minyak bumi, dan gas alam yang terbatas dan menghasilkan emisi GRK tinggi.",
+        "Keterkaitan langsung dengan Tujuan Pembangunan Berkelanjutan (SDG 7): Energi Bersih dan Terjangkau."
+      ],
+      "diagramId": "skema-pltp"
+    },
+    {
+      "heading": "4.3 Fakta Perubahan Iklim & Data Indonesia",
+      "bullets": [
+        "Kenaikan suhu rata-rata jangka panjang, pemuaian termal air laut, pencairan es kutub, dan gangguan pola El Niño/La Niña.",
+        "Data latihan Buku Guru: suhu rata-rata normal RI 26,3 °C, lonjakan ekstrem 1997–1998 (+1,2 °C), dan rata-rata anomali 10 tahun 0,41 °C."
+      ],
+      "diagramId": "data-iklim-indonesia"
+    },
+    {
+      "heading": "4.4 Efek Rumah Kaca, Inframerah (5–50 μm) & Freon 22 (CHClF₂)",
+      "summary": "Gas rumah kaca transparan terhadap cahaya tampak (gelombang pendek), tetapi menyerap lalu memancarkan balik radiasi inframerah (gelombang panjang) yang dipancarkan Bumi.",
+      "bullets": [
+        "Koreksi wajib buku referensi: radiasi inframerah termal Bumi berada pada rentang panjang gelombang 5–50 μm (mikrometer), BUKAN 5–50 nm.",
+        "Koreksi rumus kimia zat pendingin: Freon 22 (HCFC-22) ditulis CHClF₂, berperan sebagai zat perusak ozon sekaligus gas rumah kaca yang kuat.",
+        "Ozon stratosfer (~35 km) menyaring radiasi UV berbahaya; ozon troposfer dekat permukaan bersifat polutan."
+      ],
+      "diagramId": "diagram-radiasi-irk"
+    },
+    {
+      "heading": "4.5 Neraca Energi & Umpan Balik Albedo",
+      "bullets": [
+        "Albedo adalah perbandingan radiasi surya yang dipantulkan kembali oleh permukaan Bumi (es/salju tinggi; laut gelap/aspal rendah).",
+        "Gunakan slider di bawah untuk membandingkan energi pantul dan serap dari radiasi rata-rata 340 W/m²."
+      ],
+      "diagramId": "albedo-balance-bar"
+    }
+  ],
+  "workedExamples": [
+    {
+      "title": "Efisiensi Konversi Energi Listrik",
+      "problem": "Sebuah pompa air listrik menyerap daya 200 W dan menghasilkan energi gerak air berguna sebesar 160 J tiap sekon. Berapa efisiensi pompa tersebut?",
+      "given": [
+        "P_in = 200 W",
+        "P_out = 160 W"
+      ],
+      "steps": [
+        "η = (P_out / P_in) × 100%",
+        "η = (160 / 200) × 100% = 80%"
+      ],
+      "answer": "η = 80% (20% berubah menjadi kalor/bunyi)"
+    },
+    {
+      "title": "Perubahan Albedo dan Energi Terserap",
+      "problem": "Radiasi matahari rata-rata 340 W/m². Bandingkan energi yang diserap Bumi saat albedo 30% dan saat turun ke 20%.",
+      "given": [
+        "I_masuk = 340 W/m²",
+        "Albedo awal = 30%, akhir = 20%"
+      ],
+      "steps": [
+        "Albedo 30%: pantul = 102 W/m² → serap = 340 − 102 = 238 W/m²",
+        "Albedo 20%: pantul = 68 W/m² → serap = 340 − 68 = 272 W/m²",
+        "Kenaikan serapan: 272 − 238 = +34 W/m²"
+      ],
+      "answer": "Energi terserap naik 34 W/m²"
+    },
+    {
+      "title": "Audit Energi & Emisi Lampu Kelas",
+      "problem": "Sebanyak 10 lampu LED 20 W dimatikan 5 jam/hari saat kelas cukup terang. Hitung penghematan listrik dan emisi CO₂ selama 30 hari (1 kWh ≈ 0,8 kg CO₂, tarif Rp1.500/kWh).",
+      "given": [
+        "P = 10 × 20 W = 200 W = 0,2 kW",
+        "t = 5 jam/hari × 30 hari = 150 jam"
+      ],
+      "steps": [
+        "E = 0,2 kW × 150 jam = 30 kWh/bulan",
+        "Emisi dicegah = 30 × 0,8 = 24 kg CO₂",
+        "Biaya dihemat = 30 × Rp1.500 = Rp45.000"
+      ],
+      "answer": "30 kWh, 24 kg CO₂, dan Rp45.000/bulan"
+    }
+  ],
+  "slideDeck": [
+    {
+      "title": "Slide 1 — Energi Bersih & Keseimbangan Iklim",
+      "points": [
+        "Integrasi QS. Al-Jatsiyah [45]: 13 (energi bersih) & QS. Ar-Rum [30]: 41 (menjaga bumi).",
+        "Transisi energi terbarukan dan efisiensi mengurangi laju pemanasan global."
+      ]
+    },
+    {
+      "title": "Slide 2 — Energi Terbarukan & Efisiensi",
+      "points": [
+        "Sumber bersih: surya, air, angin, panas bumi (PLTP), biomassa.",
+        "Hitung hemat energi: E (kWh) = P (kW) × t (jam); η = (E_out / E_in) × 100%."
+      ]
+    },
+    {
+      "title": "Slide 3 — Mekanisme Efek Rumah Kaca (Koreksi Buku)",
+      "points": [
+        "Gelombang pendek menembus atmosfer; inframerah Bumi (5–50 μm, bukan nm) diserap GRK.",
+        "Freon 22 (CHClF₂) berdampak pada ozon stratosfer dan efek rumah kaca."
+      ]
+    },
+    {
+      "title": "Slide 4 — Albedo & Aksi Mitigasi Sekolah",
+      "points": [
+        "Penurunan albedo dari 30% ke 20% menambah panas terserap sebesar +34 W/m².",
+        "Audit listrik ruang kelas dan penghijauan menjadi solusi nyata berbasis data."
+      ]
+    }
+  ],
+  "media": {
+    "videoPath": "",
+    "videoUrl": "",
+    "ebookUrl": "",
+    "pptxPath": "",
+    "deckPdfPath": "",
+    "pdfPath": ""
+  },
+  "quiz": [
+    {
+      "id": "ei-q1",
+      "type": "single",
+      "difficulty": "mudah",
+      "question": "Rentang panjang gelombang radiasi inframerah dari permukaan Bumi yang diserap oleh gas rumah kaca (koreksi salah cetak buku referensi) adalah...",
+      "options": [
+        "5–50 nm",
+        "5–50 μm",
+        "5–50 mm",
+        "5–50 m"
+      ],
+      "answerIndex": 1,
+      "explanation": "Radiasi inframerah termal Bumi berada pada kisaran 5–50 μm (mikrometer), bukan nanometer (nm)."
+    },
+    {
+      "id": "ei-q2",
+      "type": "single",
+      "difficulty": "mudah",
+      "question": "Rumus kimia yang tepat untuk gas pendingin Freon 22 (HCFC-22) adalah...",
+      "options": [
+        "CH₄",
+        "CO₂",
+        "CHClF₂",
+        "O₃"
+      ],
+      "answerIndex": 2,
+      "explanation": "Freon 22 (klorodifluorometana / HCFC-22) memiliki rumus kimia CHClF₂."
+    },
+    {
+      "id": "ei-q3",
+      "type": "single",
+      "difficulty": "sedang",
+      "question": "Sebuah panel surya menerima energi cahaya 500 J dan menghasilkan energi listrik 100 J. Efisiensi konversi energi panel tersebut adalah...",
+      "options": [
+        "10%",
+        "20%",
+        "25%",
+        "50%"
+      ],
+      "answerIndex": 1,
+      "explanation": "η = (100 / 500) × 100% = 20%."
+    },
+    {
+      "id": "ei-q4",
+      "type": "single",
+      "difficulty": "sedang",
+      "question": "Pada radiasi matahari datang 340 W/m², jika albedo Bumi turun dari 30% menjadi 25%, maka energi yang diserap permukaan Bumi bertambah sebesar...",
+      "options": [
+        "17 W/m²",
+        "34 W/m²",
+        "51 W/m²",
+        "68 W/m²"
+      ],
+      "answerIndex": 0,
+      "explanation": "Albedo 30% menyerap 238 W/m²; albedo 25% menyerap 255 W/m². Selisihnya +17 W/m²."
+    },
+    {
+      "id": "ei-q5",
+      "type": "complex",
+      "difficulty": "sedang",
+      "question": "Pilih SEMUA pernyataan yang BENAR mengenai energi terbarukan dan perubahan iklim:",
+      "options": [
+        "Panas bumi (PLTP), air (PLTA), angin (PLTB), dan surya (PLTS) merupakan sumber energi terbarukan.",
+        "Efek rumah kaca alami membantu menjaga suhu Bumi sekitar 14 °C agar tetap layak huni.",
+        "Mencairnya es kutub menaikkan nilai albedo sehingga otomatis mendinginkan Bumi.",
+        "Mematikan 10 lampu 20 W selama 5 jam/hari dalam 30 hari menghemat 30 kWh energi listrik."
+      ],
+      "answerIndices": [0, 1, 3],
+      "explanation": "Mencairnya es justru menurunkan albedo sehingga panas terserap meningkat (umpan balik positif)."
+    },
+    {
+      "id": "ei-q6",
+      "type": "complex",
+      "difficulty": "hots",
+      "question": "Pilih SEMUA pernyataan yang TEPAT mengenai atmosfer, ozon, dan zat pendingin:",
+      "options": [
+        "Ozon stratosfer (~35 km) melindungi makhluk hidup dari radiasi UV berbahaya.",
+        "Ozon troposfer dekat permukaan Bumi bersifat sebagai polutan berbahaya.",
+        "Freon 22 (CHClF₂) hanya memengaruhi suhu ruangan tanpa berdampak ke atmosfer.",
+        "Panjang gelombang inframerah termal Bumi berada di kisaran 5–50 μm."
+      ],
+      "answerIndices": [0, 1, 3],
+      "explanation": "Freon 22 (CHClF₂) dapat merusak ozon sekaligus berfungsi sebagai gas rumah kaca."
+    },
+    {
+      "id": "ei-q7",
+      "type": "matching",
+      "difficulty": "mudah",
+      "question": "Cocokkan istilah di kolom kiri dengan maknanya di kolom kanan:",
+      "pairs": [
+        { "left": "Albedo", "right": "Perbandingan radiasi surya yang dipantulkan permukaan" },
+        { "left": "Efisiensi (η)", "right": "Persentase energi masukan yang menjadi energi berguna" },
+        { "left": "Freon 22 (CHClF₂)", "right": "Zat pendingin yang berdampak pada ozon dan efek rumah kaca" },
+        { "left": "Inframerah Bumi (5–50 μm)", "right": "Radiasi gelombang panjang yang diserap gas rumah kaca" }
+      ],
+      "rightOptions": [
+        "Radiasi gelombang panjang yang diserap gas rumah kaca",
+        "Persentase energi masukan yang menjadi energi berguna",
+        "Zat pendingin yang berdampak pada ozon dan efek rumah kaca",
+        "Perbandingan radiasi surya yang dipantulkan permukaan"
+      ],
+      "explanation": "Keterkaitan konversi energi dan neraca radiasi menjadi inti pembelajaran Bab 4."
+    },
+    {
+      "id": "ei-q8",
+      "type": "essay",
+      "difficulty": "sedang",
+      "question": "Sebuah kelas mematikan 5 kipas angin berdaya 60 W masing-masing selama 4 jam/hari pada hari aktif sekolah (25 hari/bulan). Hitung energi listrik (kWh), estimasi emisi CO₂ (0,8 kg/kWh), dan penghematan biaya (Rp1.500/kWh)!",
+      "rubric": "Skor penuh (4 poin): (1) P = 5 × 60 W = 300 W = 0,3 kW; (2) t = 4 × 25 = 100 jam → E = 0,3 × 100 = 30 kWh; (3) Emisi = 30 × 0,8 = 24 kg CO₂; (4) Biaya = 30 × Rp1.500 = Rp45.000.",
+      "explanation": "Audit sederhana ini menghasilkan angka penghematan nyata yang mudah dipantau kelas."
+    },
+    {
+      "id": "ei-q9",
+      "type": "essay",
+      "difficulty": "hots",
+      "question": "Kaitkan QS. Al-Jatsiyah [45]: 13 dan QS. Ar-Rum [30]: 41 dengan satu gagasan proyek energi bersih atau efisiensi listrik yang dapat dijalankan di SMA Muhammadiyah 18 Jakarta!",
+      "rubric": "Skor penuh (4 poin): (1) Menautkan syukur atas energi terbarukan & tanggung jawab tidak merusak alam; (2) Merumuskan aksi konkret terukur; (3) Menyebutkan indikator keberhasilan (kWh/emisi/biaya); (4) Menyertakan sumber referensi valid.",
+      "explanation": "Sains yang dipadukan dengan nilai ISMUBA melahirkan kepedulian lingkungan yang terukur."
+    }
+  ],
+  "actionTitle": "Audit Energi & Proyek Mitigasi Iklim Sekolah",
+  "actionPrompt": "Gunakan kalkulator audit energi listrik di bawah untuk menghitung potensi penghematan kWh, emisi CO₂, dan biaya listrik di rumah atau ruang kelasmu.",
+  "reflectionPrompts": [
+    "Kebiasaan hemat energi mana yang paling mudah kamu mulai minggu ini?",
+    "Bagaimana cara mengampanyekan pengurangan emisi dengan data yang jujur dan mudah dipahami?"
+  ]
+}

@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import {
+  CORE_STAGE_TABS,
+  countCoreStagesCompleted,
   readChapterProgress,
   subscribeChapterProgress,
 } from "@/lib/safeStorage";
@@ -27,9 +29,9 @@ function readBadgeState(
   totalTabs: number
 ): BadgeState {
   const progress = readChapterProgress(subjectSlug, grade, chapterId);
-  const uniqueTabs = Array.from(new Set(progress.visitedTabs));
+  const completedStages = countCoreStagesCompleted(progress.visitedTabs);
   const started =
-    uniqueTabs.length > 1 ||
+    completedStages > 0 ||
     progress.hypothesis.trim().length > 0 ||
     progress.commitment.trim().length > 0 ||
     progress.bestQuizScore !== null ||
@@ -40,10 +42,7 @@ function readBadgeState(
   }
 
   return {
-    percent: Math.min(
-      100,
-      Math.round((Math.max(1, uniqueTabs.length) / totalTabs) * 100)
-    ),
+    percent: Math.min(100, Math.round((completedStages / totalTabs) * 100)),
     bestScore: progress.bestQuizScore,
     started: true,
   };
@@ -53,7 +52,7 @@ export default function ModuleProgressBadge({
   subjectSlug,
   grade,
   chapterId,
-  totalTabs = 5,
+  totalTabs = CORE_STAGE_TABS.length,
   variant = "badge",
 }: ModuleProgressBadgeProps) {
   const [state, setState] = useState<BadgeState>({

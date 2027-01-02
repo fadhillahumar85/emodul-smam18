@@ -20,6 +20,8 @@ export interface MediaAsset {
 
 export interface SelfHostedMediaConfig {
   videoPath?: string;
+  videoUrl?: string;
+  ebookUrl?: string;
   pptxPath?: string;
   deckPdfPath?: string;
   pdfPath?: string;
@@ -164,6 +166,16 @@ export interface QuizQuestion {
   difficulty?: "mudah" | "sedang" | "hots";
 }
 
+export type ObjectiveStatus = "cp-046-2025" | "pengayaan-fase-f";
+
+export interface ObjectiveObject {
+  code?: string;
+  text: string;
+  status?: ObjectiveStatus;
+}
+
+export type ObjectiveItem = string | ObjectiveObject;
+
 export interface ModuleData {
   id: string;
   subjectSlug: string;
@@ -171,13 +183,14 @@ export interface ModuleData {
   semester: 1 | 2;
   order: number;
   status: "published" | "draft";
+  legacyHiddenFromCatalog?: boolean;
   title: string;
   subtitle: string;
   coverImage?: string;
   teacherSlugs: string[];
   referencePdf?: MediaAsset;
   ayat: ModuleAyat;
-  objectives: string[];
+  objectives: ObjectiveItem[];
   misconceptions: MisconceptionItem[];
   phenomena: PhenomenonItem[];
   labConfig: LabConfig;

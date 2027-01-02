@@ -17,12 +17,31 @@
     "reflection": "Keteraturan ukuran di alam semesta menuntut manusia untuk jujur, teliti, dan amanah saat membaca serta melaporkan hasil pengukuran."
   },
   "objectives": [
-    "Mengklasifikasikan macam-macam alat ukur berdasarkan besaran pokok dan besaran turunan yang diukur.",
-    "Memilih dan membaca alat ukur panjang presisi (jangka sorong 0,01 cm dan mikrometer sekrup 0,01 mm) beserta nilai ketidakpastiannya.",
-    "Mengolah data hasil pengukuran sesuai aturan angka penting.",
-    "Menuliskan nilai hasil pengukuran atau konversi satuan besar/kecil dengan notasi ilmiah.",
-    "Menentukan rata-rata, ketidakpastian mutlak, dan ketidakpastian relatif pada pengukuran berulang (N ≥ 5).",
-    "Merancang penyelidikan sederhana untuk menentukan jenis material suatu benda berdasarkan massa jenisnya."
+    {
+      "code": "TP 1.1",
+      "text": "Mengklasifikasikan alat ukur berdasarkan besaran pokok dan besaran turunan beserta satuan SI (panjang l, massa kg, suhu [Θ], dan intensitas cahaya cd).",
+      "status": "cp-046-2025"
+    },
+    {
+      "code": "TP 1.2",
+      "text": "Memilih dan membaca alat ukur panjang presisi (jangka sorong standar 0,01 cm dan mikrometer sekrup 0,01 mm) beserta nilai ketidakpastiannya.",
+      "status": "cp-046-2025"
+    },
+    {
+      "code": "TP 1.3",
+      "text": "Mengolah data hasil pengukuran sesuai aturan angka penting, notasi ilmiah, serta pembuktian dimensi besaran turunan ([M][L]²[T]⁻²).",
+      "status": "cp-046-2025"
+    },
+    {
+      "code": "TP 1.4",
+      "text": "Menentukan rata-rata, ketidakpastian mutlak, dan ketidakpastian relatif pada pengukuran berulang (N ≥ 5) secara jujur.",
+      "status": "cp-046-2025"
+    },
+    {
+      "code": "TP 1.5",
+      "text": "Merancang penyelidikan sederhana untuk mengidentifikasi jenis material benda berdasarkan massa jenisnya (ρ = m / V).",
+      "status": "cp-046-2025"
+    }
   ],
   "misconceptions": [
     {
@@ -240,6 +259,8 @@
   ],
   "media": {
     "videoPath": "",
+    "videoUrl": "",
+    "ebookUrl": "",
     "pptxPath": "",
     "deckPdfPath": "",
     "pdfPath": ""
