@@ -143,11 +143,11 @@ export default function PhysicsHero({
           </p>
 
           {/* Kutipan ISMUBA Payung Semester Ganjil */}
-          <blockquote className="border-l-2 border-[#D4A33A] bg-[#061830]/45 backdrop-blur-sm rounded-r-xl px-4 py-2.5 max-w-xl">
-            <p className="text-xs sm:text-sm italic text-slate-100 leading-relaxed">
+          <blockquote className="border-l-2 border-[#D4A33A]/85 pl-3.5 py-0.5 max-w-xl">
+            <p className="text-xs sm:text-sm italic text-slate-100 leading-relaxed drop-shadow-[0_1px_10px_rgba(6,24,48,0.9)]">
               &ldquo;{quoteText}&rdquo;
             </p>
-            <footer className="text-[11px] font-semibold text-[#E6B85C] mt-1 leading-snug">
+            <footer className="text-[11px] font-semibold text-[#E6B85C] mt-1 leading-snug drop-shadow-[0_1px_10px_rgba(6,24,48,0.9)]">
               {quoteSource}
             </footer>
           </blockquote>
