@@ -7,7 +7,7 @@ import {
 import DashboardProgressPanel, {
   type ProgressChapterItem,
 } from "@/components/DashboardProgressPanel";
-import PhysicsHero from "@/components/PhysicsHero";
+import PhysicsHero, { type HeroChapterChip } from "@/components/PhysicsHero";
 import TeacherRoster from "@/components/TeacherRoster";
 import {
   getModulesBySubject,
@@ -95,6 +95,23 @@ export default async function SubjectPage({
       .toLowerCase(),
   }));
 
+  const isFisikaKelas10 = entry.slug === "fisika" && entry.grade === "kelas-10";
+
+  const shortHeroTitles: Record<string, string> = {
+    pengukuran: "Pengukuran dalam Kerja Ilmiah",
+    "energi-terbarukan": "Energi Terbarukan",
+    "pemanasan-global": "Pemanasan Global",
+  };
+
+  const heroChapterChips: HeroChapterChip[] = modules.map((mod) => ({
+    orderLabel: String(mod.order).padStart(2, "0"),
+    title:
+      isFisikaKelas10 && shortHeroTitles[mod.id]
+        ? shortHeroTitles[mod.id]
+        : mod.title,
+    href: `/modul/${mod.subjectSlug}/${mod.grade}/${mod.id}`,
+  }));
+
   return (
     <div className="w-full">
       {/* Full-width Hero Banner */}
@@ -102,19 +119,35 @@ export default async function SubjectPage({
         backgroundImage={
           entry.coverImage ?? "/media/fisika/kelas-10/hero-fisika-x.webp"
         }
-        eyebrow={`${entry.gradeLabel} · ${entry.phase} · ${modules.length} Bab Tersedia`}
-        titleTop={entry.slug === "fisika" ? "FISIKA" : entry.name.toUpperCase()}
-        titleBottom={`SMA ${entry.gradeLabel.toUpperCase()}`}
-        topicBadge="Pengukuran dalam Kerja Ilmiah • Energi Terbarukan • Pemanasan Global"
-        description={entry.description}
-        primaryCtaLabel={firstChapter ? "Mulai Belajar →" : "Lihat Daftar Bab"}
+        eyebrow={`${entry.phase.toUpperCase()} · SEMESTER GANJIL · SMA MUHAMMADIYAH 18 JAKARTA`}
+        title={`${entry.name} ${entry.gradeLabel}`}
+        subtitle={
+          isFisikaKelas10
+            ? "Sains, Energi & Masa Depan Bumi"
+            : `${entry.phase} · ${entry.groupLabel ?? "Kurikulum Merdeka"}`
+        }
+        chapters={heroChapterChips}
+        description={
+          isFisikaKelas10
+            ? "Dari ketelitian sebuah alat ukur, inovasi energi bersih, hingga ikhtiar menjaga keseimbangan iklim bumi—dipelajari lewat fenomena nyata, simulasi interaktif, dan latihan bernalar."
+            : entry.description
+        }
+        primaryCtaLabel={
+          firstChapter
+            ? isFisikaKelas10
+              ? "Buka Bab 1: Pengukuran →"
+              : `Buka Bab 1: ${firstChapter.title} →`
+            : "Lihat Daftar Bab"
+        }
         primaryCtaHref={
           firstChapter
             ? `/modul/${firstChapter.subjectSlug}/${firstChapter.grade}/${firstChapter.id}`
             : "#daftar-bab"
         }
-        secondaryCtaLabel="Panduan Guru"
-        secondaryCtaHref="/panduan-guru"
+        secondaryCtaLabel="Lihat Daftar Bab"
+        secondaryCtaHref="#daftar-bab"
+        teacherCtaLabel="Panduan Guru"
+        teacherCtaHref="/panduan-guru"
       />
 
       <div
