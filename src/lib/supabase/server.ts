@@ -1,13 +1,86 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import type { StaffRole } from "@/lib/portalSessionCookie";
 
-export type StaffRole = "teacher" | "admin";
+export type { StaffRole };
 
 export interface VerifiedTeacherSession {
   id: string;
   role: StaffRole;
   name: string;
   email: string;
+}
+
+export class AuthTimeoutError extends Error {
+  constructor(message = "Waktu koneksi ke server autentikasi habis.") {
+    super(message);
+    this.name = "AuthTimeoutError";
+  }
+}
+
+export function isTimeoutError(error: unknown): boolean {
+  if (!error) return false;
+  if (error instanceof AuthTimeoutError) return true;
+  if (error instanceof Error) {
+    const name = error.name.toLowerCase();
+    const msg = error.message.toLowerCase();
+    return (
+      name === "aborterror" ||
+      name === "timeouterror" ||
+      msg.includes("aborted") ||
+      msg.includes("timeout") ||
+      msg.includes("timed out")
+    );
+  }
+  return false;
+}
+
+export function isNetworkError(error: unknown): boolean {
+  if (!error) return false;
+  if (error instanceof Error) {
+    const msg = error.message.toLowerCase();
+    return (
+      msg.includes("fetch failed") ||
+      msg.includes("network") ||
+      msg.includes("econnrefused") ||
+      msg.includes("enotfound") ||
+      msg.includes("econnreset") ||
+      msg.includes("socket")
+    );
+  }
+  return false;
+}
+
+export async function withTimeout<T>(
+  promise: Promise<T>,
+  timeoutMs: number,
+  message = "Waktu koneksi ke server autentikasi habis."
+): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => {
+          reject(new AuthTimeoutError(message));
+        }, timeoutMs);
+      }),
+    ]);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+export function createAbortableFetch(signal: AbortSignal): typeof fetch {
+  return (input, init) => {
+    if (signal.aborted) {
+      return Promise.reject(new AuthTimeoutError());
+    }
+    const mergedSignal = init?.signal
+      ? AbortSignal.any([signal, init.signal])
+      : signal;
+    return fetch(input, { ...init, signal: mergedSignal });
+  };
 }
 
 export function isSupabaseConfigured(): boolean {
@@ -41,7 +114,6 @@ export async function createSupabaseServerClient() {
           }
         } catch {
           // Diabaikan saat dipanggil dari Server Component read-only.
-          // Penyegaran token ditangani oleh src/proxy.ts.
         }
       },
     },

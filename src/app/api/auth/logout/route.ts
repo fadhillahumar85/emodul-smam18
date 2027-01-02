@@ -2,10 +2,18 @@ import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import {
-  buildStudentCookieOptions,
+  buildSessionCookieOptions,
+  LEGACY_SESSION_COOKIE,
   STUDENT_COOKIE,
-} from "@/lib/studentSession";
-import { getSupabaseConfig } from "@/lib/supabase/server";
+  TEACHER_COOKIE,
+} from "@/lib/portalSessionCookie";
+import {
+  createAbortableFetch,
+  getSupabaseConfig,
+  withTimeout,
+} from "@/lib/supabase/server";
+
+const LOGOUT_SIGNOUT_TIMEOUT_MS = 1_500;
 
 interface PendingCookie {
   name: string;
@@ -15,34 +23,62 @@ interface PendingCookie {
 
 export async function POST() {
   const response = NextResponse.json({ ok: true });
-  const config = getSupabaseConfig();
+  const cookieStore = await cookies();
+  const existingCookies = cookieStore.getAll();
+  const supabaseCookies = existingCookies.filter((cookie) =>
+    cookie.name.startsWith("sb-")
+  );
 
-  if (config) {
-    const cookieStore = await cookies();
+  // Hapus langsung seluruh cookie sesi portal & sb-* di response
+  response.cookies.set(TEACHER_COOKIE, "", buildSessionCookieOptions(0));
+  response.cookies.set(STUDENT_COOKIE, "", buildSessionCookieOptions(0));
+  response.cookies.set(LEGACY_SESSION_COOKIE, "", buildSessionCookieOptions(0));
+  for (const cookie of supabaseCookies) {
+    response.cookies.set(cookie.name, "", buildSessionCookieOptions(0));
+  }
+
+  const config = getSupabaseConfig();
+  if (config && supabaseCookies.length > 0) {
     const pendingCookies: PendingCookie[] = [];
-    const supabase = createServerClient(config.url, config.anonKey, {
-      cookies: {
-        getAll() {
-          return cookieStore.getAll();
-        },
-        setAll(cookiesToSet) {
-          for (const item of cookiesToSet) {
-            pendingCookies.push(item);
-          }
-        },
-      },
-    });
+    const abortController = new AbortController();
+    const abortTimer = setTimeout(
+      () => abortController.abort(),
+      LOGOUT_SIGNOUT_TIMEOUT_MS
+    );
+
     try {
-      await supabase.auth.signOut();
+      const supabase = createServerClient(config.url, config.anonKey, {
+        global: {
+          fetch: createAbortableFetch(abortController.signal),
+        },
+        cookies: {
+          getAll() {
+            return existingCookies;
+          },
+          setAll(cookiesToSet) {
+            for (const item of cookiesToSet) {
+              pendingCookies.push(item);
+            }
+          },
+        },
+      });
+      await withTimeout(
+        supabase.auth.signOut({ scope: "local" }),
+        LOGOUT_SIGNOUT_TIMEOUT_MS
+      );
+      for (const cookie of pendingCookies) {
+        response.cookies.set(cookie.name, "", {
+          ...cookie.options,
+          path: "/",
+          maxAge: 0,
+        });
+      }
     } catch {
-      // Tetap lanjut menghapus cookie lokal
-    }
-    for (const cookie of pendingCookies) {
-      response.cookies.set(cookie.name, cookie.value, cookie.options);
+      // Tetap lanjutkan logout meskipun signOut Supabase timeout/error
+    } finally {
+      clearTimeout(abortTimer);
     }
   }
 
-  response.cookies.set(STUDENT_COOKIE, "", buildStudentCookieOptions(0));
-  response.cookies.set("smam18_session", "", buildStudentCookieOptions(0));
   return response;
 }

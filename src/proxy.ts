@@ -1,20 +1,13 @@
-import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { STUDENT_COOKIE, verifyStudentToken } from "@/lib/studentSession";
-
-function applySupabaseCookies(
-  target: NextResponse,
-  source: NextResponse
-): NextResponse {
-  for (const cookie of source.cookies.getAll()) {
-    target.cookies.set(cookie);
-  }
-  return target;
-}
+import {
+  STUDENT_COOKIE,
+  TEACHER_COOKIE,
+  verifyStudentToken,
+  verifyTeacherToken,
+} from "@/lib/portalSessionCookie";
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  let supabaseResponse = NextResponse.next({ request });
 
   const isLoginPath = pathname === "/" || pathname === "/login";
   const isStudentPath = pathname === "/siswa" || pathname.startsWith("/siswa/");
@@ -27,89 +20,40 @@ export async function proxy(request: NextRequest) {
     pathname.startsWith("/panduan-guru/");
   const isModulePath = pathname.startsWith("/modul/");
 
-  // 1. Verifikasi sesi Guru / Admin via Supabase Auth + public.profiles
-  let isVerifiedStaff = false;
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
+  // 1. Verifikasi sesi Guru / Admin 100% lokal via HMAC Web Crypto (tanpa round-trip Supabase)
+  const teacherToken = request.cookies.get(TEACHER_COOKIE)?.value;
+  const teacherSession = await verifyTeacherToken(teacherToken);
 
-  if (supabaseUrl && supabaseAnonKey) {
-    const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
-      cookies: {
-        getAll() {
-          return request.cookies.getAll();
-        },
-        setAll(cookiesToSet) {
-          for (const { name, value } of cookiesToSet) {
-            request.cookies.set(name, value);
-          }
-          supabaseResponse = NextResponse.next({ request });
-          for (const { name, value, options } of cookiesToSet) {
-            supabaseResponse.cookies.set(name, value, options);
-          }
-        },
-      },
-    });
-
-    const {
-      data: { user },
-      error: userError,
-    } = await supabase.auth.getUser();
-
-    if (!userError && user) {
-      const { data: profile } = await supabase
-        .from("profiles")
-        .select("role")
-        .eq("id", user.id)
-        .maybeSingle();
-
-      if (profile?.role === "teacher" || profile?.role === "admin") {
-        isVerifiedStaff = true;
-      }
-    }
-  }
-
-  if (isVerifiedStaff) {
+  if (teacherSession) {
     if (isLoginPath || isStudentPath) {
-      return applySupabaseCookies(
-        NextResponse.redirect(new URL("/guru", request.url)),
-        supabaseResponse
-      );
+      return NextResponse.redirect(new URL("/guru", request.url));
     }
-    return supabaseResponse;
+    return NextResponse.next();
   }
 
-  // 2. Jika bukan Guru/Admin, periksa cookie siswa (smam18_student)
+  // 2. Verifikasi sesi Siswa 100% lokal via HMAC Web Crypto
   const studentToken = request.cookies.get(STUDENT_COOKIE)?.value;
   const studentSession = await verifyStudentToken(studentToken);
 
   if (studentSession) {
     if (isLoginPath || isTeacherArea) {
-      return applySupabaseCookies(
-        NextResponse.redirect(new URL("/siswa", request.url)),
-        supabaseResponse
-      );
+      return NextResponse.redirect(new URL("/siswa", request.url));
     }
     if (isModulePath) {
       const match = pathname.match(/^\/modul\/[^/]+\/kelas-([^/]+)(?:\/|$)/);
       if (match && match[1] !== studentSession.grade) {
-        return applySupabaseCookies(
-          NextResponse.redirect(new URL("/siswa", request.url)),
-          supabaseResponse
-        );
+        return NextResponse.redirect(new URL("/siswa", request.url));
       }
     }
-    return supabaseResponse;
+    return NextResponse.next();
   }
 
   // 3. Belum login
   if (pathname === "/login" || isStudentPath || isTeacherArea || isModulePath) {
-    return applySupabaseCookies(
-      NextResponse.redirect(new URL("/", request.url)),
-      supabaseResponse
-    );
+    return NextResponse.redirect(new URL("/", request.url));
   }
 
-  return supabaseResponse;
+  return NextResponse.next();
 }
 
 export const config = {

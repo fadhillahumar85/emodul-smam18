@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import ModuleCatalog, {
   type CatalogChapterRef,
@@ -11,9 +10,10 @@ import {
   BookOpenIcon,
   LayersIcon,
 } from "@/components/PortalIcons";
-import type { GradeLevel } from "@/lib/studentSession";
-import type { StaffRole } from "@/lib/supabase/server";
+import type { GradeLevel, StaffRole } from "@/lib/portalSessionCookie";
 import type { SubjectEntry } from "@/types/emodul";
+
+const LOGOUT_FETCH_TIMEOUT_MS = 5_000;
 
 interface TeacherDashboardClientProps {
   role: StaffRole;
@@ -30,7 +30,6 @@ export default function TeacherDashboardClient({
   subjects,
   chaptersBySubject,
 }: TeacherDashboardClientProps) {
-  const router = useRouter();
   const [selectedGrade, setSelectedGrade] = useState<GradeLevel>("10");
   const [loggingOut, setLoggingOut] = useState(false);
 
@@ -38,11 +37,23 @@ export default function TeacherDashboardClient({
 
   async function handleLogout() {
     setLoggingOut(true);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(
+      () => controller.abort(),
+      LOGOUT_FETCH_TIMEOUT_MS
+    );
+
     try {
-      await fetch("/api/auth/logout", { method: "POST" });
+      await fetch("/api/auth/logout", {
+        method: "POST",
+        signal: controller.signal,
+      });
+    } catch {
+      // Tetap lanjutkan redirect ke halaman login
     } finally {
-      router.replace("/");
-      router.refresh();
+      clearTimeout(timeoutId);
+      setLoggingOut(false);
+      window.location.assign("/");
     }
   }
 

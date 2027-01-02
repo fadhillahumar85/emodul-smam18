@@ -5,7 +5,10 @@ import { Suspense } from "react";
 import type { CatalogChapterRef } from "@/components/ModuleCatalog";
 import TeacherDashboardClient from "@/components/TeacherDashboardClient";
 import { getModulesBySubject, getSubjects } from "@/lib/contentRepository";
-import { getVerifiedTeacherSession } from "@/lib/supabase/server";
+import {
+  TEACHER_COOKIE,
+  verifyTeacherToken,
+} from "@/lib/portalSessionCookie";
 
 export const metadata: Metadata = {
   title: "Panel Guru & Admin",
@@ -14,9 +17,10 @@ export const metadata: Metadata = {
 };
 
 async function TeacherDashboardLoader() {
-  // Pastikan route selalu dievaluasi per-request pada Next.js Cache Components
-  await cookies();
-  const session = await getVerifiedTeacherSession();
+  // Verifikasi sesi guru 100% lokal via HMAC Web Crypto (nol round-trip ke Supabase)
+  const cookieStore = await cookies();
+  const token = cookieStore.get(TEACHER_COOKIE)?.value;
+  const session = await verifyTeacherToken(token);
 
   if (!session) {
     redirect("/");

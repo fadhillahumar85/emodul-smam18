@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
 import {
-  buildStudentCookieOptions,
+  buildSessionCookieOptions,
+  LEGACY_SESSION_COOKIE,
   signStudentToken,
   STUDENT_COOKIE,
+  STUDENT_MAX_AGE,
+  TEACHER_COOKIE,
   type GradeLevel,
-} from "@/lib/studentSession";
-
-const STUDENT_MAX_AGE = 60 * 60 * 24 * 7; // 7 hari
+} from "@/lib/portalSessionCookie";
 
 function isValidGrade(value: unknown): value is GradeLevel {
   return value === "10" || value === "11" || value === "12";
@@ -59,7 +60,10 @@ export async function POST(request: Request) {
   response.cookies.set(
     STUDENT_COOKIE,
     token,
-    buildStudentCookieOptions(STUDENT_MAX_AGE)
+    buildSessionCookieOptions(STUDENT_MAX_AGE)
   );
+  // Pastikan cookie guru/sesi lama dibersihkan saat masuk sebagai siswa
+  response.cookies.set(TEACHER_COOKIE, "", buildSessionCookieOptions(0));
+  response.cookies.set(LEGACY_SESSION_COOKIE, "", buildSessionCookieOptions(0));
   return response;
 }

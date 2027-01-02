@@ -1,10 +1,17 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { STUDENT_COOKIE, verifyStudentToken } from "@/lib/studentSession";
-import { getVerifiedTeacherSession } from "@/lib/supabase/server";
+import {
+  STUDENT_COOKIE,
+  TEACHER_COOKIE,
+  verifyStudentToken,
+  verifyTeacherToken,
+} from "@/lib/portalSessionCookie";
 
 export async function GET() {
-  const teacherSession = await getVerifiedTeacherSession();
+  const cookieStore = await cookies();
+
+  const teacherToken = cookieStore.get(TEACHER_COOKIE)?.value;
+  const teacherSession = await verifyTeacherToken(teacherToken);
   if (teacherSession) {
     return NextResponse.json(
       {
@@ -18,7 +25,6 @@ export async function GET() {
     );
   }
 
-  const cookieStore = await cookies();
   const studentToken = cookieStore.get(STUDENT_COOKIE)?.value;
   const studentSession = await verifyStudentToken(studentToken);
 

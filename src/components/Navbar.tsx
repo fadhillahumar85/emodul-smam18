@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MenuIcon, XIcon } from "@/components/PortalIcons";
-import { getGradeLabel, type GradeLevel } from "@/lib/studentSession";
+import { getGradeLabel, type GradeLevel } from "@/lib/portalSessionCookie";
+
+const LOGOUT_FETCH_TIMEOUT_MS = 5_000;
 
 interface ClientSessionInfo {
   role: "student" | "teacher" | "admin";
@@ -14,14 +15,14 @@ interface ClientSessionInfo {
 }
 
 export default function Navbar() {
-  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [session, setSession] = useState<ClientSessionInfo | null>(null);
   const [loggingOut, setLoggingOut] = useState(false);
 
   useEffect(() => {
     let active = true;
-    fetch("/api/auth/session", { cache: "no-store" })
+    const controller = new AbortController();
+    fetch("/api/auth/session", { cache: "no-store", signal: controller.signal })
       .then((res) => (res.ok ? res.json() : null))
       .then((data: { session?: ClientSessionInfo | null } | null) => {
         if (active && data?.session) {
@@ -29,10 +30,11 @@ export default function Navbar() {
         }
       })
       .catch(() => {
-        // Biarkan null jika offline
+        // Biarkan null jika offline atau dibatalkan
       });
     return () => {
       active = false;
+      controller.abort();
     };
   }, []);
 
@@ -58,12 +60,24 @@ export default function Navbar() {
 
   async function handleLogout() {
     setLoggingOut(true);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(
+      () => controller.abort(),
+      LOGOUT_FETCH_TIMEOUT_MS
+    );
+
     try {
-      await fetch("/api/auth/logout", { method: "POST" });
+      await fetch("/api/auth/logout", {
+        method: "POST",
+        signal: controller.signal,
+      });
+    } catch {
+      // Tetap lanjutkan redirect ke halaman login
     } finally {
+      clearTimeout(timeoutId);
       setMenuOpen(false);
-      router.replace("/");
-      router.refresh();
+      setLoggingOut(false);
+      window.location.assign("/");
     }
   }
 

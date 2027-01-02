@@ -1,19 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { ProgressChapterItem } from "@/components/DashboardProgressPanel";
 import ModuleCatalog, {
   type CatalogChapterRef,
 } from "@/components/ModuleCatalog";
 import { ArrowRightIcon } from "@/components/PortalIcons";
-import { getGradeLabel, type GradeLevel } from "@/lib/studentSession";
+import { getGradeLabel, type GradeLevel } from "@/lib/portalSessionCookie";
 import {
   readChapterProgress,
   subscribeChapterProgress,
 } from "@/lib/safeStorage";
 import type { SubjectEntry } from "@/types/emodul";
+
+const LOGOUT_FETCH_TIMEOUT_MS = 5_000;
 
 interface StudentDashboardClientProps {
   studentName: string;
@@ -65,7 +66,6 @@ export default function StudentDashboardClient({
   chaptersBySubject,
   progressChapters,
 }: StudentDashboardClientProps) {
-  const router = useRouter();
   const [loggingOut, setLoggingOut] = useState(false);
   const [resume, setResume] = useState<{ href: string; label: string } | null>(
     null
@@ -86,11 +86,23 @@ export default function StudentDashboardClient({
 
   async function handleLogout() {
     setLoggingOut(true);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(
+      () => controller.abort(),
+      LOGOUT_FETCH_TIMEOUT_MS
+    );
+
     try {
-      await fetch("/api/auth/logout", { method: "POST" });
+      await fetch("/api/auth/logout", {
+        method: "POST",
+        signal: controller.signal,
+      });
+    } catch {
+      // Tetap lanjutkan redirect ke halaman login
     } finally {
-      router.replace("/");
-      router.refresh();
+      clearTimeout(timeoutId);
+      setLoggingOut(false);
+      window.location.assign("/");
     }
   }
 

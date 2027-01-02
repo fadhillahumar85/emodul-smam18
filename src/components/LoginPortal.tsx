@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { EyeIcon, EyeOffIcon, LockIcon } from "@/components/PortalIcons";
+
+const LOGIN_FETCH_TIMEOUT_MS = 12_000;
 
 type LoginTab = "student" | "teacher";
 type GradeLevel = "10" | "11" | "12";
@@ -20,7 +21,6 @@ const GRADE_OPTIONS: Array<{
 ];
 
 export default function LoginPortal() {
-  const router = useRouter();
   const [activeTab, setActiveTab] = useState<LoginTab>("student");
 
   // State Siswa
@@ -51,11 +51,18 @@ export default function LoginPortal() {
     }
 
     setStudentLoading(true);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(
+      () => controller.abort(),
+      LOGIN_FETCH_TIMEOUT_MS
+    );
+
     try {
       const response = await fetch("/api/auth/student", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: trimmedName, grade: selectedGrade }),
+        signal: controller.signal,
       });
       const data = (await response.json().catch(() => ({}))) as {
         ok?: boolean;
@@ -70,11 +77,19 @@ export default function LoginPortal() {
         return;
       }
 
-      router.replace(data.redirect || "/siswa");
-      router.refresh();
-    } catch {
-      setStudentError("Tidak dapat terhubung ke server. Coba beberapa saat lagi.");
+      window.location.assign(data.redirect || "/siswa");
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") {
+        setStudentError(
+          "Koneksi terlalu lama (timeout). Periksa jaringan Anda lalu coba lagi."
+        );
+      } else {
+        setStudentError(
+          "Tidak dapat terhubung ke server. Coba beberapa saat lagi."
+        );
+      }
     } finally {
+      clearTimeout(timeoutId);
       setStudentLoading(false);
     }
   }
@@ -90,6 +105,12 @@ export default function LoginPortal() {
     }
 
     setTeacherLoading(true);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(
+      () => controller.abort(),
+      LOGIN_FETCH_TIMEOUT_MS
+    );
+
     try {
       const response = await fetch("/api/auth/teacher", {
         method: "POST",
@@ -98,6 +119,7 @@ export default function LoginPortal() {
           email: trimmedEmail,
           password: teacherPassword,
         }),
+        signal: controller.signal,
       });
       const data = (await response.json().catch(() => ({}))) as {
         ok?: boolean;
@@ -112,11 +134,19 @@ export default function LoginPortal() {
         return;
       }
 
-      router.replace(data.redirect || "/guru");
-      router.refresh();
-    } catch {
-      setTeacherError("Tidak dapat terhubung ke server. Coba beberapa saat lagi.");
+      window.location.assign(data.redirect || "/guru");
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") {
+        setTeacherError(
+          "Koneksi terlalu lama (timeout). Periksa jaringan Anda lalu coba lagi."
+        );
+      } else {
+        setTeacherError(
+          "Tidak dapat terhubung ke server. Coba beberapa saat lagi."
+        );
+      }
     } finally {
+      clearTimeout(timeoutId);
       setTeacherLoading(false);
     }
   }
@@ -137,10 +167,14 @@ export default function LoginPortal() {
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-[#061830]/85 via-[#061830]/18 to-[#061830]/28"
         />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-br from-[#061830]/80 via-[#061830]/25 to-transparent"
+        />
 
         {/* Brand Kiri Atas */}
-        <div className="relative z-10 flex items-center gap-3">
-          <span className="h-11 w-11 rounded-full overflow-hidden shrink-0 ring-2 ring-[#D4A33A]/60 bg-[#061830] shadow-lg flex items-center justify-center">
+        <div className="relative z-10 inline-flex items-center gap-3 self-start rounded-2xl bg-[#061830]/55 backdrop-blur-md border border-white/15 px-3.5 py-2.5 shadow-lg">
+          <span className="h-11 w-11 rounded-full overflow-hidden shrink-0 ring-2 ring-[#D4A33A]/70 bg-[#061830] shadow-lg flex items-center justify-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/media/logo-emodul.webp"
@@ -148,11 +182,11 @@ export default function LoginPortal() {
               className="h-full w-full object-cover scale-[1.03]"
             />
           </span>
-          <div className="min-w-0">
-            <p className="text-base font-extrabold tracking-tight text-white leading-none">
+          <div className="min-w-0 pr-1">
+            <p className="text-base font-extrabold tracking-tight text-white leading-none drop-shadow-sm">
               E-MODUL
             </p>
-            <p className="text-[10px] font-bold tracking-[0.18em] text-[#F5D37A] uppercase mt-1 leading-none">
+            <p className="text-[10px] font-bold tracking-[0.18em] text-[#F5D37A] uppercase mt-1 leading-none drop-shadow-sm">
               SMAM 18 JAKARTA
             </p>
           </div>

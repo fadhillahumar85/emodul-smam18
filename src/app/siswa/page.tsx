@@ -6,7 +6,10 @@ import type { ProgressChapterItem } from "@/components/DashboardProgressPanel";
 import type { CatalogChapterRef } from "@/components/ModuleCatalog";
 import StudentDashboardClient from "@/components/StudentDashboardClient";
 import { getModulesBySubject, getSubjects } from "@/lib/contentRepository";
-import { STUDENT_COOKIE, verifyStudentToken } from "@/lib/studentSession";
+import {
+  STUDENT_COOKIE,
+  verifyStudentToken,
+} from "@/lib/portalSessionCookie";
 
 export const metadata: Metadata = {
   title: "Ruang Belajar Siswa",
