@@ -1,12 +1,8 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   SubjectChapterBrowser,
   type SpotlightChapterItem,
 } from "@/components/ChapterSpotlight";
-import DashboardProgressPanel, {
-  type ProgressChapterItem,
-} from "@/components/DashboardProgressPanel";
 import PhysicsHero, { type HeroChapterChip } from "@/components/PhysicsHero";
 import TeacherRoster from "@/components/TeacherRoster";
 import {
@@ -59,15 +55,6 @@ export default async function SubjectPage({
   ]);
 
   const firstChapter = modules[0];
-
-  const progressChapters: ProgressChapterItem[] = modules.map((mod) => ({
-    id: mod.id,
-    subjectSlug: mod.subjectSlug,
-    grade: mod.grade,
-    order: mod.order,
-    title: mod.title,
-    semester: mod.semester,
-  }));
 
   const chapterItems: SpotlightChapterItem[] = modules.map((mod) => ({
     id: mod.id,
@@ -150,51 +137,25 @@ export default async function SubjectPage({
         teacherCtaHref="/panduan-guru"
       />
 
-      <div
-        id="daftar-bab"
-        className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-10 scroll-mt-20"
-      >
-        {/* Breadcrumb */}
-        <nav
-          aria-label="Breadcrumb"
-          className="text-xs sm:text-sm text-[#64748b] flex flex-wrap items-center gap-1.5"
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
+        {/* Daftar Bab dengan Pencarian, Filter Semester & Indikator Progres di Kartu */}
+        <section
+          id="daftar-bab"
+          aria-labelledby="catalog-heading"
+          className="space-y-5 scroll-mt-20"
         >
-          <Link href="/" className="hover:text-[#0F766E] transition-colors">
-            Beranda
-          </Link>
-          <span>/</span>
-          <Link
-            href="/#katalog"
-            className="hover:text-[#0F766E] transition-colors"
-          >
-            Katalog Mapel
-          </Link>
-          <span>/</span>
-          <span className="font-semibold text-[#071627]">
-            {entry.name} {entry.gradeLabel}
-          </span>
-        </nav>
-
-        {/* Dashboard Progres Belajar */}
-        <DashboardProgressPanel
-          chapters={progressChapters}
-          subjectSlug={entry.slug}
-          grade={entry.grade}
-          heading={`Progres Belajar ${entry.name} ${entry.gradeLabel}`}
-        />
-
-        {/* Katalog Bab dengan Pencarian, Filter Semester & Progress Bar */}
-        <section aria-labelledby="catalog-heading" className="space-y-5">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0F766E]">
-              Daftar Bab Interaktif &bull; {entry.phase}
-            </p>
+          <div className="space-y-1">
             <h2
               id="catalog-heading"
-              className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#071627] mt-1"
+              className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#071627]"
             >
-              Jelajahi Bab Pembelajaran
+              {isFisikaKelas10
+                ? "Daftar Bab Semester Ganjil"
+                : `Daftar Bab ${entry.gradeLabel}`}
             </h2>
+            <p className="text-sm sm:text-base text-[#475569]">
+              Pilih bab untuk membuka materi, simulasi virtual lab, dan LKPD.
+            </p>
           </div>
 
           <SubjectChapterBrowser chapters={chapterItems} />

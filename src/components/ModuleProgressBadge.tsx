@@ -75,24 +75,19 @@ export default function ModuleProgressBadge({
   }, [subjectSlug, grade, chapterId, totalTabs]);
 
   if (variant === "card") {
+    if (!state.started || state.percent <= 0) {
+      return null;
+    }
     const isComplete = state.percent >= 100;
     return (
       <div className="w-full space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold">
           <span
-            className={
-              !state.started
-                ? "text-[#64748b]"
-                : isComplete
-                  ? "text-[#047857]"
-                  : "text-[#0e7490]"
-            }
+            className={isComplete ? "text-[#047857]" : "text-[#0e7490]"}
           >
-            {!state.started
-              ? "Belum dimulai"
-              : isComplete
-                ? "Selesai · 100%"
-                : `Progres tab ${state.percent}%`}
+            {isComplete
+              ? "Selesai · 100%"
+              : `Progres tab ${state.percent}%`}
           </span>
           {state.bestScore !== null ? (
             <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-50 text-[#047857] border border-emerald-200 tabular-nums">
