@@ -128,7 +128,7 @@ function SpotlightCard({
             alt={chapter.title}
             fill
             sizes={imageSizes}
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+            className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
           />
         ) : (
           <div className="w-full h-full bg-gradient-to-br from-[#071627] to-[#0F766E]" />
@@ -143,7 +143,7 @@ function SpotlightCard({
         <span className="absolute top-3.5 right-3.5 inline-flex items-center px-2.5 py-1 rounded-full backdrop-blur-md bg-[#0F766E]/85 border border-white/15 text-[11px] font-bold text-white">
           Bab {chapter.order}
         </span>
-        <span className="absolute bottom-3 left-3.5 inline-flex items-center px-2.5 py-0.5 rounded-full backdrop-blur-md bg-white/15 border border-white/20 text-[11px] font-semibold text-amber-200">
+        <span className="absolute bottom-3 left-3.5 inline-flex items-center px-2.5 py-0.5 rounded-full backdrop-blur-md bg-[#071627]/60 border border-white/20 text-[11px] font-semibold text-amber-200">
           {chapter.ayatRef}
         </span>
       </Link>
