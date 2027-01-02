@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { Suspense } from "react";
 import type { CatalogChapterRef } from "@/components/ModuleCatalog";
 import TeacherDashboardClient from "@/components/TeacherDashboardClient";
 import { getModulesBySubject, getSubjects } from "@/lib/contentRepository";
@@ -10,13 +9,17 @@ import {
   verifyTeacherToken,
 } from "@/lib/portalSessionCookie";
 
+// Next.js 16 (cacheComponents: true): pengganti `dynamic = "force-dynamic"`
+// agar route langsung dievaluasi per-request tanpa fallback shell "Memuat panel pengajar..."
+export const instant = false;
+
 export const metadata: Metadata = {
   title: "Panel Guru & Admin",
   description:
     "Panel pengajar dan admin portal e-modul SMA Muhammadiyah 18 Jakarta.",
 };
 
-async function TeacherDashboardLoader() {
+export default async function TeacherPage() {
   // Verifikasi sesi guru 100% lokal via HMAC Web Crypto (nol round-trip ke Supabase)
   const cookieStore = await cookies();
   const token = cookieStore.get(TEACHER_COOKIE)?.value;
@@ -62,19 +65,5 @@ async function TeacherDashboardLoader() {
       subjects={subjects}
       chaptersBySubject={chaptersBySubject}
     />
-  );
-}
-
-export default function TeacherPage() {
-  return (
-    <Suspense
-      fallback={
-        <div className="min-h-[100svh] flex items-center justify-center bg-slate-50 text-sm font-semibold text-slate-500">
-          Memuat panel pengajar...
-        </div>
-      }
-    >
-      <TeacherDashboardLoader />
-    </Suspense>
   );
 }

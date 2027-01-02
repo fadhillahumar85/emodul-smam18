@@ -1,13 +1,22 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { EyeIcon, EyeOffIcon, LockIcon } from "@/components/PortalIcons";
 
 const LOGIN_FETCH_TIMEOUT_MS = 12_000;
+const SLOW_HINT_DELAY_MS = 4_000;
+const NAV_STALL_TIMEOUT_MS = 10_000;
 
 type LoginTab = "student" | "teacher";
 type GradeLevel = "10" | "11" | "12";
+type TeacherSubmitPhase = "idle" | "verifying" | "opening";
+
+function isAbortOrTimeout(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  const name = (error as { name?: unknown }).name;
+  return name === "AbortError" || name === "TimeoutError";
+}
 
 const GRADE_OPTIONS: Array<{
   value: GradeLevel;
@@ -34,7 +43,19 @@ export default function LoginPortal() {
   const [teacherPassword, setTeacherPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [teacherError, setTeacherError] = useState<string | null>(null);
-  const [teacherLoading, setTeacherLoading] = useState(false);
+  const [teacherPhase, setTeacherPhase] = useState<TeacherSubmitPhase>("idle");
+  const [teacherSlow, setTeacherSlow] = useState(false);
+  const slowHintTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const navStallTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const teacherLoading = teacherPhase !== "idle";
+
+  useEffect(() => {
+    return () => {
+      if (slowHintTimerRef.current) clearTimeout(slowHintTimerRef.current);
+      if (navStallTimerRef.current) clearTimeout(navStallTimerRef.current);
+    };
+  }, []);
 
   const selectedGradeLabel =
     GRADE_OPTIONS.find((item) => item.value === selectedGrade)?.label ??
@@ -104,12 +125,20 @@ export default function LoginPortal() {
       return;
     }
 
-    setTeacherLoading(true);
+    setTeacherPhase("verifying");
+    setTeacherSlow(false);
+    if (slowHintTimerRef.current) clearTimeout(slowHintTimerRef.current);
+    if (navStallTimerRef.current) clearTimeout(navStallTimerRef.current);
+    slowHintTimerRef.current = setTimeout(() => {
+      setTeacherSlow(true);
+    }, SLOW_HINT_DELAY_MS);
+
     const controller = new AbortController();
     const timeoutId = setTimeout(
       () => controller.abort(),
       LOGIN_FETCH_TIMEOUT_MS
     );
+    let navigating = false;
 
     try {
       const response = await fetch("/api/auth/teacher", {
@@ -134,11 +163,21 @@ export default function LoginPortal() {
         return;
       }
 
-      window.location.assign(data.redirect || "/guru");
-    } catch (error) {
-      if (error instanceof DOMException && error.name === "AbortError") {
+      navigating = true;
+      setTeacherSlow(false);
+      setTeacherPhase("opening");
+      const targetUrl = data.redirect || "/guru";
+      navStallTimerRef.current = setTimeout(() => {
+        setTeacherPhase("idle");
         setTeacherError(
-          "Koneksi terlalu lama (timeout). Periksa jaringan Anda lalu coba lagi."
+          "Login berhasil, tetapi halaman panel guru terlalu lama dibuka. Muat ulang halaman atau buka /guru secara langsung."
+        );
+      }, NAV_STALL_TIMEOUT_MS);
+      window.location.assign(targetUrl);
+    } catch (error) {
+      if (isAbortOrTimeout(error)) {
+        setTeacherError(
+          "Koneksi ke server autentikasi terlalu lama (timeout 12 detik). Periksa jaringan Anda lalu coba lagi."
         );
       } else {
         setTeacherError(
@@ -147,7 +186,14 @@ export default function LoginPortal() {
       }
     } finally {
       clearTimeout(timeoutId);
-      setTeacherLoading(false);
+      if (slowHintTimerRef.current) {
+        clearTimeout(slowHintTimerRef.current);
+        slowHintTimerRef.current = null;
+      }
+      if (!navigating) {
+        setTeacherSlow(false);
+        setTeacherPhase("idle");
+      }
     }
   }
 
@@ -410,14 +456,25 @@ export default function LoginPortal() {
                 </p>
               ) : null}
 
+              {!teacherError && teacherSlow && teacherPhase === "verifying" ? (
+                <p
+                  role="status"
+                  className="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs font-semibold text-amber-800 leading-relaxed"
+                >
+                  Masih menghubungi server autentikasi, mohon tunggu sebentar...
+                </p>
+              ) : null}
+
               <button
                 type="submit"
                 disabled={teacherLoading}
                 className="w-full bg-[#0B2545] hover:bg-[#123A6B] text-white font-bold py-3 rounded-xl shadow-md shadow-[#0B2545]/15 transition-all disabled:opacity-60 text-sm mt-2"
               >
-                {teacherLoading
-                  ? "Memverifikasi..."
-                  : "Masuk sebagai Guru / Admin →"}
+                {teacherPhase === "opening"
+                  ? "Membuka panel..."
+                  : teacherPhase === "verifying"
+                    ? "Memverifikasi..."
+                    : "Masuk sebagai Guru / Admin →"}
               </button>
 
               <p className="inline-flex w-full items-center justify-center gap-1.5 text-[11px] text-slate-500 text-center leading-relaxed pt-1">

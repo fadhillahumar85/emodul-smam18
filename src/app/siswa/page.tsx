@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { Suspense } from "react";
 import type { ProgressChapterItem } from "@/components/DashboardProgressPanel";
 import type { CatalogChapterRef } from "@/components/ModuleCatalog";
 import StudentDashboardClient from "@/components/StudentDashboardClient";
@@ -11,13 +10,17 @@ import {
   verifyStudentToken,
 } from "@/lib/portalSessionCookie";
 
+// Next.js 16 (cacheComponents: true): pengganti `dynamic = "force-dynamic"`
+// agar route langsung dievaluasi per-request tanpa fallback shell
+export const instant = false;
+
 export const metadata: Metadata = {
   title: "Ruang Belajar Siswa",
   description:
     "Daftar mata pelajaran sesuai jenjang kelas siswa SMA Muhammadiyah 18 Jakarta.",
 };
 
-async function StudentDashboardLoader() {
+export default async function StudentPage() {
   const cookieStore = await cookies();
   const token = cookieStore.get(STUDENT_COOKIE)?.value;
   const session = await verifyStudentToken(token);
@@ -75,19 +78,5 @@ async function StudentDashboardLoader() {
       chaptersBySubject={chaptersBySubject}
       progressChapters={progressChapters}
     />
-  );
-}
-
-export default function StudentPage() {
-  return (
-    <Suspense
-      fallback={
-        <div className="min-h-[100svh] flex items-center justify-center bg-slate-50 text-sm font-semibold text-slate-500">
-          Memuat ruang belajar siswa...
-        </div>
-      }
-    >
-      <StudentDashboardLoader />
-    </Suspense>
   );
 }
