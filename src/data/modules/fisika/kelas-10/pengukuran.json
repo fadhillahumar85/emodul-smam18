@@ -12,8 +12,8 @@
     "fadhillah-umar"
   ],
   "ayat": {
-    "ref": "QS. Al-Qamar: 49",
-    "translation": "Sesungguhnya Kami menciptakan segala sesuatu menurut ukuran.",
+    "ref": "QS. Al-Qamar [54]: 49",
+    "translation": "Sungguh, Kami menciptakan segala sesuatu menurut ukuran.",
     "reflection": "Keteraturan ukuran di alam semesta menuntut manusia untuk jujur, teliti, dan amanah saat membaca serta melaporkan hasil pengukuran."
   },
   "objectives": [
@@ -45,15 +45,27 @@
   "phenomena": [
     {
       "id": "baut-truk",
-      "title": "Kasus A: Truk Balok Patah Baut Roda Belakang (Medan, 8 Des 2020)",
-      "summary": "Sebuah truk barang mengalami patah baut roda belakang di Jalan Lintas Sumatera, Medan. Faktor penyebabnya beragam, mulai dari muatan berlebih, ukuran mur dan baut yang tidak presisi, hingga material baut yang tidak memenuhi standar kekuatan.",
-      "promptQuestion": "Bagaimana cara memastikan diameter baut sudah pas dengan murnya, serta bagaimana membuktikan material baut tersebut asli tanpa harus mematahkannya?"
+      "label": "Kasus A · Keselamatan Transportasi",
+      "title": "Presisi Baut dan Mur Roda Truk Berat",
+      "summary": "Pada kendaraan angkutan barang berat, patahnya baut roda dapat dipicu oleh muatan berlebih, ketidaksesuaian diameter baut dan mur, atau material baut yang tidak memenuhi standar kekuatan. Selisih ukuran sangat kecil sekalipun bisa menurunkan daya cengkeram sambungan saat menerima getaran di jalan.",
+      "promptQuestion": "Alat ukur apa yang paling tepat untuk memeriksa diameter baut dan lubang mur secara teliti, serta bagaimana cara menguji dugaan jenis material baut tanpa merusaknya?",
+      "characterNote": "Ketelitian dalam kerja ilmiah menjaga keselamatan banyak orang."
     },
     {
-      "id": "timbangan-bangkalan",
-      "title": "Kasus B: Tera Ulang Timbangan Pasar Kamal (Bangkalan, 3 Nov 2015)",
-      "summary": "Petugas kemetrologian menemukan banyak timbangan pedagang menyimpang dari standar akibat karat (selisih melewati 20 gram pada timbangan 5 kg), selain sebagian kecil yang sengaja diakali dengan batu kiloan. Biaya tera resmi saat itu Rp6.500 per unit.",
-      "promptQuestion": "Jika satu timbangan berkurang 20 gram per 5 kg barang, seberapa besar persentase kesalahannya, dan mengapa hal itu merugikan kepercayaan konsumen maupun pedagang?"
+      "id": "timbangan-pasar",
+      "label": "Kasus B · Kejujuran & Metrologi",
+      "title": "Tera Ulang Timbangan di Pasar Tradisional",
+      "summary": "Pemeriksaan kemetrologian pada timbangan pedagang kerap menemukan penyimpangan akibat komponen yang berkarat atau kurang terawat. Sebagai contoh kasus hitung, selisih 20 gram pada penimbangan 5 kg tampak kecil, tetapi bila berulang pada banyak transaksi akan sangat merugikan kepercayaan konsumen maupun pedagang.",
+      "promptQuestion": "Jika satu timbangan menyimpang 20 gram per 5 kg barang, seberapa besar persentase kesalahannya, dan mengapa tera ulang berkala penting bagi keadilan jual beli?",
+      "characterNote": "Jujur dalam timbangan dan data adalah wujud amanah serta sikap antikorupsi."
+    },
+    {
+      "id": "ketelitian-praktikum",
+      "label": "Kasus C · Rekayasa & Kerja Ilmiah",
+      "title": "Mengapa Satu Kali Pengukuran Tidak Selalu Cukup?",
+      "summary": "Ketika lima siswa mengukur benda yang sama menggunakan penggaris, jangka sorong, atau mikrometer sekrup, hasil yang dicatat sering sedikit berbeda akibat posisi mata miring (paralaks), keausan alat, atau variasi kecil tekanan rahang jepit. Tanpa pengolahan ketidakpastian, data tidak dapat dipertanggungjawabkan secara ilmiah.",
+      "promptQuestion": "Mengapa ilmuwan perlu melakukan pengukuran berulang minimal lima kali dan melaporkan nilai ketidakpastian, bukan hanya satu angka tunggal?",
+      "characterNote": "Melaporkan data apa adanya lebih bernilai daripada angka sempurna hasil rekayasa."
     }
   ],
   "labConfig": {
@@ -167,10 +179,10 @@
     {
       "title": "Slide 1 — Mengapa Pengukuran Itu Krusial?",
       "points": [
-        "Kasus patah baut roda truk di Medan (8 Des 2020): selisih kecil ukuran atau salah material dapat berakibat fatal.",
-        "Kasus timbangan Pasar Kamal (3 Nov 2015): selisih 20 g pada 5 kg melanggar kejujuran dan merugikan pembeli."
+        "Kasus patah baut roda truk: selisih kecil ukuran atau salah material dapat berakibat fatal bagi keselamatan.",
+        "Kasus tera ulang timbangan pasar: selisih 20 g pada 5 kg melanggar kejujuran dan merugikan pembeli."
       ],
-      "highlight": "QS. Al-Qamar: 49 — segala sesuatu diciptakan menurut ukuran."
+      "highlight": "QS. Al-Qamar [54]: 49 — segala sesuatu diciptakan menurut ukuran."
     },
     {
       "title": "Slide 2 — Mengukur & Memilih Alat Ukur",
@@ -235,6 +247,8 @@
   "quiz": [
     {
       "id": "q1",
+      "type": "single",
+      "difficulty": "mudah",
       "question": "Di sebuah bengkel otomotif, mekanik mengukur panjang baut, massa mur, waktu pengencangan, dan suhu mutlak mesin. Pasangan satuan SI yang tepat secara berurutan adalah...",
       "options": [
         "sentimeter, gram, menit, dan Celsius",
@@ -247,6 +261,8 @@
     },
     {
       "id": "q2",
+      "type": "single",
+      "difficulty": "mudah",
       "question": "Untuk mengukur diameter dalam sebuah mur dan kedalaman lubangnya sekaligus dengan ketelitian 0,01 cm, alat ukur yang paling tepat adalah...",
       "options": [
         "Penggaris plastik",
@@ -259,6 +275,8 @@
     },
     {
       "id": "q3",
+      "type": "single",
+      "difficulty": "sedang",
       "question": "Pengukuran panjang penghapus memakai jangka sorong (NST 0,01 cm) menunjukkan angka 0 skala nonius tepat melewati 3,0 cm pada skala utama dan garis ke-5 nonius berimpit tepat. Jika ditulis dalam pecahan sentimeter sederhana, panjangnya adalah...",
       "options": [
         "3 1/20 cm",
@@ -271,6 +289,8 @@
     },
     {
       "id": "q4",
+      "type": "single",
+      "difficulty": "sedang",
       "question": "Diameter kawat tembaga diukur dengan mikrometer sekrup (1 mm = 1.000 μm). Skala utama memperlihatkan garis 4,5 mm dan skala putar berimpit pada angka 25 (NST 0,01 mm = 10 μm). Diameter kawat tersebut adalah...",
       "options": [
         "4.025 μm",
@@ -283,6 +303,8 @@
     },
     {
       "id": "q5",
+      "type": "single",
+      "difficulty": "sedang",
       "question": "Hasil pengukuran panjang dan lebar sebuah papan kayu adalah 12 m dan 11 m. Berdasarkan aturan angka penting untuk perkalian, luas papan harus dituliskan sebagai...",
       "options": [
         "100 m²",
@@ -295,6 +317,8 @@
     },
     {
       "id": "q6",
+      "type": "single",
+      "difficulty": "sedang",
       "question": "Pasangan dimensi yang benar untuk besaran Usaha (W = F · Δs) dan Energi Kinetik (EK = ½mv²) adalah...",
       "options": [
         "[M][L][T]⁻²",
@@ -307,27 +331,113 @@
     },
     {
       "id": "q7",
-      "question": "Pada tera ulang timbangan 5 kg (5.000 gram) di Pasar Kamal, karat menyebabkan selisih pembacaan 20 gram. Persentase ketidakpastian relatifnya adalah...",
+      "type": "complex",
+      "difficulty": "sedang",
+      "question": "Pilih SEMUA pernyataan yang BENAR mengenai dimensi, ketelitian alat ukur, dan aturan angka penting:",
       "options": [
-        "0,40%",
-        "0,25%",
-        "2,50%",
-        "4,00%"
+        "Dimensi suhu mutlak dalam Sistem Internasional (SI) adalah [Θ].",
+        "Bilangan 0,0045 memiliki 4 angka penting.",
+        "Jangka sorong standar memiliki Nilai Skala Terkecil (NST) 0,01 cm (0,1 mm).",
+        "Hasil pengukuran 2,50 m memiliki 3 angka penting karena angka nol di belakang koma setelah angka bukan nol termasuk AP."
       ],
-      "answerIndex": 0,
-      "explanation": "Ketidakpastian relatif = (20 ÷ 5.000) × 100% = 0,40%."
+      "answerIndices": [0, 2, 3],
+      "explanation": "Dimensi suhu adalah [Θ], NST jangka sorong standar 0,01 cm, dan 2,50 m memiliki 3 AP. Adapun 0,0045 hanya memiliki 2 AP karena nol di depan angka bukan nol tidak dihitung."
     },
     {
       "id": "q8",
-      "question": "Seseorang membeli 5 kg telur seharga Rp24.000/kg memakai timbangan berkarat yang kurang 20 gram pada penimbangan 5 kg tersebut. Besar kerugian pembeli adalah...",
+      "type": "complex",
+      "difficulty": "hots",
+      "question": "Pada kasus timbangan 5 kg (5.000 gram) yang berkurang 20 gram saat menimbang telur seharga Rp24.000/kg, pilih SEMUA pernyataan yang BENAR:",
       "options": [
-        "Rp300",
-        "Rp3.000",
-        "Rp4.800",
-        "Rp480"
+        "Persentase ketidakpastian relatif timbangan tersebut adalah 0,40%.",
+        "Kerugian pembeli untuk penimbangan 5 kg telur adalah Rp4.800.",
+        "Kerugian pembeli untuk penimbangan 5 kg telur adalah Rp480.",
+        "Mengubah angka hasil praktikum agar cocok dengan teori melanggar kejujuran ilmiah."
       ],
-      "answerIndex": 3,
-      "explanation": "Kekurangan massa = 20 g = 0,02 kg = 1/50 kg. Kerugian pembeli = 1/50 × Rp24.000 = Rp480 (setara 0,40% × Rp120.000)."
+      "answerIndices": [0, 2, 3],
+      "explanation": "KR = (20 ÷ 5.000) × 100% = 0,40%. Kekurangan massa 20 g = 0,02 kg = 1/50 kg, sehingga kerugian = 1/50 × Rp24.000 = Rp480 (bukan Rp4.800). Kejujuran data wajib dijaga."
+    },
+    {
+      "id": "q9",
+      "type": "matching",
+      "difficulty": "sedang",
+      "question": "Cocokkan besaran turunan di kolom kiri dengan analisis dimensi yang tepat di kolom kanan:",
+      "pairs": [
+        { "left": "Gaya (F = m · a)", "right": "[M][L][T]⁻²" },
+        { "left": "Usaha / Energi (W = F · Δs)", "right": "[M][L]²[T]⁻²" },
+        { "left": "Daya (P = W / t)", "right": "[M][L]²[T]⁻³" },
+        { "left": "Massa jenis (ρ = m / V)", "right": "[M][L]⁻³" }
+      ],
+      "rightOptions": [
+        "[M][L]²[T]⁻³",
+        "[M][L]⁻³",
+        "[M][L][T]⁻²",
+        "[M][L]²[T]⁻²"
+      ],
+      "explanation": "Gaya = [M][L][T]⁻², Usaha/Energi = Gaya × [L] = [M][L]²[T]⁻², Daya = Usaha / [T] = [M][L]²[T]⁻³, dan Massa jenis = [M] / [L]³ = [M][L]⁻³."
+    },
+    {
+      "id": "q10",
+      "type": "matching",
+      "difficulty": "mudah",
+      "question": "Pasangkan alat ukur di kolom kiri dengan fungsi atau ketelitian utamanya di kolom kanan:",
+      "pairs": [
+        { "left": "Penggaris", "right": "Panjang benda harian (NST 0,1 cm / 1 mm)" },
+        { "left": "Jangka sorong standar", "right": "Diameter dalam/luar & kedalaman (NST 0,01 cm)" },
+        { "left": "Mikrometer sekrup", "right": "Diameter kawat atau pelat tipis (NST 0,01 mm)" },
+        { "left": "Neraca ohaus / digital", "right": "Massa benda (satuan SI: kilogram)" }
+      ],
+      "rightOptions": [
+        "Diameter kawat atau pelat tipis (NST 0,01 mm)",
+        "Massa benda (satuan SI: kilogram)",
+        "Panjang benda harian (NST 0,1 cm / 1 mm)",
+        "Diameter dalam/luar & kedalaman (NST 0,01 cm)"
+      ],
+      "explanation": "Setiap alat ukur dipilih sesuai besaran yang diukur dan tingkat ketelitian (NST) yang dibutuhkan."
+    },
+    {
+      "id": "q11",
+      "type": "essay",
+      "difficulty": "sedang",
+      "question": "Diameter luar tutup botol diukur dengan jangka sorong sebesar d = 3,12 cm (3 angka penting). Hitung luas penampangnya (π = 3,14): tuliskan nilai tepat sebelum dibulatkan, hasil akhir sesuai aturan angka penting, serta konversinya ke satuan SI (m²) dalam notasi ilmiah.",
+      "rubric": "Skor penuh (4 poin): (1) A = ¼·π·d² = ¼·3,14·9,7344; (2) nilai tepat 7,641504 cm²; (3) dibulatkan menjadi 3 AP = 7,64 cm²; (4) konversi ke m² = 7,64 × 10⁻⁴ m².",
+      "explanation": "A = ¼ × 3,14 × (3,12)² = 7,641504 cm². Karena d memiliki 3 AP, luas dibulatkan menjadi 7,64 cm² = 7,64 × 10⁻⁴ m²."
+    },
+    {
+      "id": "q12",
+      "type": "essay",
+      "difficulty": "mudah",
+      "question": "Sebuah komponen logam bermassa 600 gram memiliki volume 200 cm³ saat diukur dengan gelas ukur. Hitung massa jenisnya dalam g/cm³ dan kg/m³, lalu jelaskan bagaimana nilai massa jenis membantu mengidentifikasi jenis material baut tanpa merusaknya.",
+      "rubric": "Skor penuh (4 poin): (1) ρ = 600 ÷ 200 = 3 g/cm³; (2) konversi 1 g/cm³ = 1.000 kg/m³ → 3.000 kg/m³; (3) penjelasan bahwa setiap logam memiliki massa jenis khas (mis. aluminium ~2,7 g/cm³, baja ~7,85 g/cm³) sehingga dapat diidentifikasi tanpa uji patah.",
+      "explanation": "Massa jenis bersifat khas untuk tiap zat. Mengukur massa dan volume celup memberi bukti non-destruktif untuk membedakan logam ringan dan berat."
+    },
+    {
+      "id": "q13",
+      "type": "essay",
+      "difficulty": "hots",
+      "question": "Lima siswa mengukur luas penampang tutup botol dan memperoleh ΣA = 38,5 cm² serta ΣA² = 296,5 cm⁴. Tentukan rata-rata (Ā), ketidakpastian mutlak (ΔA), ketidakpastian relatif (KR %), dan cara penulisan hasil ukur yang benar.",
+      "rubric": "Skor penuh (4 poin): (1) Ā = 38,5/5 = 7,70 cm²; (2) ΔA = (1/5)·√[(5·296,5 − 1482,25)/4] = (1/5)·√(1/16) = 0,05 cm²; (3) KR = (0,05/7,70)×100% ≈ 0,65% (<1%, pakai 3 AP); (4) Penulisan akhir: A = (7,70 ± 0,05) cm².",
+      "explanation": "Pengukuran berulang N = 5 menekan kesalahan acak. Nilai KR ≈ 0,65% menentukan bahwa hasil akhir layak ditampilkan dengan 3 angka penting."
+    },
+    {
+      "id": "q14",
+      "type": "essay",
+      "difficulty": "sedang",
+      "question": "Jelaskan perbedaan antara kesalahan sistematik (contoh: timbangan berkarat atau titik nol bergeser) dan kesalahan paralaks saat membaca skala. Berikan masing-masing satu cara praktis untuk mengurangi kedua kesalahan tersebut di laboratorium.",
+      "rubric": "Skor penuh (4 poin): (1) Definisi kesalahan sistematik (bersifat tetap/pola sama karena alat/kalibrasi); (2) Solusi: kalibrasi/tera ulang sebelum mengukur; (3) Definisi paralaks (kesalahan akibat posisi mata miring saat membaca skala); (4) Solusi: posisikan mata tegak lurus menghadap skala/meniskus air.",
+      "explanation": "Memahami sumber kesalahan membantu siswa memperbaiki teknik eksperimen tanpa memanipulasi angka."
+    },
+    {
+      "id": "q15",
+      "type": "essay",
+      "difficulty": "hots",
+      "question": "Hubungkan pesan QS. Al-Qamar [54]: 49 ('Sungguh, Kami menciptakan segala sesuatu menurut ukuran') dengan sikap amanah dalam kasus tera ulang timbangan pasar dan kejujuran melaporkan data praktikum Fisika di kelas.",
+      "rubric": "Skor penuh (4 poin): (1) Mengaitkan keteraturan ukuran di alam dengan tanggung jawab manusia menjaga ketepatan ukuran; (2) Menjelaskan dampak sosial/ekonomi kecurangan timbangan; (3) Komitmen mencatat data praktikum apa adanya dan menganalisis penyimpangan secara ilmiah (nilai antikorupsi).",
+      "explanation": "Ilmu pengukuran bukan sekadar angka, melainkan latihan menjaga kejujuran, keadilan, dan integritas."
     }
+  ],
+  "reflectionPrompts": [
+    "Alat ukur presisi mana yang paling menantang bagimu saat dibaca, dan bagaimana cara menghindarinya dari kesalahan paralaks?",
+    "Tuliskan satu komitmen kejujuran ilmiah yang akan kamu terapkan saat mencatat data praktikum di sekolah."
   ]
 }

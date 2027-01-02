@@ -10,6 +10,7 @@ import IklimWidgets from "@/components/concepts/IklimWidgets";
 import PengukuranWidgets from "@/components/concepts/PengukuranWidgets";
 import LabRenderer from "@/components/labs/LabRenderer";
 import MediaSlot from "@/components/MediaSlot";
+import PrintableLkpd from "@/components/PrintableLkpd";
 import QuizEngine from "@/components/QuizEngine";
 import SlideDeckViewer from "@/components/SlideDeckViewer";
 import TeacherRoster from "@/components/TeacherRoster";
@@ -171,17 +172,14 @@ export default function ChapterShell({
 
   return (
     <div className="w-full">
-      {/* Header cetak LKPD */}
-      <div className="print-only max-w-6xl mx-auto px-4 border-b-2 border-black pb-3 mb-4">
-        <p className="text-xs font-semibold uppercase">
-          SMA Muhammadiyah 18 Jakarta · {subjectName} {gradeLabel}
-        </p>
-        <h1 className="text-xl font-bold mt-1">{moduleData.title}</h1>
-        <p className="text-xs mt-1">
-          Nama: __________________________ &nbsp; Kelas: _________ &nbsp;
-          Tanggal: ______________
-        </p>
-      </div>
+      {/* Lembar LKPD A4 Siap Cetak PDF (khusus @media print) */}
+      <PrintableLkpd
+        moduleData={moduleData}
+        subjectName={subjectName}
+        gradeLabel={gradeLabel}
+        hypothesis={hypothesis}
+        commitment={commitment}
+      />
 
       {/* Hero Mini Berlatar Cover Bab */}
       <section className="no-print relative w-full min-h-[270px] sm:min-h-[300px] overflow-hidden bg-[#0f2942] text-white">
@@ -243,7 +241,7 @@ export default function ChapterShell({
                 <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
                 <rect width="12" height="8" x="6" y="14" />
               </svg>
-              <span>Cetak LKPD</span>
+              <span>Cetak LKPD (PDF)</span>
             </button>
           </div>
 
@@ -299,8 +297,8 @@ export default function ChapterShell({
         </div>
       </section>
 
-      {/* Container Utama + Floating Rounded Pill Tab Bar */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 pb-8 sm:pb-12">
+      {/* Container Utama + Floating Rounded Pill Tab Bar (khusus layar; saat print memakai PrintableLkpd) */}
+      <div className="no-print max-w-6xl mx-auto px-4 sm:px-6 pb-8 sm:pb-12">
         {/* Floating Pill Bar (sedikit overlap ke hero mini + sticky saat di-scroll) */}
         <div className="no-print -mt-6 sticky top-[4.5rem] z-30 mb-6">
           <div
@@ -479,7 +477,7 @@ export default function ChapterShell({
               : "hidden print:block print:space-y-4 print:mt-6"
           }
         >
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-3">
             {moduleData.phenomena.map((item) => (
               <article
                 key={item.id}
@@ -807,7 +805,7 @@ export default function ChapterShell({
                       <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
                       <rect width="12" height="8" x="6" y="14" />
                     </svg>
-                    <span>Cetak LKPD / Simpan PDF</span>
+                    <span>Cetak LKPD (PDF)</span>
                   </button>
                 </div>
 
@@ -928,7 +926,36 @@ export default function ChapterShell({
             </div>
           ) : null}
 
-          <div className="no-print">
+          <div className="space-y-3">
+            {chapterId !== "pengukuran" ? (
+              <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-xs">
+                <p className="text-xs sm:text-sm text-[#475569]">
+                  Ingin mengerjakan versi lembar kerja kertas atau mengumpulkan
+                  PDF?
+                </p>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0f2942] hover:bg-[#091b2d] text-white text-xs sm:text-sm font-bold transition-colors shrink-0"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                    <rect width="12" height="8" x="6" y="14" />
+                  </svg>
+                  <span>Cetak LKPD (PDF)</span>
+                </button>
+              </div>
+            ) : null}
+
             <QuizEngine
               subjectSlug={subjectSlug}
               grade={grade}

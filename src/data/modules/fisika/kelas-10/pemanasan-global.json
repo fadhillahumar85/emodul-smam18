@@ -12,9 +12,9 @@
     "fadhillah-umar"
   ],
   "ayat": {
-    "ref": "QS. Ar-Rum: 41",
+    "ref": "QS. Ar-Rum [30]: 41",
     "translation": "Telah tampak kerusakan di darat dan di laut disebabkan karena perbuatan tangan manusia, supaya Allah merasakan kepada mereka sebagian dari (akibat) perbuatan mereka, agar mereka kembali (ke jalan yang benar).",
-    "reflection": "Memahami fisika di balik pemanasan Bumi bukan untuk menakut-nakuti, melainkan mendorong kita kembali menjaga keseimbangan energi dan lingkungan dengan aksi nyata yang terukur."
+    "reflection": "Memahami fisika di balik pemanasan Bumi bukan untuk menakut-nakuti, melainkan mendorong kita kembali menjaga keseimbangan darat, laut, dan atmosfer dengan aksi nyata yang terukur."
   },
   "objectives": [
     "Mengidentifikasi fakta-fakta perubahan lingkungan sebagai dampak pemanasan global (suhu permukaan laut, es kutub, El Niño & La Niña, serta bencana hidrometeorologi).",
@@ -43,21 +43,27 @@
   "phenomena": [
     {
       "id": "mobil-parkir",
-      "title": "Kasus A: Kabin Mobil Terparkir di Bawah Terik Matahari",
-      "summary": "Saat mobil diparkir 30 menit di bawah matahari dengan semua kaca tertutup rapat, suhu kabin meningkat jauh melebihi udara luar. Cahaya matahari menembus kaca dan memanaskan jok serta dasbor, tetapi panas di dalam kabin sulit keluar kembali.",
-      "promptQuestion": "Mengapa kaca yang mudah ditembus cahaya matahari justru membuat energi panas tertahan di dalam kabin mobil?"
+      "label": "Kasus A · Analogi Efek Rumah Kaca",
+      "title": "Kabin Mobil Terparkir di Bawah Terik Matahari",
+      "summary": "Saat mobil diparkir di bawah terik matahari dengan semua kaca tertutup rapat, suhu di dalam kabin meningkat jauh lebih tinggi daripada udara luar. Cahaya matahari mudah menembus kaca dan menghangatkan jok serta dasbor, tetapi panas yang dipancarkan benda di dalam kabin sulit keluar kembali.",
+      "promptQuestion": "Mengapa kaca yang transparan terhadap cahaya matahari justru membuat energi panas tertahan di dalam kabin, dan bagaimana kemiripannya dengan lapisan gas rumah kaca di atmosfer?",
+      "characterNote": "Mengamati peristiwa sederhana di sekitar membantu kita memahami sistem Bumi yang luas."
     },
     {
-      "id": "malam-jakarta",
-      "title": "Kasus B: Malam Pengap di Kota Besar",
-      "summary": "Di kawasan padat seperti Jakarta, permukaan aspal dan beton menyerap energi matahari sepanjang siang. Ditambah minimnya ruang hijau dan tingginya emisi kendaraan bermotor, suhu udara malam terasa lebih hangat dibanding daerah pegunungan.",
-      "promptQuestion": "Selain panas matahari langsung pada siang hari, faktor fisik dan atmosfer apa saja yang membuat panas tertahan di udara kota pada malam hari?"
+      "id": "malam-perkotaan",
+      "label": "Kasus B · Panas Perkotaan & Albedo",
+      "title": "Malam Pengap di Kawasan Perkotaan Padat",
+      "summary": "Di kawasan perkotaan yang didominasi aspal dan beton gelap, permukaan tanah menyerap energi matahari sepanjang siang karena albedonya rendah. Ditambah minimnya ruang hijau dan tingginya emisi kendaraan bermotor, suhu udara malam hari terasa lebih pengap dibanding wilayah bervegetasi lebat.",
+      "promptQuestion": "Selain panas matahari langsung pada siang hari, faktor permukaan (albedo) dan atmosfer apa saja yang membuat panas tetap tertahan di udara kota pada malam hari?",
+      "characterNote": "Merawat pohon dan ruang hijau kota adalah ikhtiar nyata menyejukkan lingkungan bersama."
     },
     {
       "id": "laut-hidrometeorologi",
-      "title": "Kasus C: Laut Menghangat, Penyu Hijau & Bencana Hidrometeorologi",
-      "summary": "Kenaikan suhu permukaan laut memicu pemutihan karang (bleaching), memengaruhi rasio jenis kelamin anakan penyu (suhu pasir hangat cenderung menghasilkan lebih banyak betina), serta meningkatkan penguapan yang berkaitan dengan banjir, puting beliung, longsor, dan kekeringan.",
-      "promptQuestion": "Mengapa kenaikan suhu rata-rata Bumi yang tampak kecil (sekitar 1 °C) dapat memicu perubahan besar pada ekosistem laut dan pola cuaca ekstrem?"
+      "label": "Kasus C · Dampak Iklim & Laut",
+      "title": "Laut Menghangat, Ekosistem Pesisir & Cuaca Ekstrem",
+      "summary": "Kenaikan suhu permukaan laut jangka panjang memicu pemutihan terumbu karang, memengaruhi rasio jenis kelamin anakan penyu hijau (pasir lebih hangat cenderung menghasilkan lebih banyak betina), mempercepat pemuaian termal air laut, dan meningkatkan penguapan yang berkaitan dengan banjir serta kekeringan ekstrem.",
+      "promptQuestion": "Mengapa kenaikan suhu rata-rata Bumi yang tampak kecil dapat menimbulkan dampak berantai besar pada ekosistem laut, pesisir, dan pola cuaca di daratan?",
+      "characterNote": "Keseimbangan darat dan laut adalah amanah yang tidak boleh kita rusak."
     }
   ],
   "labConfig": {
@@ -168,7 +174,7 @@
         "Perubahan iklim ditandai kenaikan suhu jangka panjang, naiknya muka air laut, pemutihan karang, dan cuaca ekstrem.",
         "Bedakan tegas: cuaca bersifat harian/sesaat, sedangkan iklim adalah rata-rata jangka panjang (≥ 30 tahun)."
       ],
-      "highlight": "QS. Ar-Rum: 41 — ajakan untuk kembali menjaga keseimbangan alam."
+      "highlight": "QS. Ar-Rum [30]: 41 — ajakan untuk kembali menjaga keseimbangan darat dan laut."
     },
     {
       "title": "Slide 2 — Data Perubahan Lingkungan Indonesia",
@@ -230,6 +236,8 @@
   "quiz": [
     {
       "id": "p1",
+      "type": "single",
+      "difficulty": "mudah",
       "question": "Mengapa cahaya matahari mudah menembus atmosfer Bumi, sedangkan energi panas dari permukaan Bumi sebagian tertahan?",
       "options": [
         "Cahaya matahari bergerak lebih lambat daripada panas Bumi",
@@ -242,6 +250,8 @@
     },
     {
       "id": "p2",
+      "type": "single",
+      "difficulty": "mudah",
       "question": "Berdasarkan eksperimen 'Tanpa GRK' di Virtual Lab, apa yang terjadi apabila seluruh gas rumah kaca hilang dari atmosfer Bumi?",
       "options": [
         "Suhu Bumi tetap hangat sekitar 14 °C",
@@ -254,6 +264,8 @@
     },
     {
       "id": "p3",
+      "type": "single",
+      "difficulty": "sedang",
       "question": "Rata-rata radiasi matahari yang datang adalah 340 W/m². Jika albedo Bumi bernilai 30%, energi yang diserap permukaan Bumi adalah...",
       "options": [
         "102 W/m²",
@@ -266,6 +278,8 @@
     },
     {
       "id": "p4",
+      "type": "single",
+      "difficulty": "sedang",
       "question": "Jika es kutub mencair sehingga albedo turun dari 30% menjadi 25% (radiasi surya tetap 340 W/m²), berapa energi yang diserap Bumi dan besar kenaikannya?",
       "options": [
         "255 W/m² (naik 17 W/m²)",
@@ -278,6 +292,8 @@
     },
     {
       "id": "p5",
+      "type": "single",
+      "difficulty": "mudah",
       "question": "Selain mencairnya es di daratan, proses fisika apa yang ikut menaikkan permukaan air laut saat suhu global meningkat?",
       "options": [
         "Pembekuan air di dasar samudra",
@@ -290,6 +306,8 @@
     },
     {
       "id": "p6",
+      "type": "single",
+      "difficulty": "sedang",
       "question": "Pernyataan yang TEPAT mengenai gas ozon (O₃) di atmosfer Bumi adalah...",
       "options": [
         "Ozon selalu merugikan di lapisan atmosfer mana pun",
@@ -302,27 +320,113 @@
     },
     {
       "id": "p7",
-      "question": "Sebuah kelas membiarkan 10 lampu (masing-masing 20 W) menyala sia-sia selama 5 jam/hari. Dalam 30 hari, energi terbuang dan estimasi emisinya (1 kWh ≈ 0,8 kg CO₂) adalah...",
+      "type": "complex",
+      "difficulty": "sedang",
+      "question": "Pilih SEMUA pernyataan yang BENAR mengenai cuaca, iklim, dan efek rumah kaca:",
       "options": [
-        "15 kWh dan 12 kg CO₂",
-        "20 kWh dan 16 kg CO₂",
-        "30 kWh dan 24 kg CO₂",
-        "60 kWh dan 48 kg CO₂"
+        "Cuaca adalah kondisi atmosfer sesaat/harian, sedangkan iklim adalah rata-rata pola cuaca jangka panjang (≥ 30 tahun).",
+        "Efek rumah kaca alami penting untuk menjaga suhu rata-rata Bumi tetap layak huni (~14 °C).",
+        "Pemanasan global disebabkan oleh banyaknya kaca pada gedung pencakar langit di kota besar.",
+        "Senyawa CFC selain merusak ozon stratosfer juga berperan sebagai gas rumah kaca."
       ],
-      "answerIndex": 2,
-      "explanation": "Daya total = 200 W = 0,2 kW. Per hari = 0,2 × 5 = 1 kWh. Dalam 30 hari = 30 kWh. Estimasi emisi = 30 × 0,8 = 24 kg CO₂."
+      "answerIndices": [0, 1, 3],
+      "explanation": "Istilah 'rumah kaca' hanyalah analogi untuk peran gas-gas atmosfer seperti H₂O, CO₂, CH₄, dan CFC dalam menahan radiasi inframerah."
     },
     {
       "id": "p8",
-      "question": "Proses alami tumbuhan yang membantu menyerap kelebihan gas CO₂ dari atmosfer sesuai persamaan reaksi setara adalah...",
+      "type": "complex",
+      "difficulty": "hots",
+      "question": "Pilih SEMUA pernyataan yang BENAR tentang aktivitas manusia, albedo, dan audit energi:",
       "options": [
-        "6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂",
-        "CH₄ + 2 O₂ → CO₂ + 2 H₂O",
-        "CO₂ + H₂O → CH₄ + O₂",
-        "C₆H₁₂O₆ → 6 CO₂ + 6 H₂O"
+        "Pembakaran bahan bakar fosil dan pembusukan sampah organik (CH₄) meningkatkan emisi gas rumah kaca.",
+        "Reaksi fotosintesis (6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂) membantu menyerap CO₂ dari atmosfer.",
+        "Mencairnya es kutub menaikkan nilai albedo sehingga otomatis mendinginkan permukaan Bumi.",
+        "Mematikan 10 lampu 20 W selama 5 jam/hari dalam 30 hari menghemat 30 kWh (≈ 24 kg CO₂ jika 1 kWh ≈ 0,8 kg CO₂)."
       ],
-      "answerIndex": 0,
-      "explanation": "Reaksi fotosintesis mengubah karbon dioksida dan air menjadi glukosa dan oksigen, sehingga berperan mengurangi kadar CO₂ atmosfer."
+      "answerIndices": [0, 1, 3],
+      "explanation": "Mencairnya es justru menurunkan albedo sehingga lebih banyak energi surya terserap dan mempercepat pemanasan (umpan balik positif)."
+    },
+    {
+      "id": "p9",
+      "type": "matching",
+      "difficulty": "sedang",
+      "question": "Cocokkan istilah perubahan iklim di kolom kiri dengan penjelasannya di kolom kanan:",
+      "pairs": [
+        { "left": "Albedo", "right": "Perbandingan radiasi surya yang dipantulkan permukaan" },
+        { "left": "Gas rumah kaca (CO₂, CH₄)", "right": "Menyerap lalu memancarkan balik inframerah ke Bumi" },
+        { "left": "Ozon stratosfer", "right": "Menyaring radiasi ultraviolet (UV) berbahaya" },
+        { "left": "Pemuaian termal air laut", "right": "Bertambahnya volume laut saat suhu air meningkat" }
+      ],
+      "rightOptions": [
+        "Menyaring radiasi ultraviolet (UV) berbahaya",
+        "Bertambahnya volume laut saat suhu air meningkat",
+        "Perbandingan radiasi surya yang dipantulkan permukaan",
+        "Menyerap lalu memancarkan balik inframerah ke Bumi"
+      ],
+      "explanation": "Memahami keempat konsep kunci ini menjelaskan mengapa Bumi memanas dan muka air laut meningkat."
+    },
+    {
+      "id": "p10",
+      "type": "matching",
+      "difficulty": "mudah",
+      "question": "Pasangkan aktivitas di kolom kiri dengan dampaknya terhadap iklim di kolom kanan:",
+      "pairs": [
+        { "left": "Penanaman pohon & ruang hijau", "right": "Menyerap CO₂ melalui fotosintesis & menyejukkan udara" },
+        { "left": "Pengelolaan sampah organik menjadi kompos/biogas", "right": "Mengurangi emisi gas metana (CH₄) ke atmosfer" },
+        { "left": "Pencairan es dan salju kutub", "right": "Menurunkan albedo sehingga panas terserap meningkat" },
+        { "left": "Penghematan listrik di ruang kelas", "right": "Mengurangi kebutuhan pembakaran bahan bakar fosil" }
+      ],
+      "rightOptions": [
+        "Menurunkan albedo sehingga panas terserap meningkat",
+        "Mengurangi kebutuhan pembakaran bahan bakar fosil",
+        "Menyerap CO₂ melalui fotosintesis & menyejukkan udara",
+        "Mengurangi emisi gas metana (CH₄) ke atmosfer"
+      ],
+      "explanation": "Setiap tindakan sehari-hari memiliki jejak positif atau negatif terhadap neraca energi dan emisi Bumi."
+    },
+    {
+      "id": "p11",
+      "type": "essay",
+      "difficulty": "mudah",
+      "question": "Gunakan analogi kabin mobil yang terparkir di bawah terik matahari untuk menjelaskan perbedaan radiasi gelombang pendek Matahari dan radiasi inframerah dari permukaan benda!",
+      "rubric": "Skor penuh (4 poin): (1) Cahaya tampak (gelombang pendek) menembus kaca dan diserap jok/dasbor; (2) Jok/dasbor memanas dan memancarkan inframerah (gelombang panjang); (3) Inframerah terperangkap kaca sehingga suhu kabin naik; (4) Analogi dengan GRK di atmosfer.",
+      "explanation": "Prinsip transparansi terhadap gelombang pendek dan penyerapan inframerah menjelaskan mengapa suhu kabin maupun permukaan Bumi menghangat."
+    },
+    {
+      "id": "p12",
+      "type": "essay",
+      "difficulty": "sedang",
+      "question": "Rata-rata radiasi matahari yang datang ke puncak atmosfer adalah 340 W/m². Bandingkan energi yang diserap permukaan Bumi saat albedo 30% dengan saat es mencair sehingga albedo turun menjadi 20%, lalu jelaskan dampaknya!",
+      "rubric": "Skor penuh (4 poin): (1) Albedo 30%: pantul = 102 W/m², serap = 238 W/m²; (2) Albedo 20%: pantul = 68 W/m², serap = 272 W/m²; (3) Selisih = +34 W/m²; (4) Menjelaskan mekanisme umpan balik positif yang mempercepat pemanasan.",
+      "explanation": "Penurunan albedo sekecil 10 poin persentase menambah panas terserap sebesar 34 W/m²."
+    },
+    {
+      "id": "p13",
+      "type": "essay",
+      "difficulty": "sedang",
+      "question": "Mengapa gas ozon (O₃) dianggap bermanfaat di stratosfer namun berbahaya di troposfer? Jelaskan pula keterkaitan senyawa CFC dengan kerusakan ozon dan efek rumah kaca!",
+      "rubric": "Skor penuh (4 poin): (1) Ozon stratosfer menyerap radiasi UV berbahaya; (2) Ozon troposfer (dekat permukaan) bersifat polutan pernapasan; (3) CFC menguraikan ozon stratosfer DAN sekaligus berfungsi sebagai gas rumah kaca yang kuat.",
+      "explanation": "Posisi lapisan atmosfer menentukan peran biologis dan fisik ozon."
+    },
+    {
+      "id": "p14",
+      "type": "essay",
+      "difficulty": "sedang",
+      "question": "Sebuah kelas memiliki 10 lampu LED masing-masing berdaya 20 W yang dibiarkan menyala sia-sia 5 jam/hari. Hitung energi terbuang, estimasi emisi CO₂, dan biaya terbuang dalam 30 hari (asumsi 1 kWh ≈ 0,8 kg CO₂ dan tarif Rp1.500/kWh)!",
+      "rubric": "Skor penuh (4 poin): (1) Daya total = 200 W = 0,2 kW; (2) Energi 30 hari = 0,2 × 5 × 30 = 30 kWh; (3) Emisi = 30 × 0,8 = 24 kg CO₂; (4) Biaya = 30 × Rp1.500 = Rp45.000.",
+      "explanation": "Audit energi berbasis angka membuktikan manfaat nyata tindakan hemat listrik di sekolah."
+    },
+    {
+      "id": "p15",
+      "type": "essay",
+      "difficulty": "hots",
+      "question": "Kaitkan makna QS. Ar-Rum [30]: 41 ('Telah tampak kerusakan di darat dan di laut disebabkan karena perbuatan tangan manusia...') dengan satu rencana aksi mitigasi pemanasan global yang realistis dan terukur di lingkungan sekolahmu!",
+      "rubric": "Skor penuh (4 poin): (1) Mengaitkan pesan ayat dengan tanggung jawab manusia menjaga keseimbangan alam; (2) Menentukan aksi spesifik (hemat listrik/penghijauan/kelola sampah organik); (3) Menyebutkan cara mengukur keberhasilan aksi (mis. kWh turun atau jumlah pohon hidup); (4) Menyertakan ajakan berbasis sumber ilmiah valid.",
+      "explanation": "Mitigasi dimulai dari kebiasaan kecil yang terukur, konsisten, dan berbasis data."
     }
+  ],
+  "reflectionPrompts": [
+    "Fakta perubahan iklim mana yang paling membuka wawasanmu setelah mengamati data dan simulasi?",
+    "Tuliskan satu aksi mitigasi konkret yang bisa kamu jalankan bersama teman sekelas selama 1 bulan ke depan."
   ]
 }

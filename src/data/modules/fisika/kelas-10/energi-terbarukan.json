@@ -12,9 +12,9 @@
     "fadhillah-umar"
   ],
   "ayat": {
-    "ref": "QS. Al-Qamar: 49",
-    "translation": "Sesungguhnya Kami menciptakan segala sesuatu menurut ukuran.",
-    "reflection": "Energi di alam tidak diciptakan atau dimusnahkan begitu saja, melainkan berubah bentuk secara teratur — manusia diamanahi untuk memanfaatkannya secara bijak dan hemat."
+    "ref": "QS. Al-Jatsiyah [45]: 13",
+    "translation": "Dan Dia menundukkan apa yang ada di langit dan apa yang ada di bumi untukmu semuanya (sebagai rahmat) dari-Nya. Sungguh, dalam hal yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi orang-orang yang berpikir.",
+    "reflection": "Matahari, angin, aliran air, dan panas bumi adalah rahmat energi bersih yang disediakan Allah untuk dimanfaatkan secara bijak, efisien, dan berkelanjutan oleh manusia yang berpikir."
   },
   "objectives": [
     "Mengklasifikasikan bentuk-bentuk energi dasar (kinetik, potensial gravitasi, kalor, dan listrik) beserta dimensi dan satuannya.",
@@ -44,15 +44,27 @@
   "phenomena": [
     {
       "id": "kincir-citanduy",
-      "title": "Kasus A: Kincir Air Bambu Sungai Citanduy (Desa Manggungsari, Tasikmalaya)",
-      "summary": "Selama sekitar 60 tahun, kelompok tani di Desa Manggungsari memanfaatkan kincir air berdiameter sekitar 5 meter dengan tabung bambu di ujungnya untuk mengangkat air Sungai Citanduy setinggi 5 meter ke sawah saat musim kemarau (debit aliran berkisar 12,00–14,50 m³/s).",
-      "promptQuestion": "Aliran sungai mampu memutar roda besar dan menaikkan air melawan gravitasi tanpa mesin BBM. Bentuk energi apa saja yang bekerja saat air di dasar sungai hingga tumpah di puncak kincir?"
+      "label": "Kasus A · Kearifan Lokal Energi Air",
+      "title": "Kincir Air Bambu di Sungai Citanduy, Tasikmalaya",
+      "summary": "Selama puluhan tahun, masyarakat petani di tepi Sungai Citanduy memanfaatkan kincir air bambu berdiameter sekitar 5 meter dengan tabung penampung di sekeliling rodanya untuk mengangkat air sungai ke area persawahan tanpa bahan bakar minyak.",
+      "promptQuestion": "Aliran sungai mampu memutar roda besar dan menaikkan air melawan gravitasi tanpa mesin BBM. Perubahan bentuk energi apa saja yang terjadi dari air di dasar sungai hingga tumpah di saluran irigasi atas?",
+      "characterNote": "Kearifan lokal yang selaras alam menunjukkan inovasi sederhana berbasis fisika."
     },
     {
-      "id": "desa-belum-listrik",
-      "title": "Kasus B: Ketimpangan Akses Listrik & Kebutuhan Energi (Data Historis 2019)",
-      "summary": "Konsumsi listrik nasional meningkat setiap tahun (910 kWh/kapita pada 2015 menuju target 1.142 kWh/kapita pada 2020*). Namun menurut data rapat terbatas 2019, masih terdapat 433 desa terpencil di Indonesia yang belum teraliri listrik — mayoritas berada di Papua (75%) dan Papua Barat (23,60%).",
-      "promptQuestion": "Jika infrastruktur jaringan listrik dari pusat sulit menjangkau desa terpencil, sumber energi lokal apa yang bisa dimanfaatkan langsung oleh warga desa tersebut?"
+      "id": "pemerataan-energi",
+      "label": "Kasus B · Pemerataan Energi",
+      "title": "Menghadirkan Listrik di Wilayah Terpencil Nusantara",
+      "summary": "Di negara kepulauan seperti Indonesia, masih terdapat permukiman terpencil yang sulit dijangkau jaringan kabel listrik dari pusat karena kendala geografis pegunungan atau pulau kecil. Padahal akses listrik yang andal sangat penting untuk belajar malam hari, layanan kesehatan, dan ekonomi warga.",
+      "promptQuestion": "Jika membangun jaringan transmisi panjang terlalu mahal dan sulit, sumber energi lokal terbarukan apa yang paling potensial dikembangkan secara mandiri oleh warga setempat?",
+      "characterNote": "Penguasaan sains energi seharusnya menghadirkan keadilan manfaat bagi sesama."
+    },
+    {
+      "id": "efisiensi-transisi-energi",
+      "label": "Kasus C · Efisiensi & Transisi Energi",
+      "title": "Mengurangi Pemborosan Listrik di Ruang Kelas",
+      "summary": "Di banyak sekolah, lampu dan kipas angin sering tetap menyala ketika ruangan terang oleh cahaya matahari atau kosong saat jam istirahat. Sementara sebagian besar pembangkit masih bergantung pada energi fosil, efisiensi pemakaian harian menjadi langkah transisi energi paling cepat dan hemat biaya.",
+      "promptQuestion": "Bagaimana cara menghitung energi listrik (kWh) yang terbuang dari kebiasaan kecil di kelas, dan mengapa efisiensi sama pentingnya dengan membangun pembangkit energi bersih baru?",
+      "characterNote": "Hemat energi adalah bagian dari syukur dan tanggung jawab menjaga sumber daya."
     }
   ],
   "labConfig": {
@@ -185,10 +197,10 @@
     {
       "title": "Slide 1 — Kearifan Lokal: Kincir Air Citanduy",
       "points": [
-        "Desa Manggungsari, Tasikmalaya memakai kincir bambu diameter ~5 m selama 60 tahun untuk irigasi sawah.",
-        "Debit Sungai Citanduy saat kemarau berkisar 12,00–14,50 m³/s — energi air yang tak kunjung habis."
+        "Masyarakat Tasikmalaya memanfaatkan kincir bambu diameter ~5 m untuk irigasi sawah tanpa mesin BBM.",
+        "Aliran sungai menyediakan energi kinetik air yang terus terbarukan oleh siklus hidrologi."
       ],
-      "highlight": "QS. Al-Qamar: 49 — hukum energi berjalan dalam ukuran yang teratur."
+      "highlight": "QS. Al-Jatsiyah [45]: 13 — alam ditundukkan sebagai rahmat bagi orang-orang yang berpikir."
     },
     {
       "title": "Slide 2 — Debit, Torsi, Usaha & Daya",
@@ -222,8 +234,8 @@
     {
       "title": "Slide 6 — Mengapa Energi Terbarukan Mendesak?",
       "points": [
-        "Konsumsi listrik nasional naik dari 910 (2015) ke target 1.142 kWh/kapita (2020*).",
-        "433 desa (data 2019) belum teraliri listrik — potensi energi lokal menjadi kunci."
+        "Kebutuhan listrik terus meningkat sementara cadangan energi fosil semakin terbatas.",
+        "Pemerataan listrik di wilayah terpencil sangat terbantu oleh pemanfaatan sumber energi lokal."
       ]
     },
     {
@@ -236,7 +248,7 @@
     {
       "title": "Slide 8 — SDG 7 & Peran Kita Sehari-hari",
       "points": [
-        "SDG 7: Energi bersih dan terjangkau untuk semua pada 2030.",
+        "SDG 7: Energi bersih dan terjangkau untuk semua.",
         "Aksi sederhana: matikan lampu/alat listrik tak terpakai, pilih kendaraan umum/bersepeda, dan rancang inovasi hemat energi."
       ]
     }
@@ -250,6 +262,8 @@
   "quiz": [
     {
       "id": "e1",
+      "type": "single",
+      "difficulty": "mudah",
       "question": "Dimensi yang benar untuk usaha, energi kinetik, energi potensial gravitasi, dan kalor adalah...",
       "options": [
         "[M][L][T]⁻²",
@@ -262,6 +276,8 @@
     },
     {
       "id": "e2",
+      "type": "single",
+      "difficulty": "sedang",
       "question": "Sebuah bagian kincir air bermassa 2 kg berada di titik A (y = 0 m) dengan kelajuan 2√15 m/s, lalu berputar naik ke titik B setinggi 1,5 m (g = 10 m/s², gesekan diabaikan). Besar EP dan EK di titik B berturut-turut adalah...",
       "options": [
         "30 J dan 30 J",
@@ -274,6 +290,8 @@
     },
     {
       "id": "e3",
+      "type": "single",
+      "difficulty": "mudah",
       "question": "Aliran sungai mendorong bilah kincir dengan gaya konstan 40 N hingga air berpindah sejauh 5 m dalam waktu 10 sekon. Usaha dan daya yang dihasilkan adalah...",
       "options": [
         "200 J dan 200 W",
@@ -286,6 +304,8 @@
     },
     {
       "id": "e4",
+      "type": "single",
+      "difficulty": "sedang",
       "question": "Sebuah lampu dan TV total berdaya 200 W (tegangan 200 V, arus 1 A) menyala 5 jam per hari. Jika tarif listrik Rp2.000/kWh, biaya pemakaian hariannya adalah...",
       "options": [
         "Rp1.000",
@@ -298,6 +318,8 @@
     },
     {
       "id": "e5",
+      "type": "single",
+      "difficulty": "sedang",
       "question": "Sebuah sistem pemanas menerima energi listrik sebesar 250 J, lalu menghasilkan energi panas berguna sebesar 150 J. Efisiensi energi sistem tersebut adalah...",
       "options": [
         "40%",
@@ -310,6 +332,8 @@
     },
     {
       "id": "e6",
+      "type": "single",
+      "difficulty": "mudah",
       "question": "Kelompok sumber energi yang seluruhnya termasuk kategori energi terbarukan adalah...",
       "options": [
         "Batubara, biogas, dan angin",
@@ -322,27 +346,113 @@
     },
     {
       "id": "e7",
-      "question": "Pada skema Pembangkit Listrik Tenaga Panas Bumi (PLTP), alat yang berfungsi memisahkan campuran uap panas dan zat cair dari sumur produksi sebelum uap masuk ke turbin adalah...",
+      "type": "complex",
+      "difficulty": "sedang",
+      "question": "Pilih SEMUA pernyataan yang BENAR mengenai kekekalan energi mekanik, konversi energi, dan satuan kWh:",
       "options": [
-        "Separator",
-        "Generator",
-        "Kondenser",
-        "Menara pendingin"
+        "Pada sistem tanpa gesekan, jumlah EP + EK selalu konstan selama benda bergerak.",
+        "Saat bola memantul lebih rendah, sebagian energi mekanik berubah menjadi bunyi dan kalor.",
+        "Generator listrik bekerja mengubah energi listrik menjadi energi gerak seperti motor kipas.",
+        "Satuan 1 kWh setara dengan energi listrik 3,6 × 10⁶ Joule."
       ],
-      "answerIndex": 0,
-      "explanation": "Separator memisahkan uap panas (dialirkan ke turbin) dan air cair (dialirkan ke sumur injeksi)."
+      "answerIndices": [0, 1, 3],
+      "explanation": "Generator mengubah energi gerak menjadi listrik (kebalikan motor listrik). Tiga pernyataan lainnya benar sesuai hukum kekekalan energi dan definisi kWh."
     },
     {
       "id": "e8",
-      "question": "Data menyebutkan Indonesia memiliki 127 gunung api dan 58 di antaranya belum dipantau peralatan seismik. Pernyataan berikut yang BENAR adalah...",
+      "type": "complex",
+      "difficulty": "hots",
+      "question": "Pilih SEMUA pernyataan yang BENAR tentang efisiensi konversi energi dan pembangkit energi terbarukan:",
       "options": [
-        "Sekitar 46% gunung api Indonesia sudah dipantau peralatan seismik",
-        "Sekitar 54% gunung api Indonesia sudah dipantau peralatan seismik",
-        "Prinsip generator PLTP sama persis dengan dinamo mobil mainan berbaterai",
-        "Jumlah gunung api Indonesia mencakup lebih dari separuh gunung api dunia"
+        "Energi surya, angin, aliran air, dan panas bumi termasuk sumber energi terbarukan.",
+        "Cadangan batubara dan gas alam dapat pulih kembali secara alami dalam hitungan bulan.",
+        "Alat yang menerima energi 400 J dan menghasilkan 300 J energi berguna memiliki efisiensi 75%.",
+        "Pada PLTP, separator memisahkan campuran uap panas dan air cair sebelum uap masuk ke turbin."
       ],
-      "answerIndex": 1,
-      "explanation": "Sudah dipantau = 127 − 58 = 69 gunung api (69 ÷ 127 ≈ 54%). Angka 46% adalah yang belum dipantau, dan generator mengubah gerak → listrik (kebalikan dinamo baterai)."
+      "answerIndices": [0, 2, 3],
+      "explanation": "Energi fosil membutuhkan jutaan tahun untuk terbentuk. Efisiensi = (300 ÷ 400) × 100% = 75%, dan separator pada PLTP memang memisahkan fasa uap serta cair."
+    },
+    {
+      "id": "e9",
+      "type": "matching",
+      "difficulty": "sedang",
+      "question": "Cocokkan komponen utama PLTP di kolom kiri dengan fungsinya di kolom kanan:",
+      "pairs": [
+        { "left": "Sumur produksi", "right": "Mengalirkan campuran uap & air panas dari dalam bumi" },
+        { "left": "Separator", "right": "Memisahkan uap panas dari fasa cair" },
+        { "left": "Generator", "right": "Mengubah energi gerak turbin menjadi listrik" },
+        { "left": "Sumur injeksi", "right": "Mengembalikan air hasil kondensasi ke dalam bumi" }
+      ],
+      "rightOptions": [
+        "Mengubah energi gerak turbin menjadi listrik",
+        "Mengembalikan air hasil kondensasi ke dalam bumi",
+        "Mengalirkan campuran uap & air panas dari dalam bumi",
+        "Memisahkan uap panas dari fasa cair"
+      ],
+      "explanation": "Alur siklus tertutup PLTP: sumur produksi → separator → turbin → generator → kondenser/menara pendingin → sumur injeksi."
+    },
+    {
+      "id": "e10",
+      "type": "matching",
+      "difficulty": "mudah",
+      "question": "Pasangkan besaran energi di kolom kiri dengan persamaan yang tepat di kolom kanan:",
+      "pairs": [
+        { "left": "Energi kinetik (EK)", "right": "½ · m · v²" },
+        { "left": "Energi potensial gravitasi (EP)", "right": "m · g · h" },
+        { "left": "Efisiensi konversi (η)", "right": "(E_dihasilkan / E_diterima) × 100%" },
+        { "left": "Daya listrik / mekanik (P)", "right": "W / t atau V · I" }
+      ],
+      "rightOptions": [
+        "(E_dihasilkan / E_diterima) × 100%",
+        "W / t atau V · I",
+        "½ · m · v²",
+        "m · g · h"
+      ],
+      "explanation": "Keempat rumus ini merupakan dasar analisis usaha, daya, energi mekanik, dan efisiensi."
+    },
+    {
+      "id": "e11",
+      "type": "essay",
+      "difficulty": "mudah",
+      "question": "Aliran sungai memberikan gaya dorong F = 60 N untuk mengangkat air pada lintasan vertikal Δs = 6 m dalam waktu 12 sekon. Hitung usaha (W) dan daya (P) yang dihasilkan aliran sungai tersebut.",
+      "rubric": "Skor penuh (4 poin): (1) Menulis rumus W = F·Δs dan P = W/t; (2) W = 60 × 6 = 360 J; (3) P = 360 ÷ 12 = 30 W; (4) Satuan tepat (Joule dan Watt).",
+      "explanation": "Dengan angka bulat bersih, W = 360 J dan daya P = 30 W."
+    },
+    {
+      "id": "e12",
+      "type": "essay",
+      "difficulty": "sedang",
+      "question": "Sebuah benda bermassa 2 kg dijatuhkan tanpa kecepatan awal dari ketinggian h = 5 m (g = 10 m/s², gesekan udara diabaikan). Hitung energi mekanik totalnya (EM) serta nilai EP dan EK saat benda berada pada ketinggian h = 2 m.",
+      "rubric": "Skor penuh (4 poin): (1) Di puncak: EP = 2×10×5 = 100 J, EK = 0 J → EM = 100 J; (2) Di h = 2 m: EP = 2×10×2 = 40 J; (3) EK = EM − EP = 100 − 40 = 60 J.",
+      "explanation": "Sesuai Hukum Kekekalan Energi Mekanik, jumlah EP dan EK di setiap posisi selalu sama dengan 100 J."
+    },
+    {
+      "id": "e13",
+      "type": "essay",
+      "difficulty": "sedang",
+      "question": "Mengapa tinggi pantulan pertama sebuah bola atau koin tidak pernah sama dengan tinggi jatuhnya (efisiensi < 100%)? Jelaskan apakah energi yang berkurang tersebut musnah!",
+      "rubric": "Skor penuh (4 poin): (1) Menegaskan energi TIDAK musnah (hukum kekekalan energi); (2) Menyebutkan energi mekanik berubah menjadi bunyi dan kalor (panas) saat tumbukan; (3) Menjelaskan kaitannya dengan efisiensi η < 100%.",
+      "explanation": "Sebagian energi kinetik berubah menjadi gelombang bunyi dan kenaikan suhu kecil pada tumbukan tak lenting."
+    },
+    {
+      "id": "e14",
+      "type": "essay",
+      "difficulty": "hots",
+      "question": "Sebuah desa terpencil berada di lembah yang memiliki aliran sungai deras sepanjang tahun dan cukup sinar matahari, tetapi jauh dari jaringan listrik nasional. Pilih SATU solusi energi terbarukan lokal yang paling cocok dan jelaskan prinsip perubahan energinya serta alasannya.",
+      "rubric": "Skor penuh (4 poin): (1) Memilih solusi tepat (PLTMH mikrohidro atau PLTS surya); (2) Menjelaskan alur perubahan energi (mis. EP/EK air → kinetik turbin → listrik generator, atau radiasi surya → listrik sel surya); (3) Alasan kemandirian, keberlanjutan, dan dampak lingkungan rendah.",
+      "explanation": "Pemilihan energi terbarukan harus disesuaikan dengan potensi sumber daya lokal wilayah tersebut."
+    },
+    {
+      "id": "e15",
+      "type": "essay",
+      "difficulty": "hots",
+      "question": "Kaitkan QS. Al-Jatsiyah [45]: 13 dengan perilaku hemat listrik di sekolah! Hitung berapa kWh yang dapat dihemat dalam 30 hari jika 10 lampu 20 W dimatikan 5 jam/hari saat kelas sudah terang alami.",
+      "rubric": "Skor penuh (4 poin): (1) Daya total = 10 × 20 W = 200 W = 0,2 kW; (2) Energi/hari = 0,2 × 5 = 1 kWh; (3) Energi 30 hari = 30 kWh; (4) Refleksi syukur dan pemanfaatan nikmat energi secara bertanggung jawab sesuai QS. Al-Jatsiyah [45]: 13.",
+      "explanation": "Penghematan sederhana dari satu ruang kelas saja mampu mengurangi beban listrik 30 kWh setiap bulan."
     }
+  ],
+  "reflectionPrompts": [
+    "Dari 8 sumber energi yang dipelajari, mana yang paling potensial diterapkan di lingkungan sekitarmu?",
+    "Langkah hemat listrik konkret apa yang akan kamu lakukan minggu ini di rumah atau kelas?"
   ]
 }

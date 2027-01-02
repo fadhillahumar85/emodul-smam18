@@ -142,11 +142,24 @@ export interface WorkedExample {
   answer: string;
 }
 
+export type QuizQuestionType = "single" | "complex" | "matching" | "essay";
+
+export interface MatchingPair {
+  left: string;
+  right: string;
+}
+
 export interface QuizQuestion {
   id: string;
+  type?: QuizQuestionType;
   question: string;
-  options: string[];
-  answerIndex: number;
+  options?: string[];
+  answerIndex?: number;
+  answerIndices?: number[];
+  pairs?: MatchingPair[];
+  rightOptions?: string[];
+  rubric?: string;
+  points?: number;
   explanation: string;
   difficulty?: "mudah" | "sedang" | "hots";
 }

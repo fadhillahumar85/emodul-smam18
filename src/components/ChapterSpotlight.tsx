@@ -30,6 +30,8 @@ export interface SpotlightChapterItem {
   objectivesCount: number;
   phenomenaCount: number;
   quizCount: number;
+  pgCount?: number;
+  essayCount?: number;
   searchText: string;
 }
 
@@ -164,7 +166,11 @@ function SpotlightCard({
           </span>
           <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80">
             <CheckCircleIcon className="w-3 h-3" />
-            <span>{chapter.quizCount} Soal Kuis</span>
+            <span>
+              {chapter.essayCount
+                ? `${chapter.quizCount} Soal (${chapter.pgCount ?? chapter.quizCount - chapter.essayCount} PG + ${chapter.essayCount} Esai)`
+                : `${chapter.quizCount} Soal Kuis`}
+            </span>
           </span>
           <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-sky-50 text-[#0284C7] border border-sky-200/80">
             <PrinterIcon className="w-3 h-3" />

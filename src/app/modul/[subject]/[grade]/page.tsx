@@ -56,31 +56,37 @@ export default async function SubjectPage({
 
   const firstChapter = modules[0];
 
-  const chapterItems: SpotlightChapterItem[] = modules.map((mod) => ({
-    id: mod.id,
-    subjectSlug: mod.subjectSlug,
-    grade: mod.grade,
-    semester: mod.semester,
-    order: mod.order,
-    title: mod.title,
-    subtitle: mod.subtitle,
-    coverImage: mod.coverImage,
-    ayatRef: mod.ayat.ref,
-    objectivesCount: mod.objectives.length,
-    phenomenaCount: mod.phenomena.length,
-    quizCount: mod.quiz.length,
-    searchText: [
-      `bab ${mod.order}`,
-      mod.title,
-      mod.subtitle,
-      mod.ayat.ref,
-      ...mod.objectives,
-      ...mod.conceptSections.map((s) => s.heading ?? s.title ?? ""),
-      ...mod.conceptSections.map((s) => s.summary ?? ""),
-    ]
-      .join(" ")
-      .toLowerCase(),
-  }));
+  const chapterItems: SpotlightChapterItem[] = modules.map((mod) => {
+    const essayCount = mod.quiz.filter((q) => q.type === "essay").length;
+    const pgCount = mod.quiz.length - essayCount;
+    return {
+      id: mod.id,
+      subjectSlug: mod.subjectSlug,
+      grade: mod.grade,
+      semester: mod.semester,
+      order: mod.order,
+      title: mod.title,
+      subtitle: mod.subtitle,
+      coverImage: mod.coverImage,
+      ayatRef: mod.ayat.ref,
+      objectivesCount: mod.objectives.length,
+      phenomenaCount: mod.phenomena.length,
+      quizCount: mod.quiz.length,
+      pgCount,
+      essayCount,
+      searchText: [
+        `bab ${mod.order}`,
+        mod.title,
+        mod.subtitle,
+        mod.ayat.ref,
+        ...mod.objectives,
+        ...mod.conceptSections.map((s) => s.heading ?? s.title ?? ""),
+        ...mod.conceptSections.map((s) => s.summary ?? ""),
+      ]
+        .join(" ")
+        .toLowerCase(),
+    };
+  });
 
   const isFisikaKelas10 = entry.slug === "fisika" && entry.grade === "kelas-10";
 
